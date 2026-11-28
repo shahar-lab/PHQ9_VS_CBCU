@@ -1,9 +1,12 @@
-#### DRAW TRUE VALUES (ONE SET PER RUN) ####
-# reads:  nothing (settings from main.R) · writes: artifacts/<run>/true_population.rds, artifacts/<run>/true_z.rds
+#### GENERATE PARAMETERS ####
+# reads:  nothing (settings from main.R)
+# writes: artifacts/<run>/true_population.rds, true_z.rds, true_subject_session.rds
 #
-# true_population: the population values, under their model names.
-# true_z:          the standard-normal draws per subject (and per session).
-# Agreement 1 (population form): every z ~ Normal(0, 1), as the .stan assumes. Utility 16 is None (tau).
+# true_population:      population values, under their model names.
+# true_z:               standard-normal draws per subject (and per session).
+# true_subject_session: sigma and utilities per subject and session (from pop + z).
+# Agreement 1 (population form): every z ~ Normal(0, 1), as the .stan assumes.
+# Utility 16 is None (tau). Choices are not simulated here — that is a later step.
 
 for (run_index in seq_along(run_names)) {
   run_dir <- file.path(artifacts_dir, run_names[run_index])
@@ -41,6 +44,35 @@ for (run_index in seq_along(run_names)) {
                             dim = c(n_subjects, n_sessions, n_utilities))                   # [i, j, k]
   )
 
+  # Subject × session parameters (same equations as generate_subject_session; trials discarded)
+  sigma_subject_per_session <- matrix(NA_real_, n_subjects, n_sessions)
+  u_subject_per_session     <- array(NA_real_, dim = c(n_subjects, n_sessions, n_utilities))
+
+  for (i in 1:n_subjects) {
+    for (j in 1:n_sessions) {
+      individual <- list(
+        sigma_subject_z = true_z$sigma_subject_z[i],
+        sigma_error_z   = true_z$sigma_error_z[i, j],
+        u_subject_z     = true_z$u_subject_z[i, ],
+        u_error_z       = true_z$u_error_z[i, j, ])
+
+      subject_session <- generate_subject_session(
+        population            = true_population,
+        individual            = individual,
+        session_effect_coding = session_effect_coding[j],
+        n_items               = n_items)
+
+      sigma_subject_per_session[i, j] <- subject_session$sigma_subject_per_session
+      u_subject_per_session[i, j, ]   <- subject_session$u_subject_per_session
+    }
+  }
+
+  true_subject_session <- list(
+    sigma_subject_per_session = sigma_subject_per_session,   # [i, j]
+    u_subject_per_session     = u_subject_per_session        # [i, j, k]
+  )
+
   saveRDS(true_population, file.path(run_dir, "true_population.rds"))
   saveRDS(true_z, file.path(run_dir, "true_z.rds"))
+  saveRDS(true_subject_session, file.path(run_dir, "true_subject_session.rds"))
 }

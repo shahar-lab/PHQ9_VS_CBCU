@@ -9,7 +9,9 @@
 
 ## Change log
 
-* 2026-11-28 — Clinical read-outs moved out of the `.stan` generated quantities into R (`compute_clinical_readouts()` / `compute_clinical_readouts_draws()` in the model `.R`). Step 04 still builds true clinical values; step 07 computes the same quantities from each posterior draw of `u_subject_per_session` and summarises them into `summary_individual.rds`. Likelihood, priors, ICCs and cheap GQ summaries (agreement ICCs, session/subject locations, tau indexes) are unchanged. Makes sampling lighter; recovery variable names are unchanged.
+* 2026-11-28 — Stan titles aligned with the `.R` (`parameters`, `sigma`/`utilities` for the current subject in the current session, `individual z-scores`, `choose: softmax…`). GQ trimmed further: dropped full `u_session`/`u_subject` matrices (only σ and τ session/subject kept); `u_tau_subject_per_session` taken in R from `u_subject_per_session`.
+* 2026-11-28 — Pipeline head renamed: `01_generate_parameters.R` (population, z's, and subject×session σ/u) then `02_plot_parameters.R`; execute block subtitled "Generating parameters". Later steps renumbered 03–06 (data, reporting, clinical, true-values table).
+* 2026-11-28 — Clinical read-outs moved out of the `.stan` generated quantities into R (`compute_clinical_readouts()` / `compute_clinical_readouts_draws()` in the model `.R`). Step 05 still builds true clinical values; step 07 computes the same quantities from each posterior draw of `u_subject_per_session` and summarises them into `summary_individual.rds`. Likelihood, priors, ICCs and cheap GQ summaries (agreement ICCs, session/subject locations, tau indexes) are unchanged. Makes sampling lighter; recovery variable names are unchanged.
 * 2026-11-28 — Model pair and pipeline rewritten for readability; the math, priors, true values and sampler are unchanged. Names now follow `model_parameters_summary.md` (parameter first, then role, then scale: e.g. `sigma_location_logscale`, `sigma_icc_consistency`, `u_error_z`). Indexing is subject × session (`[i, j]`) instead of "units". New reporting quantities: `sigma_session`, `sigma_subject`, `u_tau_session`, `u_tau_subject`, `u_subject_per_session_sd`, `choice_prediction`, `choice_prediction_symptoms`. The model `.R` holds `generate_subject_session()` (one subject in one session); step 02 loops over subjects and sessions. No lapply or map. Pipeline renumbered 01–15 (step 04 computes the true clinical read-outs). The findings in section 6 come from the 2026-11-26 code and need a new run of `main.R`.
 
 ## 1. Design (set in `main.R`)
@@ -41,14 +43,14 @@ choice: softmax over u[A], u[B], u[None]
 * **Sampler:** Stan via cmdstanr, 4 chains, 3000 warmup, 2000 sampling, `init = 0.5`
 * **Recovery criteria:** reported, no pass/fail thresholds: posterior median vs true value and 95% coverage; individual-level Pearson r, bias, OLS slope, median posterior SD
 
-## 2. Generating true values and data
+## 2. Generating parameters and data
 
-* `01_draw_true_values.R` → per run `true_population.rds` (population values) and `true_z.rds` (all z's).
-* `02_generate_data.R` → calls `generate_subject_session()` per subject per session → `true_subject_session.rds` (σ and utilities per subject and session), `simulated_data.rds`, `stan_data.rds`; prints the share of None choices and of symptom choices for the higher item.
-* `03_compute_true_reporting_quantities.R` → `true_reporting.rds`: the cheap generated quantities of the `.stan`, from the true values.
-* `04_compute_true_clinical_readouts.R` → `true_clinical.rds`: clinical read-outs from the true utilities via `compute_clinical_readouts()`.
-* `05_build_true_values_table.R` → `true_values.rds`: one row per checked quantity, named as in Stan / the clinical R helpers.
-* `06_plot_true_parameters.R` → `output/06_true_parameters_<run>.{pdf,png}`: true σ and τ per session with their population densities.
+* `01_generate_parameters.R` → per run `true_population.rds`, `true_z.rds`, and `true_subject_session.rds` (σ and utilities per subject and session).
+* `02_plot_parameters.R` → `output/02_parameters_<run>.{pdf,png}`: true σ and τ per session with their population densities.
+* `03_generate_data.R` → calls `generate_subject_session()` per subject per session → `simulated_data.rds`, `stan_data.rds` (and refreshes `true_subject_session.rds`); prints the share of None choices and of symptom choices for the higher item.
+* `04_compute_true_reporting_quantities.R` → `true_reporting.rds`: the cheap generated quantities of the `.stan`, from the true values.
+* `05_compute_true_clinical_readouts.R` → `true_clinical.rds`: clinical read-outs from the true utilities via `compute_clinical_readouts()`.
+* `06_build_true_values_table.R` → `true_values.rds`: one row per checked quantity, named as in Stan / the clinical R helpers.
 
 ## 3. Recovering parameters
 

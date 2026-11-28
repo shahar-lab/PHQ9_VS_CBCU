@@ -1,9 +1,10 @@
 #### GENERATE DATA (ONE DATASET PER RUN) ####
 # reads:  artifacts/<run>/true_population.rds, true_z.rds
-# writes: artifacts/<run>/true_subject_session.rds (sigma and utilities per subject and session),
-#         artifacts/<run>/simulated_data.rds (one row per trial), artifacts/<run>/stan_data.rds
+#         (true_subject_session.rds already from step 01; recomputed here with the trials)
+# writes: artifacts/<run>/true_subject_session.rds, simulated_data.rds, stan_data.rds
 #
 # generate_subject_session() (the model .R) is called once per subject per session.
+# Sigma and utilities match step 01 (deterministic given pop + z); choices are new.
 
 for (run_index in seq_along(run_names)) {
   run_dir         <- file.path(artifacts_dir, run_names[run_index])

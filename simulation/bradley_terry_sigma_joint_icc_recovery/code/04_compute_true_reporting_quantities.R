@@ -3,7 +3,7 @@
 # writes: artifacts/<run>/true_reporting.rds
 #
 # The cheap reporting quantities of the .stan generated quantities (agreement ICCs, session/subject
-# locations, tau indexes), computed from the true values. Clinical read-outs are step 04 (R, not GQ).
+# locations, tau indexes), computed from the true values. Clinical read-outs are step 05 (R, not GQ).
 
 for (run_index in seq_along(run_names)) {
   run_dir              <- file.path(artifacts_dir, run_names[run_index])
@@ -47,7 +47,11 @@ for (run_index in seq_along(run_names)) {
     sigma_session = sigma_session, sigma_subject = sigma_subject,
     sigma_icc_agreement = sigma_icc_agreement, u_sym_icc_agreement = u_sym_icc_agreement, u_tau_icc_agreement = u_tau_icc_agreement,
     u_session = u_session, u_subject = u_subject,
-    u_tau_session = u_session[, none_index], u_tau_subject = u_subject[, none_index],
+    u_sym_session = u_session[, 1:n_items, drop = FALSE],
+    u_tau_session = u_session[, none_index],
+    u_sym_subject = u_subject[, 1:n_items, drop = FALSE],
+    u_tau_subject = u_subject[, none_index],
+    u_sym_subject_per_session = true_subject_session$u_subject_per_session[, , 1:n_items],
     u_tau_subject_per_session = true_subject_session$u_subject_per_session[, , none_index]
   )
   saveRDS(true_reporting, file.path(run_dir, "true_reporting.rds"))

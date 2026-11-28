@@ -77,12 +77,14 @@ n_sampling <- 2000
 
 #### EXECUTE PIPELINE ####
 
-source(file.path(code_dir, "01_draw_true_values.R"))
-source(file.path(code_dir, "02_generate_data.R"))
-source(file.path(code_dir, "03_compute_true_reporting_quantities.R"))
-source(file.path(code_dir, "04_compute_true_clinical_readouts.R"))
-source(file.path(code_dir, "05_build_true_values_table.R"))
-source(file.path(code_dir, "06_plot_true_parameters.R"))
+# Generating parameters
+source(file.path(code_dir, "01_generate_parameters.R"))
+source(file.path(code_dir, "02_plot_parameters.R"))
+
+source(file.path(code_dir, "03_generate_data.R"))
+source(file.path(code_dir, "04_compute_true_reporting_quantities.R"))
+source(file.path(code_dir, "05_compute_true_clinical_readouts.R"))
+source(file.path(code_dir, "06_build_true_values_table.R"))
 source(file.path(code_dir, "07_fit_model.R"))
 source(file.path(code_dir, "08_extract_recovery.R"))
 source(file.path(code_dir, "09_report_convergence.R"))          # read first

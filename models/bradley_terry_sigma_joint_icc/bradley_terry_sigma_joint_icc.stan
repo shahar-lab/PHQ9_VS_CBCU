@@ -1,10 +1,9 @@
 // MODEL: bradley_terry_sigma_joint_icc
 // Fitting direction: choices in, parameters out. Both sessions in one fit; the ICCs are parameters.
-// Same model as bradley_terry_sigma_joint_icc.R; names in model_parameters_summary.md.
 //
 // i = subject, j = session, k = utility (1-15 symptoms, 16 = None), t = trial.
-// sigma: population parameters on the log scale. u: population parameters describe the utility
-// before it is multiplied by sigma. Agreements 1-3 with the .R are marked below.
+// sigma: population parameters on the log scale.
+// u: population parameters describe the utility before it is multiplied by sigma.
 
 data {
   int<lower=1>          n_subjects;
@@ -35,7 +34,7 @@ parameters {
   real                   sigma_session_effect_logscale;                         // session 2 - session 1
   real<lower=0, upper=1> sigma_icc_consistency;
 
-  // utilities: population (before x sigma)
+  // utilities: population
   sum_to_zero_vector[n_utilities] u_location;
   sum_to_zero_vector[n_utilities] u_session_effect;                             // session 2 - session 1
   real<lower=0, upper=1>          u_sym_icc_consistency;                        // shared by the 15 symptoms (Hypothesis 1)
@@ -49,11 +48,13 @@ parameters {
 }
 
 transformed parameters {
-  // Agreement 2 (parameter scale): the same lines as the .R
+
   vector[n_utilities] u_icc_consistency_per_utility = append_row(rep_vector(u_sym_icc_consistency, n_items),
-                                                                 u_tau_icc_consistency);
-  matrix<lower=0>[n_subjects, n_sessions] sigma_subject_per_session;
-  array[n_subjects] matrix[n_sessions, n_utilities] u_subject_per_session;
+                                                                            u_tau_icc_consistency);          // ICCs for the 15 symptoms and None
+  matrix<lower=0>[n_subjects, n_sessions]           sigma_subject_per_session;                               // sigma for the current subject in the current session
+  array[n_subjects] matrix[n_sessions, n_utilities] u_subject_per_session;                                   // utilities for the current subject in the current session
+
+  // parameters per each subject and each session
 
   for (i in 1:n_subjects) {
     for (j in 1:n_sessions) {
@@ -94,7 +95,7 @@ model {
   u_sym_icc_consistency    ~ beta(1, 1);
   u_tau_icc_consistency    ~ beta(1, 1);
 
-  // Agreement 1 (population form): every z is standard normal
+  // individual z-scores
   sigma_subject_z          ~ std_normal();
   to_vector(sigma_error_z) ~ std_normal();
   to_vector(u_subject_z)   ~ std_normal();
@@ -102,7 +103,7 @@ model {
     to_vector(u_error_z[i]) ~ std_normal();
   }
 
-  // Agreement 3 (choice rule): softmax over u[A], u[B], u[None], as the .R
+  // choose: softmax over u[A], u[B], u[None]
   // log P(choice) = u_chosen - log(exp(u_A) + exp(u_B) + exp(u_none)); same as categorical_logit, vectorised
   for (t in 1:n_trials_total) {
     u_A[t]    = u_subject_per_session[subject[t], session[t], offer_A[t]];
@@ -116,53 +117,56 @@ model {
 }
 
 generated quantities {
-  // reporting only: nothing here changes the fit
-  // Clinical read-outs (choice prediction, burden, …) are computed in R from
-  // u_subject_per_session — see compute_clinical_readouts() in the companion .R
 
-  // agreement ICCs
+  // #### Consistency ICCs #### (already computed in Transformed Parameters)
+  // sigma_icc_consistency
+  // u_sym_icc_consistency
+  // u_tau_icc_consistency
+
+  // #### Agreement ICCs ####
   real sigma_icc_agreement = sigma_icc_consistency * square(sigma_scale_logscale)
                              / (square(sigma_scale_logscale) + square(sigma_session_effect_logscale) / 2);
   real u_sym_icc_agreement = u_sym_icc_consistency / (1 + mean(square(u_session_effect[1:n_items])) / 2);  // eq. [2]
   real u_tau_icc_agreement = u_tau_icc_consistency / (1 + square(u_session_effect[none_index]) / 2);
 
-  // per session and per subject
-  vector[n_sessions] sigma_session;
-  vector[n_subjects] sigma_subject;
-  matrix[n_sessions, n_utilities] u_session;
-  matrix[n_subjects, n_utilities] u_subject;
-  vector[n_sessions] u_tau_session;
-  vector[n_subjects] u_tau_subject;
-  matrix[n_subjects, n_sessions] u_tau_subject_per_session;
+  // #### Population parameters ####
+  // sigma_location_logscale                                                      // parameter
+  // sigma_scale_logscale                                                         // parameter
+  // sigma_session_effect_logscale                                                // parameter
+  // u_location                                                                   // parameter
+  // u_session_effect                                                             // parameter
+  // u_scale                                                                      // fixed at 1
 
-  // sigma and utilities per session (all z's = 0)
-  for (j in 1:n_sessions) {
-    sigma_session[j] = exp(
-                           sigma_location_logscale                              // fixed: intercept
-                         + sigma_session_effect_logscale * session_effect_coding[j] );  // fixed: session
-    u_session[j]     = sigma_session[j] * (
-                           u_location'                                          // fixed: intercept
-                         + u_session_effect' * session_effect_coding[j] );      // fixed: session
-  }
 
-  // sigma and utilities per subject (session part = 0, session midpoint)
+  // #### Individual parameters ####
+  // sigma_subject_per_session                                                    // transformed parameters
+  // u_subject_per_session                                                        // transformed parameters
+  // u_sym_subject_per_session                                                    // in R: u_subject_per_session[,, 1:n_items]
+  // u_tau_subject_per_session                                                    // in R: u_subject_per_session[,, none_index]
+  vector[n_subjects]          sigma_subject;                                      // session part = 0, session midpoint
+  matrix[n_subjects, n_items] u_sym_subject;                                      // session part = 0; the 15 symptoms
+  vector[n_subjects]          u_tau_subject;                                      // session part = 0; None
   for (i in 1:n_subjects) {
     row_vector[n_utilities] u_subject_weighted_z = sqrt(u_icc_consistency_per_utility') .* u_subject_z[i];
+    row_vector[n_utilities] u_subject_centred    = u_scale * sum_to_zero_rescale
+                                                   * (u_subject_weighted_z - mean(u_subject_weighted_z));
     sigma_subject[i] = exp(
                            sigma_location_logscale                              // fixed: intercept
                          + sigma_scale_logscale * sqrt(sigma_icc_consistency) * sigma_subject_z[i] );  // random: subject
-    u_subject[i]     = sigma_subject[i] * (
-                           u_location'                                          // fixed: intercept
-                         + u_scale * sum_to_zero_rescale
-                           * (u_subject_weighted_z - mean(u_subject_weighted_z)) );  // random: subject, centred
+    u_sym_subject[i] = sigma_subject[i] * (
+                           u_location[1:n_items]'                               // fixed: intercept
+                         + u_subject_centred[1:n_items] );                      // random: subject, centred
+    u_tau_subject[i] = sigma_subject[i] * (
+                           u_location[none_index]                               // fixed: intercept
+                         + u_subject_centred[none_index] );                     // random: subject, centred
   }
 
-  // None (tau): the last utility
-  u_tau_session = u_session[:, none_index];
-  u_tau_subject = u_subject[:, none_index];
-  for (i in 1:n_subjects) {
-    for (j in 1:n_sessions) {
-      u_tau_subject_per_session[i, j] = u_subject_per_session[i, j, none_index];
-    }
-  }
+  // ** Clinical read-outs ** (in R from u_subject_per_session)
+  // u_subject_per_session_sd
+  // choice_prediction
+  // choice_prediction_symptoms
+  // u_sym_overall_probability
+  // u_sym_pairwise_probability
+  // u_tau_none_probability
+  // u_sym_above_tau_count
 }

@@ -14,11 +14,13 @@ population_variables <- c("sigma_location_logscale", "sigma_scale_logscale", "si
                           "sigma_session", "sigma_icc_consistency", "sigma_icc_agreement",
                           "u_location", "u_session_effect",
                           "u_sym_icc_consistency", "u_sym_icc_agreement", "u_tau_icc_consistency", "u_tau_icc_agreement",
-                          "u_tau_session")
+                          "u_sym_session", "u_tau_session")
 
-# Individual quantities still produced by Stan (TP / slim GQ). Clinical names are added below.
-individual_variables_stan <- c("sigma_subject_per_session", "u_tau_subject_per_session", "u_subject_per_session",
-                               "sigma_subject", "u_tau_subject")
+# Individual quantities still produced by Stan (TP / slim GQ).
+# u_sym_subject_per_session / u_tau_subject_per_session are slices of u_subject_per_session (added below in R).
+# Clinical names are added after that.
+individual_variables_stan <- c("sigma_subject_per_session", "u_subject_per_session",
+                               "sigma_subject", "u_sym_subject", "u_tau_subject")
 
 for (run_index in seq_along(run_names)) {
   run_dir      <- file.path(artifacts_dir, run_names[run_index])
@@ -45,6 +47,13 @@ for (run_index in seq_along(run_names)) {
                                          ~quantile(.x, probs = c(0.025, 0.975)),
                                          rhat     = posterior::rhat,
                                          ess_bulk = posterior::ess_bulk)
+
+  # None utility per subject per session = u_subject_per_session[i, j, none_index]
+  summary_u_tau_subject_per_session <- summary_individual_stan |>
+    filter(str_detect(variable, paste0("^u_subject_per_session\\[\\d+,\\d+,", none_index, "\\]$"))) |>
+    mutate(variable = str_replace(variable,
+                                  paste0("^u_subject_per_session\\[(\\d+),(\\d+),", none_index, "\\]$"),
+                                  "u_tau_subject_per_session[\\1,\\2]"))
 
   #### Clinical read-outs from posterior draws of u_subject_per_session ####
   draws_u <- fit$draws("u_subject_per_session", format = "draws_df")
@@ -83,7 +92,7 @@ for (run_index in seq_along(run_names)) {
   rm(draws_clinical)
   gc()
 
-  summary_individual <- bind_rows(summary_individual_stan, summary_clinical)
+  summary_individual <- bind_rows(summary_individual_stan, summary_u_tau_subject_per_session, summary_clinical)
 
   summary_population <- summarise_draws(draws_population,
                                         rhat     = posterior::rhat,

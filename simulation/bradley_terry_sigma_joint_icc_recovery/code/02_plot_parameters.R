@@ -1,6 +1,6 @@
-#### PLOT TRUE PARAMETERS (DOT HISTOGRAMS, ONE FIGURE PER RUN) ####
-# reads:  artifacts/<run>/true_population.rds, true_subject_session.rds, true_reporting.rds
-# writes: output/06_true_parameters_<run>.{pdf,png}
+#### PLOT PARAMETERS ####
+# reads:  artifacts/<run>/true_population.rds, true_subject_session.rds
+# writes: output/02_parameters_<run>.{pdf,png}
 #
 # A: true sigma per subject and session (dots), with the lognormal population density per session.
 # B: true tau (None utility) per subject and session, with its population density per session from
@@ -14,11 +14,10 @@ for (run_index in seq_along(run_names)) {
   run_dir              <- file.path(artifacts_dir, run_names[run_index])
   pop                  <- readRDS(file.path(run_dir, "true_population.rds"))
   true_subject_session <- readRDS(file.path(run_dir, "true_subject_session.rds"))
-  true_reporting       <- readRDS(file.path(run_dir, "true_reporting.rds"))
 
   df_true <- expand_grid(subject = 1:n_subjects, session = 1:n_sessions) |>
     mutate(sigma = true_subject_session$sigma_subject_per_session[cbind(subject, session)],
-           tau   = true_reporting$u_tau_subject_per_session[cbind(subject, session)],
+           tau   = true_subject_session$u_subject_per_session[cbind(subject, session, none_index)],
            group = paste("Session", session))
 
   # A: sigma, lognormal(location + session effect, scale) per session
@@ -69,7 +68,7 @@ for (run_index in seq_along(run_names)) {
           plot.tag = element_text(face = "bold", size = 14)) &
     labs(y = "Subjects (dots), population density (line)")
 
-  plot_name <- paste0("06_true_parameters_", run_names[run_index])
+  plot_name <- paste0("02_parameters_", run_names[run_index])
   ggsave(file.path(output_dir, paste0(plot_name, ".pdf")), plot = p_true, width = 10, height = 5, bg = "white")
   ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = p_true, width = 10, height = 5, dpi = 300, bg = "white")
 }

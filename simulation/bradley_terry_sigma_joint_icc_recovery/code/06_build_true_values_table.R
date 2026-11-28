@@ -22,18 +22,26 @@ for (run_index in seq_along(run_names)) {
                    true_reporting$u_sym_icc_agreement, pop$u_tau_icc_consistency, true_reporting$u_tau_icc_agreement)
   )
 
-  # Population: vectors
+  # Population: vectors / matrices
   df_population_vectors <- bind_rows(
     tibble(variable = sprintf("u_location[%d]", 1:n_utilities), true_value = pop$u_location),
     tibble(variable = sprintf("u_session_effect[%d]", 1:n_utilities), true_value = pop$u_session_effect),
     tibble(variable = sprintf("sigma_session[%d]", 1:n_sessions), true_value = true_reporting$sigma_session),
-    tibble(variable = sprintf("u_tau_session[%d]", 1:n_sessions), true_value = true_reporting$u_tau_session)
+    tibble(variable = sprintf("u_tau_session[%d]", 1:n_sessions), true_value = true_reporting$u_tau_session),
+    expand_grid(j = 1:n_sessions, k = 1:n_items) |>
+      mutate(true_value = true_reporting$u_sym_session[cbind(j, k)],
+             variable   = sprintf("u_sym_session[%d,%d]", j, k)) |>
+      select(variable, true_value)
   )
 
-  # Individual: per subject [i]
+  # Individual: per subject [i], and per subject × symptom [i, k]
   df_subject <- bind_rows(
     tibble(variable = sprintf("sigma_subject[%d]", 1:n_subjects), true_value = true_reporting$sigma_subject),
-    tibble(variable = sprintf("u_tau_subject[%d]", 1:n_subjects), true_value = true_reporting$u_tau_subject)
+    tibble(variable = sprintf("u_tau_subject[%d]", 1:n_subjects), true_value = true_reporting$u_tau_subject),
+    expand_grid(i = 1:n_subjects, k = 1:n_items) |>
+      mutate(true_value = true_reporting$u_sym_subject[cbind(i, k)],
+             variable   = sprintf("u_sym_subject[%d,%d]", i, k)) |>
+      select(variable, true_value)
   )
 
   # Individual: per subject per session [i, j]
