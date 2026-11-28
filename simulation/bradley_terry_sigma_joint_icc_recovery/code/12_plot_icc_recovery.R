@@ -1,32 +1,32 @@
 #### FIGURE 3: ICC RECOVERY ACROSS RUNS ####
-# reads:  artifacts/recovery_population.rds
-# writes: output/09_icc_recovery.{pdf,png}, output/09_icc_recovery.csv, artifacts/figure_3.rds
+# reads:  artifacts/recovery.rds
+# writes: output/12_icc_recovery.{pdf,png}, output/12_icc_recovery.csv, artifacts/figure_3.rds
 #
-# One point per ICC per run (3 runs x sigma, item profile, tau): true ICC (x) vs posterior median
-# (y) with its 95% interval. Panels: consistency and agreement. [0, 1] on both axes, identity
-# line dashed. The table lists every ICC with its true value, interval and coverage.
+# One point per ICC per run (3 runs x sigma, item profile, tau): true ICC (x) vs posterior median (y)
+# with its 95% interval. Panels: consistency and agreement. [0, 1] on both axes, identity line dashed.
+# The table lists every ICC with its true value, interval and coverage.
 
-recovery_population <- readRDS(file.path(artifacts_dir, "recovery_population.rds"))
+recovery <- readRDS(file.path(artifacts_dir, "recovery.rds"))
 
 icc_parameters <- tribble(
-  ~parameter,      ~quantity,                ~type,
-  "icc_sigma",     "sigma",                  "Consistency",
-  "icc_A_sigma",   "sigma",                  "Agreement",
-  "icc_profile_C", "Item profile (15 items)", "Consistency",
-  "icc_profile_A", "Item profile (15 items)", "Agreement",
-  "icc_tau",       "tau (None)",             "Consistency",
-  "icc_A_tau",     "tau (None)",             "Agreement"
+  ~parameter,              ~quantity,                 ~type,
+  "sigma_icc_consistency", "sigma",                   "Consistency",
+  "sigma_icc_agreement",   "sigma",                   "Agreement",
+  "u_sym_icc_consistency", "Item profile (15 items)", "Consistency",
+  "u_sym_icc_agreement",   "Item profile (15 items)", "Agreement",
+  "u_tau_icc_consistency", "tau (None)",              "Consistency",
+  "u_tau_icc_agreement",   "tau (None)",              "Agreement"
 ) |>
   mutate(quantity = factor(quantity, levels = unique(quantity)),
          type     = factor(type, levels = c("Consistency", "Agreement")))
 
-icc_recovery_table <- recovery_population |>
+icc_recovery_table <- recovery |>
   inner_join(icc_parameters, by = "parameter") |>
   mutate(run_label = run_labels[run]) |>
   select(run, run_label, quantity, type, parameter, true_value, median, lower, upper, covered) |>
   arrange(quantity, type, run)
 print(icc_recovery_table, n = Inf, width = Inf)
-write_csv(icc_recovery_table, file.path(output_dir, "09_icc_recovery.csv"))
+write_csv(icc_recovery_table, file.path(output_dir, "12_icc_recovery.csv"))
 
 df_labels <- icc_recovery_table |>
   group_by(type) |>
@@ -51,6 +51,6 @@ figure_3 <- ggplot(icc_recovery_table, aes(x = true_value, y = median, colour = 
   labs(x = "True ICC", y = "Posterior median ICC (95% interval)")
 
 saveRDS(figure_3, file.path(artifacts_dir, "figure_3.rds"))
-plot_name <- "09_icc_recovery"
+plot_name <- "12_icc_recovery"
 ggsave(file.path(output_dir, paste0(plot_name, ".pdf")), plot = figure_3, width = 10, height = 6, bg = "white")
 ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = figure_3, width = 10, height = 6, dpi = 300, bg = "white")
