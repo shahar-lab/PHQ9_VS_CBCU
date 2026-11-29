@@ -1,0 +1,11 @@
+2026-11-29 04:08:39 | START overnight fit/recovery 
+2026-11-29 04:08:39 | fit_run_names=run_2, run_3 chains=4 warmup=500 sampling=500 
+2026-11-29 04:08:39 | Step 09: build true_values tables 
+2026-11-29 04:08:39 | Step 10: fit models 
+2026-11-29 06:32:56 | Step 11: extract recovery 
+2026-11-29 06:32:57 | Steps 12-16: convergence + recovery figures 
+2026-11-29 06:33:06 | Refresh run markdown (includes recovery sections) 
+2026-11-29 06:33:07 | ERROR: ℹ In argument: `pearson_r = if (n() > 2 && sd(true_value) > 0) cor(true_value, median) else NA_real_`.
+ℹ In group 3: `parameter = "choice_prediction_symptoms"`.
+Caused by error in `if (n() > 2 && sd(true_value) > 0) ...`:
+! missing value where TRUE/FALSE needed 

@@ -9,7 +9,9 @@
 # Utility 16 is None (tau). Choices are not simulated here — that is a later step.
 
 for (run_index in seq_along(run_names)) {
-  run_dir <- file.path(artifacts_dir, run_names[run_index])
+  run_name   <- run_names[run_index]
+  n_subjects <- as.integer(n_subjects_runs[[run_name]])
+  run_dir    <- file.path(artifacts_dir, run_name)
   dir.create(run_dir, showWarnings = FALSE)
 
   # Locations: the 15 items drawn and centred; None fixed; shifted so that all 16 sum to zero

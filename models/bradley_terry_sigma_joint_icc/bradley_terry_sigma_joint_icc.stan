@@ -135,7 +135,6 @@ generated quantities {
   // sigma_session_effect_logscale                                                // parameter
   // u_location                                                                   // parameter
   // u_session_effect                                                             // parameter
-  // u_scale                                                                      // fixed at 1
 
 
   // #### Individual parameters ####

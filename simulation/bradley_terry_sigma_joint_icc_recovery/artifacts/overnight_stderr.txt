@@ -1,0 +1,81 @@
+here() starts at D:/OneDrive - Tel-Aviv University/github/PHQ9_VS_CBCU
+── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+✔ dplyr     1.2.1     ✔ readr     2.2.0
+✔ forcats   1.0.1     ✔ stringr   1.6.0
+✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+✔ purrr     1.2.2     
+── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+This is cmdstanr version 0.9.0
+- CmdStanR documentation and vignettes: mc-stan.org/cmdstanr
+- CmdStan path: C:/Users/user/.cmdstan/cmdstan-2.36.0
+- CmdStan version: 2.36.0
+
+A newer version of CmdStan is available. See ?install_cmdstan() to install it.
+To disable this check set option or environment variable cmdstanr_no_ver_check=TRUE.
+This is posterior version 1.7.0
+
+Attaching package: 'posterior'
+
+The following objects are masked from 'package:stats':
+
+    mad, sd, var
+
+The following objects are masked from 'package:base':
+
+    %in%, match
+
+
+Attaching package: 'gridExtra'
+
+The following object is masked from 'package:dplyr':
+
+    combine
+
+Warning message:
+package 'officer' was built under R version 4.6.1 
+
+Attaching package: 'flextable'
+
+The following object is masked from 'package:purrr':
+
+    compose
+
+Warning message:
+package 'flextable' was built under R version 4.6.1 
+==== Fitting run_1 (N = 200) ====
+Clinical read-outs from 500 thinned draws (every 4th)
+Summarising 22000 clinical quantities from 500 draws …
+==== Fitting run_2 (N = 400) ====
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: bradley_terry_sigma_joint_icc_model_namespace::log_prob: sigma_subject_per_session[1, 1] is nan, but must be greater than or equal to 0.000000 (in 'C:/Users/user/AppData/Local/Temp/RtmpyIDAdz/model-f9c835f23989.stan', line 54, column 2 to column 78)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Clinical read-outs from 500 thinned draws (every 4th)
+Summarising 44000 clinical quantities from 500 draws …
+==== Fitting run_3 (N = 600) ====
+Chain 1 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 1 Exception: bradley_terry_sigma_joint_icc_model_namespace::log_prob: sigma_subject_per_session[1, 1] is nan, but must be greater than or equal to 0.000000 (in 'C:/Users/user/AppData/Local/Temp/RtmpyIDAdz/model-f9c835f23989.stan', line 54, column 2 to column 78)
+Chain 1 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 1 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 1 
+Chain 2 Informational Message: The current Metropolis proposal is about to be rejected because of the following issue:
+Chain 2 Exception: bradley_terry_sigma_joint_icc_model_namespace::log_prob: sigma_subject_per_session[1, 1] is nan, but must be greater than or equal to 0.000000 (in 'C:/Users/user/AppData/Local/Temp/RtmpyIDAdz/model-f9c835f23989.stan', line 54, column 2 to column 78)
+Chain 2 If this warning occurs sporadically, such as for highly constrained variable types like covariance matrices, then the sampler is fine,
+Chain 2 but if this warning occurs often then your model may be either severely ill-conditioned or misspecified.
+Chain 2 
+Clinical read-outs from 500 thinned draws (every 4th)
+Summarising 66000 clinical quantities from 500 draws …
+Warning messages:
+1: Dropping 'draws_df' class as required metadata was removed. 
+2: Dropping 'draws_df' class as required metadata was removed. 
+3: Dropping 'draws_df' class as required metadata was removed. 
+Error in source(file.path(code_dir, "15_plot_icc_recovery.R")) : 
+  D:/OneDrive - Tel-Aviv University/github/PHQ9_VS_CBCU/simulation/bradley_terry_sigma_joint_icc_recovery/code/15_plot_icc_reco:1:1: unexpected input
+1: ﻿
+    ^
+Execution halted

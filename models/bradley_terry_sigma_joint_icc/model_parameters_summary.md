@@ -141,7 +141,9 @@ Other ways to measure choice consistency from the fitted utilities, to compare w
 <tr><th>Level</th><th>Name</th><th>What it is</th><th>Varies by</th><th>Role</th></tr>
 <tr><td>Individual</td><td><code>u_subject_per_session_sd</code></td><td>SD of the subject's utilities in session j</td><td>subject, session</td><td>derived in R; for reporting only</td></tr>
 <tr><td>Individual</td><td><code>choice_prediction</code></td><td>mean model probability of the chosen option (A, B or None), all trials</td><td>subject, session</td><td>derived in R; for reporting only</td></tr>
+<tr><td>Individual</td><td><code>choice_prediction_max</code></td><td>mean model probability of the highest-utility option on each trial (A, B or None); drops sampling noise from which option was drawn</td><td>subject, session</td><td>derived in R; for reporting only</td></tr>
 <tr><td>Individual</td><td><code>choice_prediction_symptoms</code></td><td>mean model probability of the chosen symptom (A vs B), trials where a symptom was chosen</td><td>subject, session</td><td>derived in R; for reporting only</td></tr>
+<tr><td>Individual</td><td><code>disc_max_q1</code> / <code>disc_max_median</code> / <code>disc_max_q3</code> / <code>disc_max_q4</code></td><td><code>plogis(u_max - u_ref)</code> on the 15 item utilities: prefer max over Q1 / median / Q3 / Q4, where Q4 = second-highest item (not the max)</td><td>subject, session</td><td>derived in R; for reporting only</td></tr>
 </table>
 
 
@@ -154,6 +156,7 @@ Which symptoms weigh most for a subject in a session, on a scale a clinician can
 <tr><th>Level</th><th>Name</th><th>What it is</th><th>Varies by</th><th>Role</th></tr>
 <tr><td>Individual</td><td><code>u_sym_overall_probability</code></td><td>probability that symptom k is chosen when all 15 symptoms are offered at once (softmax over the 15); sums to 1</td><td>subject, session, symptom</td><td>derived in R; for reporting only</td></tr>
 <tr><td>Individual</td><td><code>u_sym_pairwise_probability</code></td><td>mean probability that symptom k is chosen when paired with each other symptom; 0.5 = average</td><td>subject, session, symptom</td><td>derived in R; for reporting only</td></tr>
+<tr><td>Individual</td><td><code>u_sym_offer_choice_rate</code></td><td>empirical share of trials where symptom k was chosen, among trials where k was offered (None counts as not choosing k)</td><td>subject, session, symptom</td><td>derived in R from trial choices; for reporting only</td></tr>
 </table>
 
 ## Burden read-outs

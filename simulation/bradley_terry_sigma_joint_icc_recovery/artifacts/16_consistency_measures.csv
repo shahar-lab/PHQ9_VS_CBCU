@@ -1,0 +1,9 @@
+run,parameter,r_true_sigma_vs_true_measure,r_true_sigma_vs_recovered_measure
+run_2,choice_prediction,0.625415573899181,0.58238821051841
+run_2,choice_prediction_symptoms,0.5338858862383482,0.5871954860614994
+run_2,sigma_subject_per_session,1,0.7707531367607542
+run_2,u_subject_per_session_sd,0.916795053297855,0.7451272230816954
+run_3,choice_prediction,0.6011857206110552,0.5549777400560333
+run_3,choice_prediction_symptoms,0.5763170323573482,0.5052418983466568
+run_3,sigma_subject_per_session,1,0.7629697499539382
+run_3,u_subject_per_session_sd,0.9306600957635877,0.7470972080587212

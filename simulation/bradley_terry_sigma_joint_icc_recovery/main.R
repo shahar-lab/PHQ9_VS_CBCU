@@ -9,88 +9,112 @@ library(posterior)
 library(ggplot2)
 library(ggdist)
 library(patchwork)
+library(grid)
+library(gridExtra)
 library(officer)
 library(flextable)
 
 # Directories
-project_root  <- here::here()
-job_dir       <- file.path(project_root, "simulation", "bradley_terry_sigma_joint_icc_recovery")
-code_dir      <- file.path(job_dir, "code")
-artifacts_dir <- file.path(job_dir, "artifacts")
-output_dir    <- file.path(job_dir, "output")
-models_dir    <- file.path(project_root, "models")
+project_root   <- here::here()
+job_dir        <- file.path(project_root, "simulation", "bradley_terry_sigma_joint_icc_recovery")
+code_dir       <- file.path(job_dir, "code")
+artifacts_dir  <- file.path(job_dir, "artifacts")
+output_dir     <- file.path(job_dir, "output")
+output_png_dir <- file.path(output_dir, "PNG")
+models_dir     <- file.path(project_root, "models")
 dir.create(artifacts_dir, showWarnings = FALSE)
 dir.create(output_dir, showWarnings = FALSE)
+dir.create(output_png_dir, showWarnings = FALSE)
 
-# Models (equal names: recovery)
 generative_model <- "bradley_terry_sigma_joint_icc"
 fitted_model     <- "bradley_terry_sigma_joint_icc"
 
 source(file.path(models_dir, generative_model, paste0(generative_model, ".R")))
-# generate_subject_session(); compute_clinical_readouts(); compute_clinical_readouts_draws()
-
-# Names and equations: models/bradley_terry_sigma_joint_icc/model_parameters_summary.md
+source(file.path(code_dir, "func", "run_report.R"))
 
 
 #### DESIGN ####
 
-n_subjects            <- 185                   # the real sample
+# Sample-size recovery: excellent ICC in every run; N varies.
+n_subjects_runs       <- c(200L, 400L, 600L)
 n_sessions            <- 2
-n_items               <- 15                    # real items, not counting None
-n_utilities           <- n_items + 1           # items + None
-none_index            <- n_utilities           # None is the last utility
-n_trials              <- choose(n_items, 2)    # 105 per subject per session: every pair once
-session_effect_coding <- c(-0.5, 0.5)          # location = session midpoint; session effect = session 2 - session 1
+n_items               <- 15
+n_utilities           <- n_items + 1
+none_index            <- n_utilities
+n_trials              <- choose(n_items, 2)
+session_effect_coding <- c(-0.5, 0.5)
+
+# Alias used only when a script forgets the per-run value (overwritten in each loop)
+n_subjects <- n_subjects_runs[[1]]
 
 
 #### TRUE VALUES ####
 
-# Three runs, crossed so that the three consistency ICCs are not tied to each other
-sigma_icc_consistency_runs <- c(0.5, 0.7, 0.9)
-u_sym_icc_consistency_runs <- c(0.8, 0.6, 0.4)   # shared by the 15 items (Hypothesis 1)
-u_tau_icc_consistency_runs <- c(0.7, 0.9, 0.5)   # None
-run_names  <- sprintf("run_%d", seq_along(sigma_icc_consistency_runs))
-run_labels <- setNames(sprintf("Run %d: true ICC consistency sigma %.1f, items %.1f, tau %.1f",
-                               seq_along(run_names), sigma_icc_consistency_runs,
-                               u_sym_icc_consistency_runs, u_tau_icc_consistency_runs), run_names)
+consistency_icc <- 0.90   # excellent for all runs (sigma, items, tau)
+run_names  <- sprintf("run_%d", seq_along(n_subjects_runs))
+names(n_subjects_runs) <- run_names
+run_labels <- setNames(
+  sprintf("Run %d: N = %d, excellent ICC = %.2f (sigma, items, tau)",
+          seq_along(run_names), n_subjects_runs, consistency_icc),
+  run_names
+)
+consistency_labels <- sprintf("N=%d", n_subjects_runs)
+names(consistency_labels) <- run_names
 
-# sigma (log scale), matched to the real data (analysis/sigma): median sigma ~5.2 at the session
-# midpoint, about 22% higher in session 2 than in session 1
+sigma_icc_consistency_runs <- rep(consistency_icc, length(run_names))
+u_sym_icc_consistency_runs <- rep(consistency_icc, length(run_names))
+u_tau_icc_consistency_runs <- rep(consistency_icc, length(run_names))
+
 sigma_location_logscale       <- 1.65
 sigma_scale_logscale          <- 0.45
-sigma_session_effect_logscale <- 0.20
+sigma_session_effect_logscale <- 0.05
 
-# Utilities (population values describe the utility before it is multiplied by sigma)
-u_scale                 <- 1      # fixed for identification, as in the .stan
-u_sym_location_spread   <- 0.7    # SD the 15 item locations are drawn from
-u_tau_location          <- -0.25  # None location, fixed: ~27% None choices, as in the real data (27.5%)
-u_session_effect_spread <- 0.3    # SD the 16 session effects are drawn from
+u_scale                 <- 1
+u_sym_location_spread   <- 0.7
+u_tau_location          <- -0.25
+u_session_effect_spread <- 0.05
 
 
 #### SAMPLER ####
 
-# One joint fit (both sessions) per run. Several hours each.
-n_chains   <- 4
-n_warmup   <- 3000
-n_sampling <- 2000
+n_chains      <- 4
+n_warmup      <- 500
+n_sampling    <- 500
+fit_run_names <- run_names
 
 
 #### EXECUTE PIPELINE ####
 
-# Generating parameters
+set.seed(20261129)
+
 source(file.path(code_dir, "01_generate_parameters.R"))
 source(file.path(code_dir, "02_plot_parameters.R"))
+refresh_all_run_markdown()
 
-source(file.path(code_dir, "03_generate_data.R"))
-source(file.path(code_dir, "04_compute_true_reporting_quantities.R"))
-source(file.path(code_dir, "05_compute_true_clinical_readouts.R"))
-source(file.path(code_dir, "06_build_true_values_table.R"))
-source(file.path(code_dir, "07_fit_model.R"))
-source(file.path(code_dir, "08_extract_recovery.R"))
-source(file.path(code_dir, "09_report_convergence.R"))          # read first
-source(file.path(code_dir, "10_plot_population_location.R"))    # Figure 1
-source(file.path(code_dir, "11_plot_icc_posteriors.R"))         # Figure 2
-source(file.path(code_dir, "12_plot_icc_recovery.R"))           # Figure 3
-source(file.path(code_dir, "13_plot_individual_recovery.R"))    # Figure 4 and the consistency-measure table
-source(file.path(code_dir, "14_compile_recovery_pdf.R"))
-source(file.path(code_dir, "15_write_recovery_docx.R"))
+source(file.path(code_dir, "04_generate_data.R"))
+
+source(file.path(code_dir, "05_compute_true_reporting_quantities.R"))
+source(file.path(code_dir, "06_compute_true_clinical_readouts.R"))
+source(file.path(code_dir, "07_plot_clinical_consistency.R"))
+source(file.path(code_dir, "08_plot_clinical_utilities.R"))
+refresh_all_run_markdown()
+
+source(file.path(code_dir, "09_build_true_values_table.R"))
+source(file.path(code_dir, "10_fit_model.R"))
+source(file.path(code_dir, "11_extract_recovery.R"))
+refresh_all_run_markdown()
+
+source(file.path(code_dir, "12_report_convergence.R"))
+source(file.path(code_dir, "13_plot_population_sigma.R"))
+source(file.path(code_dir, "14_plot_icc_posteriors.R"))
+source(file.path(code_dir, "15_plot_icc_recovery.R"))
+source(file.path(code_dir, "16_plot_population_u_location.R"))
+source(file.path(code_dir, "17_plot_individual_u_recovery.R"))
+source(file.path(code_dir, "18_plot_clinical_recovery.R"))
+source(file.path(code_dir, "21_plot_population_recovery.R"))  # free + derived panels
+source(file.path(code_dir, "22_plot_individual_subject.R"))  # subject-level scatters
+source(file.path(code_dir, "19_compile_recovery_pdf.R"))
+source(file.path(code_dir, "20_write_recovery_docx.R"))
+refresh_all_run_markdown()
+
+compile_run_pdfs()
