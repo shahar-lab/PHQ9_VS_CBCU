@@ -1,0 +1,64 @@
+# Analysis Notebook: sigma_joint_icc
+
+**Model:** `models/bradley_terry_sigma_joint_icc/bradley_terry_sigma_joint_icc.stan`, used unchanged (names and equations: `models/bradley_terry_sigma_joint_icc/model_parameters_summary.md`), fit to `data/processed/cbcu.csv`.
+**Recovery:** `simulation/bradley_terry_sigma_joint_icc_recovery/`
+**Date Created:** 2026-12-01
+
+## 1. Hypotheses
+
+Estimate test-retest reliability of the CBCU task in one step. Both sessions are fitted
+together, and the consistency ICCs of choice consistency (sigma), of the symptom profile
+(the 15 item utilities, one shared ICC; Hypothesis 1, eq. [1]) and of the None utility (tau)
+are model parameters. The agreement ICCs (Hypothesis 1, eq. [2] for the items) are derived from
+them and the session effects. This replaces the two-step ICC (per-session fits, then brms on
+posterior medians) used in `analysis/sigma/`.
+
+## 2. Design notes
+
+i = participant, j = session (time1 = 1, time2 = 2; coding -1/2, +1/2, so the session effect is
+time2 - time1), k = utility (1-15 symptoms, 16 = None = tau).
+
+```
+log sigma[i,j] = sigma_location_logscale + sigma_session_effect_logscale * c_j
+               + sigma_scale_logscale * ( sqrt(sigma_icc_consistency) * z_i + sqrt(1 - sigma_icc_consistency) * e_ij )
+u[i,j,k]       = sigma[i,j] * ( u_location[k] + u_session_effect[k] * c_j + sqrt(16/15) * centred(ICC-weighted z_ik, e_ijk) )
+choice         : softmax over u[A], u[B], u[None]
+```
+
+* **Data:** 185 participants, both sessions each, 105 trials per session (38,850 trials).
+  Choice: left = A, right = B, skip = None. No exclusions beyond `data/processed/`.
+* **sigma population shape:** log-normal (the model as is). Discussed on 2026-12-01: the
+  per-session sigma medians from `analysis/sigma/` are left-skewed, strongly so on the log
+  scale (skew of log sigma -1.8 / -2.4). A half-normal (natural-scale) joint-ICC variant
+  would be a new `models/` pair with its own recovery; not part of this job.
+* **Sampling:** Stan via cmdstanr, 4 chains, 2000 warmup, 2000 sampling, `init = 0.5` (set in `main.R`).
+  The fit object is not saved; population draws and individual summaries are.
+
+## 3. Priors
+
+Defined in the `.stan` file's `model {}` block.
+
+| Parameter | Prior |
+|---|---|
+| `sigma_location_logscale` | Normal(1.6, 0.75) (median sigma about 5) |
+| `sigma_scale_logscale` | Half-Normal(0, 1) |
+| `sigma_session_effect_logscale` | Normal(0, 0.5) |
+| `sigma_icc_consistency`, `u_sym_icc_consistency`, `u_tau_icc_consistency` | Beta(1, 1) |
+| `u_location` (16, sum-to-zero) | Normal(0, 1) per utility |
+| `u_session_effect` (16, sum-to-zero) | Normal(0, 0.5) per utility |
+| individual z-scores | Normal(0, 1) |
+
+## 4. Outputs
+
+- `output/03_diagnostic.pdf`, `output/03_convergence.csv`: divergences, max treedepth, E-BFMI per chain;
+  R-hat and bulk/tail ESS for every population quantity; worst R-hat and ESS over the individual
+  quantities; rank plots; pairs plot of the population scalars. Read first.
+- `output/04_icc_posteriors.{pdf,png}`: ICC posteriors for sigma, items and tau, consistency vs agreement, x 0-1, 90% CI.
+- `output/05_sigma_population.{pdf,png}`: location, scale and session effect of log sigma.
+- `output/06_u_location.{pdf,png}`, `output/06_u_session_effect.{pdf,png}`: 16 panels each, before multiplying by sigma.
+- `artifacts/participant_parameters.csv`: posterior medians per participant per session (sigma,
+  u_1..u_15, tau), PHQ-9 left-joined by (prolific_id, time).
+
+## 5. Findings / Summary
+
+* (Leave this section blank until the model is completely fitted and evaluated).
