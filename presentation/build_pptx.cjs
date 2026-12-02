@@ -1,0 +1,310 @@
+// Builds cbcu_presentation.pptx from the figures in analysis/sigma_joint_icc/output/.
+// Rerun after the model is refitted:  node build_pptx.cjs
+const path = require("path");
+const pptxgen = require("pptxgenjs");
+
+const project_root = path.join(__dirname, "..");
+const fig_dir      = path.join(project_root, "analysis", "sigma_joint_icc", "output");
+const out_file     = path.join(__dirname, "cbcu_presentation.pptx");
+const { applyTheme } = require("./apply_theme.cjs"); // writes THEME colours into the deck
+
+const THEME = {
+  name: "CBCU clean",
+  headFontFace: "Calibri",
+  bodyFontFace: "Calibri",
+  colors: {
+    dk1: "1A1D23", lt1: "FFFFFF", dk2: "5F6672", lt2: "F4F5F7",
+    accent1: "0072B2", accent2: "E69F00", accent3: "E3E5E9", accent4: "C9CED6",
+    accent5: "009E73", accent6: "D55E00", hlink: "0072B2", folHlink: "5F6672",
+  },
+};
+const HEX = THEME.colors;
+
+const pres = new pptxgen();
+pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 in
+pres.title  = "Measuring depression by choice";
+pres.author = "Shahar-Lab";
+pres.theme  = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+const C = pres.SchemeColor;
+
+const W = 13.333, M = 0.6, CW = W - 2 * M;
+
+//### LAYOUTS ####
+
+pres.defineSlideMaster({
+  title: "Cover",
+  background: { color: HEX.lt1 },
+  objects: [
+    { placeholder: { options: { name: "eyebrow", type: "body", align: "left", x: M, y: 1.9, w: CW, h: 0.4, fontSize: 13, bold: true, color: C.accent1, charSpacing: 2, margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", align: "left", x: M, y: 2.35, w: CW, h: 1.0, fontSize: 54, bold: true, color: C.text1, valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "subtitle", type: "body", align: "left", x: M, y: 3.5, w: 11, h: 0.9, fontSize: 20, color: C.text2, valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "authors", type: "body", align: "left", x: M, y: 4.6, w: CW, h: 0.4, fontSize: 14, color: C.text2, margin: 0 }, text: "" } },
+  ],
+});
+
+pres.defineSlideMaster({
+  title: "Section",
+  background: { color: HEX.lt1 },
+  objects: [
+    { placeholder: { options: { name: "eyebrow", type: "body", align: "left", x: 3.2, y: 2.75, w: 7, h: 0.4, fontSize: 13, bold: true, color: C.accent1, charSpacing: 2, margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", align: "left", x: 3.2, y: 3.15, w: 8, h: 1.0, fontSize: 48, bold: true, color: C.text1, margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "subtitle", type: "body", align: "left", x: 3.2, y: 4.2, w: 8, h: 0.6, fontSize: 20, color: C.text2, margin: 0 }, text: "" } },
+  ],
+});
+
+pres.defineSlideMaster({
+  title: "Content",
+  background: { color: HEX.lt1 },
+  objects: [
+    { placeholder: { options: { name: "eyebrow", type: "body", align: "left", x: M, y: 0.45, w: 8, h: 0.35, fontSize: 12, bold: true, color: C.accent1, charSpacing: 2, margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", align: "left", x: M, y: 0.8, w: CW, h: 0.8, fontSize: 36, bold: true, color: C.text1, valign: "top", margin: 0 }, text: "" } },
+  ],
+  slideNumber: { x: W - M - 0.6, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: HEX.dk2, align: "right" },
+});
+
+//### HELPERS ####
+
+function content(section, eyebrow, title) {
+  const s = pres.addSlide({ masterName: "Content", sectionTitle: section });
+  s.addText(eyebrow.toUpperCase(), { placeholder: "eyebrow" });
+  s.addText(title, { placeholder: "title" });
+  return s;
+}
+
+function text(s, str, opt) {
+  s.addText(str, Object.assign({ isTextBox: true, margin: 0, fontSize: 16, color: C.text1, valign: "top" }, opt));
+}
+
+function card(s, x, y, w, h, name) {
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: C.background2 }, line: { type: "none" }, objectName: name });
+}
+
+function rule(s, x, y, w, name) {
+  s.addShape(pres.shapes.LINE, { x, y, w, h: 0, line: { color: C.accent3, width: 1 }, objectName: name });
+}
+
+function placeholderBox(s, x, y, w, h, head, sub, name) {
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: C.background2 }, line: { color: C.accent4, width: 1.25, dashType: "dash" }, objectName: name });
+  text(s, [
+    { text: head, options: { bold: true, fontSize: 18, color: C.text2, breakLine: true } },
+    { text: sub, options: { fontSize: 14, color: C.text2 } },
+  ], { x, y, w, h, align: "center", valign: "middle", paraSpaceAfter: 4 });
+}
+
+//### 1. COVER ####
+
+pres.addSection({ title: "Background" });
+let s = pres.addSlide({ masterName: "Cover", sectionTitle: "Background" });
+s.addText("SHAHAR-LAB · TEL AVIV UNIVERSITY", { placeholder: "eyebrow" });
+s.addText("Measuring depression by choice", { placeholder: "title" });
+s.addText("Test-retest reliability of a pairwise-choice task (CBCU) compared with the PHQ-9 questionnaire", { placeholder: "subtitle" });
+s.addText("Lihi Nagar · Ido Ben-Artzi · Michal Kahn · Yair Bar-Haim · Nitzan Shahar", { placeholder: "authors" });
+s.addNotes("Opening: the PHQ-9 is the standard, but a Likert rating carries less information than we treat it as carrying.");
+
+//### 2. ATTENTION AND UNCERTAINTY ####
+
+s = content("Background", "The problem", "What a questionnaire rating can't tell us");
+const cw = (CW - 0.4) / 2, cy = 1.95, ch = 4.85, x2 = M + cw + 0.4;
+
+card(s, M, cy, cw, ch, "Attention card");
+text(s, "Attention", { x: M + 0.4, y: cy + 0.35, w: cw - 0.8, h: 0.45, fontSize: 22, bold: true });
+["0", "1", "2", "3"].forEach((v, i) => {
+  const on = v === "3";
+  s.addShape(pres.shapes.OVAL, { x: M + 0.4 + i * 0.75, y: cy + 1.05, w: 0.6, h: 0.6, fill: { color: on ? C.text1 : C.background1 }, line: { color: on ? C.text1 : C.accent4, width: 1.25 }, objectName: `Likert option ${v}` });
+  text(s, v, { x: M + 0.4 + i * 0.75, y: cy + 1.05, w: 0.6, h: 0.6, align: "center", valign: "middle", fontSize: 16, bold: on, color: on ? C.background1 : C.text2 });
+});
+text(s, "“Feeling tired or having little energy”", { x: M + 0.4, y: cy + 1.8, w: cw - 0.8, h: 0.35, fontSize: 13, italic: true, color: C.text2 });
+text(s, [
+  { text: "A severe symptom?", options: { bold: true, breakLine: true } },
+  { text: "or ", options: { color: C.text2 } },
+  { text: "an inattentive respondent?", options: { bold: true } },
+], { x: M + 0.4, y: cy + 2.3, w: cw - 0.8, h: 0.8, fontSize: 18 });
+text(s, "A single rating has no built-in way to detect a lack of attention. A high score looks the same either way.", { x: M + 0.4, y: cy + 3.25, w: cw - 0.8, h: 1.2, color: C.text2 });
+
+card(s, x2, cy, cw, ch, "Uncertainty card");
+text(s, "Uncertainty", { x: x2 + 0.4, y: cy + 0.35, w: cw - 0.8, h: 0.45, fontSize: 22, bold: true });
+[["Item 1", "certain"], ["Item 2", "guessing"], ["Item 3", "unsure"]].forEach(([item, conf], i) => {
+  const ry = cy + 1.0 + i * 0.5;
+  text(s, item, { x: x2 + 0.4, y: ry, w: 2.0, h: 0.4, valign: "middle" });
+  text(s, "2", { x: x2 + 2.6, y: ry, w: 0.6, h: 0.4, valign: "middle", align: "center", bold: true });
+  text(s, conf, { x: x2 + cw - 2.4, y: ry, w: 2.0, h: 0.4, valign: "middle", align: "right", fontSize: 14, italic: true, color: i === 0 ? C.text1 : C.text2 });
+  rule(s, x2 + 0.4, ry + 0.45, cw - 0.8, `Item row line ${i + 1}`);
+});
+text(s, "Sum score: every item counts the same", { x: x2 + 0.4, y: cy + 2.55, w: cw - 0.8, h: 0.35, fontSize: 13, italic: true, color: C.text2 });
+text(s, "The respondent's confidence in each rating is never recorded, so every item is treated as equally indicative.", { x: x2 + 0.4, y: cy + 3.25, w: cw - 0.8, h: 1.2, color: C.text2 });
+s.addNotes("Attention: infrequency items can flag pervasive inattention, but they say nothing about any specific rating.\nUncertainty: a 2 given confidently and a 2 given as a guess enter the sum identically.");
+
+//### 3. RESPONSE STYLES ####
+
+s = content("Background", "The problem", "Response styles shape Likert ratings");
+text(s, "Acquiescence", { x: M, y: 2.05, w: 5.4, h: 0.45, fontSize: 22, bold: true });
+text(s, "A tendency to agree with or endorse items whatever their content.", { x: M, y: 2.55, w: 5.4, h: 0.8, color: C.text2 });
+text(s, "Extreme response style (ERS)", { x: M, y: 3.6, w: 5.4, h: 0.45, fontSize: 22, bold: true });
+text(s, "A tendency to use the ends of the scale instead of the middle.", { x: M, y: 4.1, w: 5.4, h: 0.8, color: C.text2 });
+
+card(s, x2, 1.95, cw, 3.55, "Response style illustration");
+const dot_x = [x2 + 3.15, x2 + 3.75, x2 + 4.35, x2 + 4.95];
+dot_x.forEach((dx, i) => text(s, String(i), { x: dx - 0.2, y: 2.25, w: 0.4, h: 0.3, align: "center", fontSize: 13, color: C.text2 }));
+[["Moderate responder", 1], ["Acquiescent responder", 2], ["Extreme responder", 3]].forEach(([lab, on], r) => {
+  const ry = 2.75 + r * 0.6;
+  text(s, lab, { x: x2 + 0.4, y: ry, w: 2.6, h: 0.4, valign: "middle" });
+  dot_x.forEach((dx, i) => s.addShape(pres.shapes.OVAL, {
+    x: dx - 0.12, y: ry + 0.08, w: 0.24, h: 0.24,
+    fill: { color: i === on ? C.accent1 : C.background1 }, line: { color: i === on ? C.accent1 : C.accent4, width: 1 },
+    objectName: `${lab} option ${i}`,
+  }));
+});
+text(s, "Same experience of a symptom, three different ratings", { x: x2 + 0.4, y: 4.75, w: cw - 0.8, h: 0.35, fontSize: 13, italic: true, color: C.text2 });
+text(s, "The score mixes the symptom with the way the person uses the scale.", { x: M, y: 6.05, w: CW, h: 0.5, fontSize: 20, bold: true });
+s.addNotes("Illustration only, not data: three people with the same experience produce different ratings because of how they use the scale.");
+
+//### 4. TASK ####
+
+pres.addSection({ title: "Method" });
+s = content("Method", "The CBCU task", "Choose between two symptoms");
+card(s, M, 1.9, 6.3, 3.0, "Trial mock-up");
+text(s, "Which problem bothered you more over the past two weeks?", { x: M + 0.3, y: 2.1, w: 5.7, h: 0.5, align: "center", valign: "middle", bold: true });
+["Feeling tired or having little energy", "Trouble falling or staying asleep"].forEach((lab, i) => {
+  const bx = M + 0.3 + i * 2.95;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: 2.8, w: 2.75, h: 1.0, rectRadius: 0.08, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: `Option ${i === 0 ? "A" : "B"}` });
+  text(s, lab, { x: bx + 0.15, y: 2.8, w: 2.45, h: 1.0, align: "center", valign: "middle", fontSize: 15 });
+});
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1.95, y: 4.05, w: 2.4, h: 0.48, rectRadius: 0.24, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: "Neither option" });
+text(s, "Neither bothered me", { x: M + 1.95, y: 4.05, w: 2.4, h: 0.48, align: "center", valign: "middle", fontSize: 14, color: C.text2 });
+
+[["15", "symptoms: the PHQ-9 with compound items split"], ["105", "trials: every pair once, in 4 blocks"], ["2", "sessions, same procedure: PHQ-9, then CBCU"]].forEach(([n, lab], i) => {
+  const fy = 1.95 + i * 1.0;
+  text(s, n, { x: 7.45, y: fy, w: 1.3, h: 0.75, fontSize: 40, bold: true, valign: "middle" });
+  text(s, lab, { x: 8.85, y: fy, w: 3.9, h: 0.75, valign: "middle", color: C.text2 });
+  if (i < 2) rule(s, 7.45, fy + 0.88, 5.28, `Fact line ${i + 1}`);
+});
+
+card(s, M, 5.2, CW, 1.65, "Model summary");
+text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5.38, w: CW - 0.8, h: 0.3, fontSize: 11, bold: true, color: C.text2, charSpacing: 1 });
+[["Utilities", "The burden of each of the 15 symptoms"], ["τ (tau)", "The utility of “Neither”: an individual burden threshold"], ["σ (sigma)", "Choice consistency: separates signal from noisy responding"]].forEach(([h, d], i) => {
+  const mx = M + 0.4 + i * 3.95;
+  text(s, [
+    { text: h, options: { bold: true, fontSize: 16, breakLine: true } },
+    { text: d, options: { fontSize: 14, color: C.text2 } },
+  ], { x: mx, y: 5.78, w: 3.65, h: 0.95, paraSpaceAfter: 2 });
+});
+s.addNotes("Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
+
+//### 5. SAMPLE ####
+
+s = content("Method", "Sample", "Participants");
+text(s, [
+  { text: "240  ", options: { fontSize: 40, bold: true } },
+  { text: "began the study on Prolific", options: { fontSize: 16, color: C.text2 } },
+], { x: M, y: 1.95, w: 5.4, h: 0.7, valign: "middle" });
+s.addShape(pres.shapes.LINE, { x: M + 0.3, y: 2.8, w: 0, h: 1.7, line: { color: C.accent4, width: 1.5 }, objectName: "Flow connector" });
+["− 33 did not complete both sessions", "− 9 left the study window (> 2 times or > 30 s)", "− 13 made > 4 errors on the task quiz"].forEach((t, i) =>
+  text(s, t, { x: M + 0.6, y: 2.85 + i * 0.55, w: 4.9, h: 0.45, valign: "middle", fontSize: 15, color: C.text2 }));
+text(s, [
+  { text: "185  ", options: { fontSize: 40, bold: true, color: C.accent1 } },
+  { text: "in the final sample", options: { fontSize: 16, color: C.text2 } },
+], { x: M, y: 4.65, w: 5.4, h: 0.7, valign: "middle" });
+text(s, "No exclusions based on response times.", { x: M, y: 5.6, w: 5.4, h: 0.4, fontSize: 13, italic: true, color: C.text2 });
+
+const stats = [
+  ["38,850", "CBCU trials"], ["38.7", "mean age (SD 11.5; 19–66)"],
+  ["108 / 76", "women / men (1 not disclosed)"], ["23.8%", "prior diagnosis of depression"],
+  ["13.5%", "currently on medication for depression"], ["[ M (SD) ]", "PHQ-9 sum, time 1 — to add"],
+];
+stats.forEach(([n, lab], i) => {
+  const sx = 6.4 + (i % 2) * 3.25, sy = 1.95 + Math.floor(i / 2) * 1.55;
+  const ph = i === 5;
+  card(s, sx, sy, 3.05, 1.35, `Stat ${i + 1}`);
+  text(s, n, { x: sx + 0.3, y: sy + 0.2, w: 2.5, h: 0.55, fontSize: 28, bold: !ph, color: ph ? C.text2 : C.text1 });
+  text(s, lab, { x: sx + 0.3, y: sy + 0.78, w: 2.6, h: 0.45, fontSize: 14, color: C.text2 });
+});
+s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\nPHQ-9 sum descriptives still to be filled in.");
+
+//### 6-8. CLINICAL REPORT ####
+
+pres.addSection({ title: "Clinical report" });
+s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
+s.addText("RESULTS", { placeholder: "eyebrow" });
+s.addText("Clinical report", { placeholder: "title" });
+s.addText("What the task tells us about one person", { placeholder: "subtitle" });
+
+s = content("Clinical report", "Clinical report · example 1", "Symptom priorities for one participant");
+text(s, "Session 1 · PHQ-9 = 16 · 10 of 15 symptoms chosen over “Neither” · choice consistency at the 36th percentile", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
+// The PNG's own working title (top 155 of 1950 px) is cropped away; the line above replaces it.
+const rep_w = 11.4, rep_h_full = rep_w * 1950 / 4200, rep_crop = rep_h_full * 155 / 1950;
+s.addImage({
+  path: path.join(fig_dir, "14_clinical_report_v3_recommended.png"),
+  x: (W - rep_w) / 2, y: 2.05, w: rep_w, h: rep_h_full - rep_crop,
+  sizing: { type: "crop", x: 0, y: rep_crop, w: rep_w, h: rep_h_full - rep_crop },
+  altText: "Clinical report for one participant: win rate of each symptom against their other symptoms, coloured by PHQ-9 answer, and distance from the typical participant in SDs",
+});
+s.addNotes("A: win rate of each symptom against the person's other 14, coloured by their PHQ-9 answer for that item.\nB: distance from the typical participant, in SDs.\nPoint to where the CBCU separates items the PHQ-9 rated identically (several items all rated 3).\nPosterior medians only for now; intervals come after the refit with saved individual draws.");
+
+s = content("Clinical report", "Clinical report · more examples", "Further examples");
+placeholderBox(s, M, 1.95, cw, 4.8, "Example 2", "Clinical report for a second participant", "Placeholder example 2");
+placeholderBox(s, x2, 1.95, cw, 4.8, "Example 3", "Clinical report for a third participant", "Placeholder example 3");
+s.addNotes("Placeholder: add reports for further participants once generated (e.g. a low and a high PHQ-9 example).");
+
+//### 9-11. RESULTS ####
+
+pres.addSection({ title: "Results" });
+s = content("Results", "Results · population", "Symptom utilities");
+text(s, "Across the sample, both sessions", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
+text(s, [
+  { text: "Fatigue, sleep trouble and loss of interest carry the most burden", options: { bullet: true, breakLine: true } },
+  { text: "Thoughts of death or self-harm and slowed movement carry the least", options: { bullet: true, breakLine: true } },
+  { text: "“Neither” sits near the middle of the hierarchy", options: { bullet: true, breakLine: true } },
+  { text: "Individuals spread widely around each population value", options: { bullet: true } },
+], { x: M, y: 2.3, w: 5.6, h: 3.0, fontSize: 18, paraSpaceAfter: 12 });
+[["time 1", C.accent1], ["time 2", C.accent2], ["population (90% CI)", C.text1]].forEach(([lab, col], i) => {
+  const lx = M + [0, 1.25, 2.5][i];
+  s.addShape(pres.shapes.OVAL, { x: lx, y: 5.62, w: 0.16, h: 0.16, fill: { color: col }, line: { type: "none" }, objectName: `Legend ${lab}` });
+  text(s, lab, { x: lx + 0.25, y: 5.52, w: 2.2, h: 0.35, fontSize: 13, color: C.text2, valign: "middle" });
+});
+const pop_h = 6.85, pop_w = pop_h * 3000 / 3600;
+s.addImage({
+  path: path.join(fig_dir, "10_population_and_individual_u.png"),
+  x: W - M - pop_w + 0.25, y: 0.35, w: pop_w, h: pop_h,
+  altText: "Utility of each symptom and of None: individual participants at time 1 and time 2 as dots, population posterior with 90% CI in black",
+});
+s.addNotes("Each dot is one participant at one session (utility before sigma). The black eye shape is the posterior of the population utility with its 90% CI.\nItems are ordered by the population median.");
+
+s = content("Results", "Results · reliability", "Test-retest reliability");
+const hdr = (t, al) => ({ text: t, options: { bold: true, fontSize: 13, color: C.text2, align: al, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 1.5, color: HEX.dk1 }, { type: "none" }] } });
+const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 16, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 0.75, color: HEX.accent3 }, { type: "none" }] }, o) });
+const num = (t, hi, muted) => cell(t, { align: "right", bold: hi, color: hi ? C.accent1 : (muted ? C.text2 : C.text1) });
+s.addTable([
+  [hdr("", "left"), hdr("Consistency", "right"), hdr("Agreement", "right")],
+  [cell("Symptom utilities"), num("0.94", true), num("0.93")],
+  [cell("“Neither” (τ)"), num("0.94", true), num("0.94")],
+  [cell("Choice consistency (σ)"), num("0.82", true), num("0.76")],
+  [cell("PHQ-9 sum score", { color: C.text2 }), cell("0.92", { colspan: 2, align: "right", color: C.text2 })],
+  [cell("PHQ-9 items", { color: C.text2 }), cell("0.65", { colspan: 2, align: "right", color: C.text2 })],
+], { x: M, y: 1.95, w: 5.6, colW: [2.8, 1.4, 1.4], rowH: 0.5, margin: [0, 0.05, 0, 0.05], valign: "middle", objectName: "ICC table" });
+text(s, "ICC posterior medians, N = 185. CBCU: joint two-session model. PHQ-9: separate ICC fit (analysis/beta_tau_halfnormal_stz).", { x: M, y: 5.25, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
+const icc_h = 6.2;
+s.addImage({
+  path: path.join(fig_dir, "04_icc_posteriors.png"),
+  x: W - M - icc_h + 0.15, y: 0.6, w: icc_h, h: icc_h,
+  altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for sigma, the symptom utilities and None",
+});
+s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.65 for the PHQ-9 items.");
+
+s = content("Results", "Results · validity", "Relation to the PHQ-9");
+placeholderBox(s, M, 1.95, CW, 4.8, "Figure to come", "CBCU symptom utilities vs PHQ-9 item ratings · τ and σ vs PHQ-9 sum score", "Placeholder PHQ-9 relation");
+s.addNotes("Placeholder: no PHQ-9 correlation figure exists yet for the joint sigma model.");
+
+//### 12. END ####
+
+pres.addSection({ title: "Close" });
+s = pres.addSlide({ masterName: "Section", sectionTitle: "Close" });
+s.addText("SHAHAR-LAB · TEL AVIV UNIVERSITY", { placeholder: "eyebrow" });
+s.addText("Thank you", { placeholder: "title" });
+
+//### WRITE ####
+
+(async () => {
+  await pres.writeFile({ fileName: out_file });
+  await applyTheme(out_file, THEME);
+  console.log(`written: ${out_file}`);
+})();
