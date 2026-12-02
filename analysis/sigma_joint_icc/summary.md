@@ -67,10 +67,21 @@ Defined in the `.stan` file's `model {}` block.
   median utility (after sigma), with Spearman rho per item. Checks for over-shrinkage.
 - `output/10_population_and_individual_u.{pdf,png}`: 06 and 08 combined on one before-sigma axis:
   the posterior of u_location (slab, point, 90% CI) drawn over the individual dots.
+- `output/12_clinical_report_v1_probabilities`, `output/13_clinical_report_v2_utilities`,
+  `output/14_clinical_report_v3_recommended` (`.pdf`, `.png`): three draft designs of a clinical
+  report for one participant-session (`report_participant`, `report_session` in `main.R`),
+  compared with all participants at that session. v1: P(symptom over None) and win rate against
+  the person's other 14 symptoms. v2: utilities with None as a line and the sample median.
+  v3: win rate filled by the PHQ-9 answer, and distance from the population mean in SDs
+  (u / sigma minus u_location + u_session_effect * c_j). Posterior medians only, no intervals.
+  Read-outs computed in step 11 (`artifacts/clinical_report.rds`).
 - Item panels/rows in 06, 08, 09 and 10 are ordered by the median of u_location (PI's request, 2026-12-02).
 - 2026-12-02: added 08 and 09 (researcher's request), to check whether the hierarchical model lets
   individuals depart from the population utilities. Before-sigma individual spread is fixed at
   SD 1 for every utility (`u_scale = 1`), so items cannot differ in between-person variance.
+- 2026-12-02: added steps 11-14, the clinical report in three versions (researcher's request,
+  after reviewing drafts). Example: a PHQ-9 = 16 participant at session 1. No thresholds used.
+  Intervals to be added from `artifacts/draws_individual.rds` once the refit has saved it.
 
 ## 5. Findings / Summary
 
