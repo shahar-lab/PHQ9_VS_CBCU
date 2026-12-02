@@ -39,10 +39,13 @@ n_chains   <- 4
 n_warmup   <- 2000
 n_sampling <- 2000
 
+# Individual draws kept after the fit (thinned evenly from n_chains * n_sampling = 8000)
+n_draws_individual <- 1000
+
 #### EXECUTE PIPELINE ####
 
 source(file.path(code_dir, "01_prep_data.R"))                # Stan data list, subject and item lookups
-source(file.path(code_dir, "02_fit_model.R"))                # one joint fit; population draws, individual summaries
+source(file.path(code_dir, "02_fit_model.R"))                # one joint fit; population draws, individual summaries and draws
 source(file.path(code_dir, "03_diagnose_fit.R"))             # output/03_diagnostic.pdf, 03_convergence.csv
 source(file.path(code_dir, "04_plot_icc_posteriors.R"))      # sigma, items, tau: consistency vs agreement
 source(file.path(code_dir, "05_plot_sigma_population.R"))    # location, scale, session effect of log sigma

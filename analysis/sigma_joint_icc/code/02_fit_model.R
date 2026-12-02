@@ -1,9 +1,10 @@
 #### FIT THE JOINT MODEL ####
 # reads: artifacts/stan_data.rds
-# writes: artifacts/draws_population.rds, artifacts/summary_individual.rds, artifacts/diagnostics.rds
+# writes: artifacts/draws_population.rds, artifacts/summary_individual.rds,
+#         artifacts/draws_individual.rds, artifacts/diagnostics.rds
 #
 # ASSUMED[fit object not saved]: it is several GB, as in the recovery study. The
-# population draws, the per-subject-per-session summaries and the sampler
+# population draws, the per-subject-per-session summaries and draws, and the sampler
 # diagnostics are kept instead; rerun this step to get the fit back.
 
 stan_data <- readRDS(file.path(artifacts_dir, "stan_data.rds"))
@@ -41,6 +42,13 @@ summary_individual <- fit$summary(
   ess_bulk = ess_bulk
 )
 
+# Individual draws, thinned evenly within each chain to n_draws_individual in total.
+# Needed for intervals on anything computed from several individual quantities at once
+# (u / sigma, win rates, distance from the population mean).
+# ASSUMED[thinned to keep the file small (~50 MB) inside the OneDrive project folder]
+draws_individual <- fit$draws(c("sigma_subject_per_session", "u_subject_per_session"), format = "draws_array") |>
+  thin_draws(thin = n_chains * n_sampling / n_draws_individual)
+
 diagnostics <- list(
   sampler                 = fit$diagnostic_summary(),
   max_rhat_individual     = max(summary_individual$rhat, na.rm = TRUE),
@@ -51,6 +59,7 @@ print(diagnostics$sampler)
 
 saveRDS(draws_population, file.path(artifacts_dir, "draws_population.rds"))
 saveRDS(summary_individual, file.path(artifacts_dir, "summary_individual.rds"))
+saveRDS(draws_individual, file.path(artifacts_dir, "draws_individual.rds"))
 saveRDS(diagnostics, file.path(artifacts_dir, "diagnostics.rds"))
 
 rm(fit)

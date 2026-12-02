@@ -33,6 +33,9 @@ choice         : softmax over u[A], u[B], u[None]
   would be a new `models/` pair with its own recovery; not part of this job.
 * **Sampling:** Stan via cmdstanr, 4 chains, 2000 warmup, 2000 sampling, `init = 0.5` (set in `main.R`).
   The fit object is not saved; population draws and individual summaries are.
+  2026-12-02: step 02 now also saves `artifacts/draws_individual.rds` (sigma and the 16 utilities
+  per participant per session, thinned evenly to 1000 of the 8000 draws) for the clinical report,
+  which needs intervals on quantities derived from several individual parameters. Sampling unchanged.
 
 ## 3. Priors
 
