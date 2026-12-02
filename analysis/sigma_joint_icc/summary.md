@@ -58,6 +58,16 @@ Defined in the `.stan` file's `model {}` block.
 - `output/06_u_location.{pdf,png}`, `output/06_u_session_effect.{pdf,png}`: 16 panels each, before multiplying by sigma.
 - `artifacts/participant_parameters.csv`: posterior medians per participant per session (sigma,
   u_1..u_15, tau), PHQ-9 left-joined by (prolific_id, time).
+- `output/08_individual_u.{pdf,png}`: one dot per participant-session per utility, before sigma
+  (approximated as median u / median sigma), time1 above and time2 below, population location marked.
+- `output/09_raw_vs_u.{pdf,png}`: share of offers in which each item was chosen vs the individual
+  median utility (after sigma), with Spearman rho per item. Checks for over-shrinkage.
+- `output/10_population_and_individual_u.{pdf,png}`: 06 and 08 combined on one before-sigma axis:
+  the posterior of u_location (slab, point, 90% CI) drawn over the individual dots.
+- Item panels/rows in 06, 08, 09 and 10 are ordered by the median of u_location (PI's request, 2026-12-02).
+- 2026-12-02: added 08 and 09 (researcher's request), to check whether the hierarchical model lets
+  individuals depart from the population utilities. Before-sigma individual spread is fixed at
+  SD 1 for every utility (`u_scale = 1`), so items cannot differ in between-person variance.
 
 ## 5. Findings / Summary
 

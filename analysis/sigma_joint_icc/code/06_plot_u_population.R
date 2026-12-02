@@ -5,6 +5,8 @@
 # Utilities before multiplying by sigma, k = 1-15 symptoms, k = 16 None (tau).
 # Both are sum-to-zero, so 0 is the average utility: x symmetric about 0 with a zero
 # line, shared by all 16 panels. pd is shown for the session effect only.
+# Panels are ordered by the median of u_location, lowest first (read left to right, top to
+# bottom); both figures use this order so the panels line up.
 
 draws_population <- readRDS(file.path(artifacts_dir, "draws_population.rds"))
 draws_matrix     <- unclass(as_draws_matrix(draws_population))
@@ -14,6 +16,9 @@ utility_labels <- c(
   str_wrap(paste0(df_item_lookup$item_phq9, " · ", df_item_lookup$item_text), width = 32),
   "None (tau)"
 )
+
+location_median <- apply(draws_matrix[, paste0("u_location[", 1:n_utilities, "]")], 2, median)
+labels_sorted   <- utility_labels[order(location_median)]
 
 u_parameters <- c(
   u_location       = "Population utility location (before sigma)",
@@ -26,7 +31,7 @@ for (parameter in names(u_parameters)) {
   df_u <- as_tibble(draws_matrix[, paste0(parameter, "[", 1:n_utilities, "]")]) |>
     pivot_longer(everything(), names_to = "variable", values_to = "theta") |>
     mutate(k     = as.integer(str_extract(variable, "\\d+")),
-           panel = factor(utility_labels[k], levels = utility_labels))
+           panel = factor(utility_labels[k], levels = labels_sorted))
 
   u_stats <- df_u |>
     group_by(panel) |>

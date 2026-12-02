@@ -48,3 +48,6 @@ source(file.path(code_dir, "04_plot_icc_posteriors.R"))      # sigma, items, tau
 source(file.path(code_dir, "05_plot_sigma_population.R"))    # location, scale, session effect of log sigma
 source(file.path(code_dir, "06_plot_u_population.R"))        # u_location and u_session_effect, 16 panels each
 source(file.path(code_dir, "07_join_phq9_and_write.R"))      # artifacts/participant_parameters.csv
+source(file.path(code_dir, "08_plot_individual_u.R"))        # individual utility profiles vs population location
+source(file.path(code_dir, "09_plot_raw_vs_u.R"))            # raw choice share vs individual utility (shrinkage check)
+source(file.path(code_dir, "10_plot_population_and_individual_u.R"))  # u_location posterior over the individual utilities
