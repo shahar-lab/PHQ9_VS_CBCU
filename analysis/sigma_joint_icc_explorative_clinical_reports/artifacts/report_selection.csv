@@ -1,0 +1,9 @@
+prolific_id,time,role,n_active,minus_tau,burden_label,choice_prediction,consistency_tier,safety_status
+6a119f8ef53d50d8dfd81fbf,time1,"High burden, high consistency",15,2.103870125750753,Severe,0.8845386015910935,High,REVIEW
+60b932147633bf0dd446941e,time1,Burden with low consistency,15,2.8940813965252787,Severe,0.5531602502657537,Very low,REVIEW
+6673eea04e15d2d270aa7ff8,time1,Low / mild burden,0,-2.3800294953394103,Minimal,0.999999645955504,Very high,CLEAR
+6a03092916c4774734733954,time1,Elevated safety item,15,1.7805913561011408,Severe,0.9882429951192956,Very high,REVIEW
+5bf7be3abd1fd30001aa5498,time1,Few but pronounced symptoms (4 noticeable),4,-0.6328095140746798,Minimal,0.959959179191376,Very high,CLEAR
+5c7dd22debc24800018e7ca0,time1,Somatic profile,6,-0.573238934833471,Minimal,0.8947599973143089,High,CLEAR
+6ad913a46985891a10f64be7,time1,Shame / blame profile,8,0.26558223887368493,Moderate,0.9402729200326182,High,CLEAR
+6a0493b0ba30180995ebd884,time1,Mood & anhedonia profile,13,1.731610337892228,Severe,0.8985989773054777,High,CLEAR
