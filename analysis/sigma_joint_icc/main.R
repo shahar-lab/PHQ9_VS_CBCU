@@ -39,10 +39,19 @@ n_chains   <- 4
 n_warmup   <- 2000
 n_sampling <- 2000
 
+# Individual draws kept after the fit (thinned evenly from n_chains * n_sampling = 8000)
+n_draws_individual <- 1000
+
+# Clinical report (steps 11-14): one example participant-session, compared with all
+# participants at that session. Researcher's choice: a PHQ-9 = 16 participant at session 1
+# who chose None on some trials.
+report_participant <- "60de09f7dc5304e0c0f19485"
+report_session     <- "time1"
+
 #### EXECUTE PIPELINE ####
 
 source(file.path(code_dir, "01_prep_data.R"))                # Stan data list, subject and item lookups
-source(file.path(code_dir, "02_fit_model.R"))                # one joint fit; population draws, individual summaries
+source(file.path(code_dir, "02_fit_model.R"))                # one joint fit; population draws, individual summaries and draws
 source(file.path(code_dir, "03_diagnose_fit.R"))             # output/03_diagnostic.pdf, 03_convergence.csv
 source(file.path(code_dir, "04_plot_icc_posteriors.R"))      # sigma, items, tau: consistency vs agreement
 source(file.path(code_dir, "05_plot_sigma_population.R"))    # location, scale, session effect of log sigma
@@ -51,3 +60,7 @@ source(file.path(code_dir, "07_join_phq9_and_write.R"))      # artifacts/partici
 source(file.path(code_dir, "08_plot_individual_u.R"))        # individual utility profiles vs population location
 source(file.path(code_dir, "09_plot_raw_vs_u.R"))            # raw choice share vs individual utility (shrinkage check)
 source(file.path(code_dir, "10_plot_population_and_individual_u.R"))  # u_location posterior over the individual utilities
+source(file.path(code_dir, "11_compute_clinical_report.R"))  # artifacts/clinical_report.rds for report_participant
+source(file.path(code_dir, "12_plot_report_v1_probabilities.R"))  # report version 1: P(over None), win rate
+source(file.path(code_dir, "13_plot_report_v2_utilities.R"))      # report version 2: utilities, None line
+source(file.path(code_dir, "14_plot_report_v3_recommended.R"))    # report version 3: win rate x PHQ-9, distance in SDs
