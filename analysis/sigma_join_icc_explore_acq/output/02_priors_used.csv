@@ -1,0 +1,45 @@
+fit_name,prior,class,coef,group,resp,dpar,nlpar,lb,ub,tag,source
+fit_ord_time1,,b,,,,,,,,,default
+fit_ord_time1,,b,B_phq9,,,,,,,,default
+fit_ord_time1,"student_t(3, 0, 2.5)",Intercept,,,,,,,,,default
+fit_ord_time1,,Intercept,1,,,,,,,,default
+fit_ord_time1,,Intercept,2,,,,,,,,default
+fit_ord_time1,,Intercept,3,,,,,,,,default
+fit_ord_time1,lkj_corr_cholesky(1),L,,,,,,,,,default
+fit_ord_time1,,L,,prolific_id,,,,,,,default
+fit_ord_time1,"student_t(3, 0, 2.5)",sd,,,,,,0,,,default
+fit_ord_time1,,sd,,prolific_id,,,,,,,default
+fit_ord_time1,,sd,B_phq9,prolific_id,,,,,,,default
+fit_ord_time1,,sd,Intercept,prolific_id,,,,,,,default
+fit_ord_time2,,b,,,,,,,,,default
+fit_ord_time2,,b,B_phq9,,,,,,,,default
+fit_ord_time2,"student_t(3, 0, 2.5)",Intercept,,,,,,,,,default
+fit_ord_time2,,Intercept,1,,,,,,,,default
+fit_ord_time2,,Intercept,2,,,,,,,,default
+fit_ord_time2,,Intercept,3,,,,,,,,default
+fit_ord_time2,lkj_corr_cholesky(1),L,,,,,,,,,default
+fit_ord_time2,,L,,prolific_id,,,,,,,default
+fit_ord_time2,"student_t(3, 0, 2.5)",sd,,,,,,0,,,default
+fit_ord_time2,,sd,,prolific_id,,,,,,,default
+fit_ord_time2,,sd,B_phq9,prolific_id,,,,,,,default
+fit_ord_time2,,sd,Intercept,prolific_id,,,,,,,default
+fit_lin_time1,,b,,,,,,,,,default
+fit_lin_time1,,b,B_phq9,,,,,,,,default
+fit_lin_time1,"student_t(3, 0, 2.5)",Intercept,,,,,,,,,default
+fit_lin_time1,lkj_corr_cholesky(1),L,,,,,,,,,default
+fit_lin_time1,,L,,prolific_id,,,,,,,default
+fit_lin_time1,"student_t(3, 0, 2.5)",sd,,,,,,0,,,default
+fit_lin_time1,,sd,,prolific_id,,,,,,,default
+fit_lin_time1,,sd,B_phq9,prolific_id,,,,,,,default
+fit_lin_time1,,sd,Intercept,prolific_id,,,,,,,default
+fit_lin_time1,"student_t(3, 0, 2.5)",sigma,,,,,,0,,,default
+fit_lin_time2,,b,,,,,,,,,default
+fit_lin_time2,,b,B_phq9,,,,,,,,default
+fit_lin_time2,"student_t(3, 1, 2.5)",Intercept,,,,,,,,,default
+fit_lin_time2,lkj_corr_cholesky(1),L,,,,,,,,,default
+fit_lin_time2,,L,,prolific_id,,,,,,,default
+fit_lin_time2,"student_t(3, 0, 2.5)",sd,,,,,,0,,,default
+fit_lin_time2,,sd,,prolific_id,,,,,,,default
+fit_lin_time2,,sd,B_phq9,prolific_id,,,,,,,default
+fit_lin_time2,,sd,Intercept,prolific_id,,,,,,,default
+fit_lin_time2,"student_t(3, 0, 2.5)",sigma,,,,,,0,,,default

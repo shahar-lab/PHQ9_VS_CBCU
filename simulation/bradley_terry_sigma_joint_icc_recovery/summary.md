@@ -9,6 +9,8 @@
 
 ## Change log
 
+* 2026-12-02 — New step `23_plot_auc_vs_log_sigma.R`: one choice AUC per subject per session (three option-level pairs per trial, A/B/None: true softmax probability vs chosen 0/1; Mann-Whitney AUC), scattered against true log σ, by session, one panel per run → `output/PNG/23_auc_vs_log_sigma.png`, `artifacts/23_auc_by_subject_session.csv`. Uses true utilities only; no refit.
+* 2026-12-02 — Step 23: x-axis is true σ on the natural scale (was log σ) and the fitted line is loess (was OLS), because AUC saturates near 1 at high σ. Pearson r now uses σ on the natural scale. Renamed to `23_plot_auc_vs_sigma.R` → `output/PNG/23_auc_vs_sigma.png`.
 * 2026-11-29 — Recovery notes split population recovery into free scalars, `u_location` (items 1–16), and derived agreement ICCs. Per-session quantities and `u_session_effect` are left out of the recovery tables and the new figures (`21` free and derived panels; `22` subject-level sigma and utilities).
 * 2026-11-29 — Redesign: all runs excellent ICC = 0.90; runs vary N = 200 / 400 / 600. Recovery figures are per-run. Recovery markdown includes a chain-diagnostics table. Sampler 4×500+500; fit all three runs.
 * 2026-11-29 — Recovery figures: `13` population sigma; `14`–`15` ICCs; `16` each `u_location`; `17` individual u true vs recovered; `18` clinical true vs recovered. Compile/docx renumbered `19`–`20`. Linked in run-markdown Recovery section.
