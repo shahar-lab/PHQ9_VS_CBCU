@@ -1,6 +1,6 @@
 ---
 theme: default
-title: Measuring depression by choice
+title: Choosing between symptoms instead of rating them
 info: CBCU vs PHQ-9 — test-retest study. Shahar-Lab, Tel Aviv University.
 colorSchema: light
 aspectRatio: 16/9
@@ -15,11 +15,10 @@ class: cover
 
 <div class="eyebrow">Shahar-Lab · Tel Aviv University</div>
 
-# Measuring depression<br>by choice
+# Choosing between symptoms<br>instead of rating them
 
-<p class="lead">Test-retest reliability of a pairwise-choice task (CBCU)<br>compared with the PHQ-9 questionnaire</p>
+<p class="lead">A pairwise-choice task (CBCU) compared with the PHQ-9 questionnaire<br>on test-retest reliability</p>
 
-<div class="authors">Lihi Nagar · Ido Ben-Artzi · Michal Kahn · Yair Bar-Haim · Nitzan Shahar</div>
 
 <!--
 Opening: the PHQ-9 is the standard, but a Likert rating carries less information than we treat it as carrying.
