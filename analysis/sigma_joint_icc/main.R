@@ -48,6 +48,10 @@ n_draws_individual <- 1000
 report_participant <- "60de09f7dc5304e0c0f19485"
 report_session     <- "time1"
 
+# Report version 3 groups (PI, 2026-12-02): a symptom above None counts as more burdensome
+# than typical when its distance from the population mean exceeds this many SDs
+report_distance_cutoff_sd <- 0.5
+
 #### EXECUTE PIPELINE ####
 
 source(file.path(code_dir, "01_prep_data.R"))                # Stan data list, subject and item lookups

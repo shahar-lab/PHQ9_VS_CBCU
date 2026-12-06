@@ -82,6 +82,11 @@ Defined in the `.stan` file's `model {}` block.
 - 2026-12-02: added steps 11-14, the clinical report in three versions (researcher's request,
   after reviewing drafts). Example: a PHQ-9 = 16 participant at session 1. No thresholds used.
   Intervals to be added from `artifacts/draws_individual.rds` once the refit has saved it.
+- 2026-12-02: report version 3 regrouped at the PI's request. Rows now run top to bottom in three
+  groups, each sorted by distance from typical: red = above None and more than
+  `report_distance_cutoff_sd` = +0.5 SD above the population mean (cut-off set by the researcher);
+  blue = above None, similar to or below typical; white = below None. Group colours are on the
+  panel B dots; panel A keeps its PHQ-9 fill. Versions 1 and 2 still sort by utility.
 
 ## 5. Findings / Summary
 

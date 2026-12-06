@@ -10,6 +10,8 @@
 #                  sigma). The between-person SD before sigma is fixed at 1 (u_scale = 1), so
 #                  this distance is in population SDs.
 #   sample_median  median u_k over all participants at report_session
+#   group          below_none: u_k < tau; high: above None and distance_sd > report_distance_cutoff_sd;
+#                  typical: above None and not high
 # Everything uses posterior medians (median u, median sigma): no intervals yet.
 
 df_participant_parameters <- read_csv(file.path(artifacts_dir, "participant_parameters.csv"), show_col_types = FALSE) |>
@@ -44,7 +46,10 @@ df_symptoms <- df_item_lookup |>
          p_over_none = plogis(u - df_person$tau),
          win_rate    = sapply(k, \(kk) mean(plogis(u_person[kk] - u_person[-kk]))),
          distance_sd = u / df_person$sigma - population_mean[k],
-         phq_answer  = unlist(df_person[paste0("phq9_", phq_item)])) |>
+         phq_answer  = unlist(df_person[paste0("phq9_", phq_item)]),
+         group       = case_when(u < df_person$tau                         ~ "below_none",
+                                 distance_sd > report_distance_cutoff_sd ~ "high",
+                                 .default                                = "typical")) |>
   left_join(df_sample_median, by = "k") |>
   mutate(label = factor(label, levels = label[order(u)]))   # lowest utility = bottom row
 
@@ -68,6 +73,7 @@ person <- list(
   n_trials         = nrow(df_trials),
   n_none           = sum(df_trials$choice == "skip"),
   n_above_none     = sum(df_symptoms$u > df_person$tau),
+  distance_cutoff  = report_distance_cutoff_sd,
   predictability   = mean(df_trials$p_chosen),
   top3             = df_symptoms$item_phq9[order(-df_symptoms$u)][1:3]
 )
