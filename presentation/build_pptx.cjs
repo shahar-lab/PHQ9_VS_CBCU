@@ -35,9 +35,9 @@ pres.defineSlideMaster({
   title: "Cover",
   background: { color: HEX.lt1 },
   objects: [
-    { placeholder: { options: { name: "eyebrow", type: "body", align: "left", x: M, y: 1.9, w: CW, h: 0.4, fontSize: 13, bold: true, color: C.accent1, charSpacing: 2, margin: 0 }, text: "" } },
-    { placeholder: { options: { name: "title", type: "title", align: "left", x: M, y: 2.35, w: 11, h: 1.75, fontSize: 54, bold: true, color: C.text1, valign: "top", margin: 0 }, text: "" } },
-    { placeholder: { options: { name: "subtitle", type: "body", align: "left", x: M, y: 4.55, w: 11, h: 0.9, fontSize: 20, color: C.text2, valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "eyebrow", type: "body", align: "center", x: M, y: 2.2, w: CW, h: 0.4, fontSize: 13, bold: true, color: C.accent1, charSpacing: 2, margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", align: "center", x: M, y: 2.65, w: CW, h: 1.75, fontSize: 54, bold: true, color: C.text1, valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "subtitle", type: "body", align: "center", x: M, y: 4.85, w: CW, h: 0.9, fontSize: 20, color: C.text2, valign: "top", margin: 0 }, text: "" } },
   ],
 });
 
@@ -95,7 +95,7 @@ function placeholderBox(s, x, y, w, h, head, sub, name) {
 pres.addSection({ title: "Background" });
 let s = pres.addSlide({ masterName: "Cover", sectionTitle: "Background" });
 s.addText("SHAHAR-LAB · TEL AVIV UNIVERSITY", { placeholder: "eyebrow" });
-s.addText("Choosing between symptoms instead of rating them", { placeholder: "title" });
+s.addText([{ text: "Choosing between symptoms", options: { breakLine: true } }, { text: "instead of rating them" }], { placeholder: "title" });
 s.addText("A pairwise-choice task (CBCU) compared with the PHQ-9 questionnaire on test-retest reliability", { placeholder: "subtitle" });
 s.addNotes("Opening: the PHQ-9 is the standard, but a Likert rating carries less information than we treat it as carrying.");
 
