@@ -304,8 +304,15 @@ s.addImage({
 s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.65 for the PHQ-9 items.");
 
 s = content("Results", "Results · validity", "Relation to the PHQ-9");
-placeholderBox(s, M, 1.95, CW, 4.8, "Figure to come", "CBCU symptom utilities vs PHQ-9 item ratings · τ and σ vs PHQ-9 sum score", "Placeholder PHQ-9 relation");
-s.addNotes("Placeholder: no PHQ-9 correlation figure exists yet for the joint sigma model.");
+text(s, "One dot per participant per session · a higher τ (utility of “None”) means less burden, so agreement shows as a negative r", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
+const phq_file = path.join(project_root, "analysis", "tau_vs_phq9_sum", "output", "02_tau_vs_phq9_sum.png");
+const phq_px   = pngSize(phq_file);
+const phq_h = 5.05, phq_w = phq_h * phq_px.w / phq_px.h;
+s.addImage({
+  path: phq_file, x: (W - phq_w) / 2, y: 2.1, w: phq_w, h: phq_h,
+  altText: "Scatter plots of tau against the PHQ-9 sum score at time 1 and time 2: A, tau before sigma (Pearson r -0.64 and -0.70); B, tau after sigma (r -0.59 and -0.65)",
+});
+s.addNotes("Source: analysis/tau_vs_phq9_sum (posterior medians from the joint sigma fit).\nA higher tau means None is preferred over symptoms, i.e. less burden, so agreement with the PHQ-9 shows as a negative correlation.\nA: tau before sigma, on the same scale as the item utilities. B: tau after sigma, which also carries choice consistency.\nPearson r describes association only.");
 
 //### 12. END ####
 
