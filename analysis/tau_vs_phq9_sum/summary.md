@@ -32,7 +32,9 @@
 
 - `output/02_tau_vs_phq9_sum.{pdf,png}`: two square panels, one dot per participant-session,
   time1 `#4477AA` / time2 `#EE6677`, an OLS line (no band) and Pearson r per session. 120 × 68 mm,
-  Arial, vector PDF + 600 dpi PNG (raised from 300 on 2026-12-07 so it stays sharp on a projected slide).
+  Arial, vector PDF + 600 dpi PNG.
+- 2026-12-07: PNG export raised from 300 to 600 dpi (researcher's request, for the presentation
+  slide). The PDF and the figure content are unchanged.
 
 ## 4. Findings / Summary
 
