@@ -163,19 +163,17 @@ Ties back to the limitations:
 </div>
 
 <div class="stats">
-  <div><b>38,850</b><span>CBCU trials</span></div>
   <div><b>38.7</b><span>mean age (SD 11.5, range 19–66)</span></div>
   <div><b>108 / 76</b><span>women / men (1 not disclosed)</span></div>
   <div><b>23.8%</b><span>ever diagnosed with depression (now or in the past)</span></div>
   <div><b>13.5%</b><span>currently on medication for depression</span></div>
-  <div class="placeholder-stat"><b>[ M (SD) ]</b><span>PHQ-9 sum, time 1 — to add</span></div>
 </div>
 
 </div>
 
 <!--
 Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.
-No exclusions based on RT. PHQ-9 sum descriptives still to be filled in.
+No exclusions based on RT.
 -->
 
 ---

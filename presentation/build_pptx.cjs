@@ -214,11 +214,7 @@ stats.forEach(([n, lab], i) => {
   text(s, n, { x: sx + 0.3, y: sy + 0.2, w: 2.5, h: 0.55, fontSize: 28, bold: true });
   text(s, lab, { x: sx + 0.3, y: sy + 0.78, w: 2.6, h: 0.45, fontSize: 14, color: C.text2 });
 });
-// Placeholder: PHQ-9 total-score descriptives are not in any report yet.
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.4, y: 5.05, w: 6.3, h: 1.35, rectRadius: 0.12, fill: { color: C.background2 }, line: { color: C.accent4, width: 1.25, dashType: "dash" }, objectName: "Placeholder PHQ-9 mean" });
-text(s, "Not computed yet", { x: 6.7, y: 5.25, w: 5.7, h: 0.55, fontSize: 24, color: C.text2 });
-text(s, "mean PHQ-9 total score (SD) at session 1", { x: 6.7, y: 5.83, w: 5.7, h: 0.45, fontSize: 14, color: C.text2 });
-s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\nMean (SD) of the PHQ-9 total score at session 1 is not in any report yet.");
+s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.");
 
 //### 6-8. CLINICAL REPORT ####
 
