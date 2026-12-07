@@ -24,6 +24,9 @@ output_dir    <- file.path(project_root, "analysis", analysis_name, "output")
 data_path     <- file.path(project_root, "data", "processed")
 model_path    <- file.path(project_root, "models", model_name, paste0(model_name, ".stan"))
 
+# PHQ-9 item-profile ICC draws for step 15 (written by analysis/phq9_items_icc; run that first)
+phq9_icc_output_dir <- file.path(project_root, "analysis", "phq9_items_icc", "output")
+
 if (!dir.exists(artifacts_dir)) dir.create(artifacts_dir, recursive = TRUE)
 if (!dir.exists(output_dir))    dir.create(output_dir, recursive = TRUE)
 
@@ -48,6 +51,10 @@ n_draws_individual <- 1000
 report_participant <- "60de09f7dc5304e0c0f19485"
 report_session     <- "time1"
 
+# Report version 3 groups (PI, 2026-12-02): a symptom above None counts as more burdensome
+# than typical when its distance from the population mean exceeds this many SDs
+report_distance_cutoff_sd <- 0.5
+
 #### EXECUTE PIPELINE ####
 
 source(file.path(code_dir, "01_prep_data.R"))                # Stan data list, subject and item lookups
@@ -64,3 +71,4 @@ source(file.path(code_dir, "11_compute_clinical_report.R"))  # artifacts/clinica
 source(file.path(code_dir, "12_plot_report_v1_probabilities.R"))  # report version 1: P(over None), win rate
 source(file.path(code_dir, "13_plot_report_v2_utilities.R"))      # report version 2: utilities, None line
 source(file.path(code_dir, "14_plot_report_v3_recommended.R"))    # report version 3: win rate x PHQ-9, distance in SDs
+source(file.path(code_dir, "15_plot_icc_difference_phq9.R"))      # ICC(CBCU symptoms) - ICC(PHQ-9 items), consistency and agreement

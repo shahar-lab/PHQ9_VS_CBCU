@@ -113,6 +113,7 @@ source(file.path(code_dir, "17_plot_individual_u_recovery.R"))
 source(file.path(code_dir, "18_plot_clinical_recovery.R"))
 source(file.path(code_dir, "21_plot_population_recovery.R"))  # free + derived panels
 source(file.path(code_dir, "22_plot_individual_subject.R"))  # subject-level scatters
+source(file.path(code_dir, "23_plot_auc_vs_sigma.R"))         # choice AUC vs true sigma
 source(file.path(code_dir, "19_compile_recovery_pdf.R"))
 source(file.path(code_dir, "20_write_recovery_docx.R"))
 refresh_all_run_markdown()

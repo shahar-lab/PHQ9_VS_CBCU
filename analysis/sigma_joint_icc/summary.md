@@ -82,6 +82,23 @@ Defined in the `.stan` file's `model {}` block.
 - 2026-12-02: added steps 11-14, the clinical report in three versions (researcher's request,
   after reviewing drafts). Example: a PHQ-9 = 16 participant at session 1. No thresholds used.
   Intervals to be added from `artifacts/draws_individual.rds` once the refit has saved it.
+- 2026-12-02: report version 3 regrouped at the PI's request. Rows now run top to bottom in three
+  groups, each sorted by distance from typical: red = above None and more than
+  `report_distance_cutoff_sd` = +0.5 SD above the population mean (cut-off set by the researcher);
+  blue = above None, similar to or below typical; white = below None. Group colours are on the
+  panel B dots; panel A keeps its PHQ-9 fill. Versions 1 and 2 still sort by utility.
+- `output/15_icc_difference_phq9.csv`, `output/15_icc_difference_phq9.{pdf,png}`: ICC of the CBCU
+  symptom profile (`u_sym_icc_consistency`, `u_sym_icc_agreement`) minus the PHQ-9 item-profile ICC
+  from `analysis/phq9_items_icc/` (`output/04_icc_draws.csv`; run that folder first). Per draw,
+  draw k paired with draw k (8000 each). Table: both ICC medians, and for the difference the
+  median, 95% CrI, P(difference > 0) and pd. Figure: consistency and agreement differences
+  overlaid, x axis -1 to 1 (full range), zero line, 90% CI.
+- 2026-12-06: added step 15 (researcher's request). Caveats: (1) the two models are fitted
+  separately, so pairing draws treats the posteriors as independent; the correlation between the
+  two ICCs (same participants) is not modelled. (2) The CBCU ICC is on the before-sigma symptom
+  profile, inside a model of choice noise; the PHQ-9 ICC is on the observed ratings, with no
+  measurement-error layer. (3) For agreement, CBCU counts its session shifts as fixed per-item
+  effects (mean squared effect / 2); PHQ-9 counts them as a random occasion x item variance.
 
 ## 5. Findings / Summary
 

@@ -1,32 +1,54 @@
 Job Card
 JOB
-Empirical joint fit of the two-session sigma model with ICCs as parameters
+Fit the PHQ-9 item-profile ICC (consistency and agreement) for comparison with the CBCU joint-model ICC
 FOLDER
-analysis/sigma_joint_icc/ (new)
+analysis/phq9_items_icc/ (new)
 ROUTED READS
 - 02-analysis/context.md
 - 02-analysis/template_main.R
 - 02-analysis/template_summary.md
+- regression/01_sampling_and_priors.md
 - regression/02_diagnostics.md
 - visualization/plot-types/plot-posterior.md
 - visualization/standards/EXPORT_STANDARD.md
 - visualization/standards/COLOR_STANDARD.md
-- visualization/standards/PANEL_TAGGING_STANDARD.md
 CHECKS
 - Formula and RE structure
 - Family
-- Priors
-- Sampling
+- Priors (offer weakly informative)
+- Sampling (offer 4 / 2000 / half warmup)
 - Which parameters or effects
 - Effect vs bounded vs other
 - Single figure or composite
 SPECIFICATION
-- Model: models/bradley_terry_sigma_joint_icc/ (.stan), unchanged: formula, softmax over A / B / None, priors as in the .stan
-- Data: data/processed/cbcu.csv; 185 participants x 2 sessions (time1 = 1, time2 = 2) x 105 trials; left = 1, right = 2, skip = 3; no exclusions
-- Sampling: Stan via cmdstanr, 4 chains, 2000 warmup, 2000 sampling, init 0.5; fit object not saved
-- Diagnostics: divergences, max treedepth, E-BFMI; R-hat, bulk/tail ESS for population; worst R-hat / ESS individual; rank plots; no interpretation
-- Figure: ICC posteriors, 3 panels (sigma, items, tau), consistency vs agreement overlaid, x 0-1, 90% CI, median label
-- Figure: sigma population, 3 panels: location (draws range +20%), scale (from 0), session effect (symmetric about 0, zero line, pd)
-- Figures: u_location and u_session_effect, 4x4 grids (15 items + None), symmetric about 0, zero line; pd on session effect only
-- Table: posterior medians per participant per session (sigma, u_1..u_15, tau), PHQ-9 left-joined by (prolific_id, time), artifacts/
-- Researcher chose the log-normal sigma (model as is); a half-normal variant is not part of this job
+- Data: data/processed/phq.csv, phq9_1..phq9_9 (0-3); participants = the 185 in data/processed/cbcu.csv (both sessions) with PHQ-9 at both sessions
+- Ratings centred (not scaled) within participant x session; flat profiles kept
+- Formula: rating ~ 1 + (1 | item) + (1 | participant:item) + (1 | occasion:item); family gaussian
+- Priors: Intercept ~ Normal(0, 1); sd(item), sd(participant:item), sd(occasion:item), sigma ~ Half-Normal(0, 1)
+- Sampling: 4 chains x 3000 iter, 1000 warmup (8000 draws), adapt_delta 0.95, seed 2026, cmdstanr
+- ICC consistency = s2(p:i) / (s2(p:i) + s2(res)); ICC agreement = s2(p:i) / (s2(p:i) + s2(o:i) + s2(res)); per draw
+- Diagnostics: ESS/R-hat table, divergences, rank plots, pairs plot on b_, sd_, sigma; no interpretation
+- Figure: posterior of both ICCs overlaid, bounded x 0-1, 90% CI, median label, blue/orange as sigma_joint_icc 04
+- Output: CSV of the 8000 ICC draws in output/ (read by analysis/sigma_joint_icc step 15)
+
+Job Card
+JOB
+ICC difference: CBCU symptom-profile ICC minus PHQ-9 item-profile ICC, consistency and agreement
+FOLDER
+analysis/sigma_joint_icc/ (existing)
+ROUTED READS
+- 02-analysis/context.md
+- visualization/plot-types/plot-posterior.md
+- visualization/standards/EXPORT_STANDARD.md
+- visualization/standards/COLOR_STANDARD.md
+CHECKS
+- Which parameters or effects
+- Effect vs bounded vs other
+- Single figure or composite
+SPECIFICATION
+- New step 15; reads artifacts/draws_population.rds (u_sym_icc_consistency, u_sym_icc_agreement) and analysis/phq9_items_icc/output PHQ-9 ICC draws CSV
+- Difference per draw, draw k paired with draw k (8000 each); treats posteriors as independent
+- Table: median, 95% CrI, P(diff > 0), pd, for consistency and agreement differences
+- Figure: one panel, both differences overlaid (blue = consistency, orange = agreement), x [-1, 1] full range, zero line, 90% CI, median and pd labels
+- Waits for Job 1's draws CSV; no refit of the joint model
+- summary.md: dated line, caveats (independent pairing; before-sigma profile vs observed ratings; fixed vs random session shifts)
