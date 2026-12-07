@@ -231,8 +231,8 @@ s.addText("RESULTS", { placeholder: "eyebrow" });
 s.addText("Clinical report", { placeholder: "title" });
 s.addText("What the task tells us about one person", { placeholder: "subtitle" });
 
-s = content("Clinical report", "Clinical report · example 1", "Symptom priorities for one participant");
-text(s, "Session 1 · PHQ-9 = 16 · 10 of 15 symptoms chosen over “Neither” · choice consistency at the 36th percentile", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
+s = content("Clinical report", "Clinical report · scoring 1 of 2", "Burden relative to the person’s other symptoms");
+text(s, "Each symptom’s average chance of beating each of the other 14 symptoms (“None” left out) · example: session 1, PHQ-9 = 16", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
 // The PNG's own working title (top 155 of 1950 px) is cropped away; the line above replaces it.
 const rep_file = path.join(fig_dir, "14_clinical_report_v3_recommended.png");
 const rep_px   = pngSize(rep_file);
@@ -245,14 +245,15 @@ s.addImage({
 });
 s.addNotes("A: win rate of each symptom against the person's other 14, coloured by their PHQ-9 answer for that item.\nB: distance from the typical participant, in SDs.\nPoint to where the CBCU separates items the PHQ-9 rated identically (several items all rated 3).\nPosterior medians only for now; intervals come after the refit with saved individual draws.");
 
-s = content("Clinical report", "Clinical report · example 2", "A high-burden profile with safety items");
+s = content("Clinical report", "Clinical report · scoring 2 of 2", "Burden relative to “None”");
+text(s, "Each symptom’s utility minus the utility of “None” (U − τ) · example: session 1, all 15 symptoms above “None”", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
 // The job saves this report as PDF only; assets/ holds a 300 dpi PNG of
 // analysis/sigma_joint_icc_explorative_clinical_reports/output/09_clinical_report_6a03092916c4774734733954.pdf
 const ex2_file = path.join(__dirname, "assets", "clinical_report_6a03092916c4774734733954.png");
 const ex2_px   = pngSize(ex2_file);
-const ex2_h = 5.35, ex2_w = ex2_h * ex2_px.w / ex2_px.h;
+const ex2_h = 5.1, ex2_w = ex2_h * ex2_px.w / ex2_px.h;
 s.addImage({
-  path: ex2_file, x: (W - ex2_w) / 2, y: 1.8, w: ex2_w, h: ex2_h,
+  path: ex2_file, x: (W - ex2_w) / 2, y: 2.05, w: ex2_w, h: ex2_h,
   altText: "Clinical report for a second participant at session 1: all 15 symptoms noticeable, very high choice consistency, both suicidality items reported as present",
 });
 s.addNotes("Session 1. All 15 symptoms chosen over None, global burden severe, choice consistency very high (99%).\nBoth suicidality items are above None, so the report flags them for review; 'Better off dead' is this person's top symptom.\nA: distance from the population norm in SDs. B: personal burden, utility relative to None.");
