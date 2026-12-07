@@ -206,7 +206,7 @@ text(s, "No exclusions based on response times.", { x: M, y: 5.6, w: 5.4, h: 0.4
 
 const stats = [
   ["38.7", "mean age (SD 11.5; 19–66)"], ["108 / 76", "women / men (1 not disclosed)"],
-  ["23.8%", "prior diagnosis of depression"], ["13.5%", "currently on medication for depression"],
+  ["23.8%", "ever diagnosed with depression (now or in the past)"], ["13.5%", "currently on medication for depression"],
 ];
 stats.forEach(([n, lab], i) => {
   const sx = 6.4 + (i % 2) * 3.25, sy = 1.95 + Math.floor(i / 2) * 1.55;
