@@ -205,18 +205,20 @@ text(s, [
 text(s, "No exclusions based on response times.", { x: M, y: 5.6, w: 5.4, h: 0.4, fontSize: 13, italic: true, color: C.text2 });
 
 const stats = [
-  ["38,850", "CBCU trials"], ["38.7", "mean age (SD 11.5; 19–66)"],
-  ["108 / 76", "women / men (1 not disclosed)"], ["23.8%", "prior diagnosis of depression"],
-  ["13.5%", "currently on medication for depression"], ["[ M (SD) ]", "PHQ-9 sum, time 1 — to add"],
+  ["38.7", "mean age (SD 11.5; 19–66)"], ["108 / 76", "women / men (1 not disclosed)"],
+  ["23.8%", "prior diagnosis of depression"], ["13.5%", "currently on medication for depression"],
 ];
 stats.forEach(([n, lab], i) => {
   const sx = 6.4 + (i % 2) * 3.25, sy = 1.95 + Math.floor(i / 2) * 1.55;
-  const ph = i === 5;
   card(s, sx, sy, 3.05, 1.35, `Stat ${i + 1}`);
-  text(s, n, { x: sx + 0.3, y: sy + 0.2, w: 2.5, h: 0.55, fontSize: 28, bold: !ph, color: ph ? C.text2 : C.text1 });
+  text(s, n, { x: sx + 0.3, y: sy + 0.2, w: 2.5, h: 0.55, fontSize: 28, bold: true });
   text(s, lab, { x: sx + 0.3, y: sy + 0.78, w: 2.6, h: 0.45, fontSize: 14, color: C.text2 });
 });
-s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\nPHQ-9 sum descriptives still to be filled in.");
+// Placeholder: PHQ-9 total-score descriptives are not in any report yet.
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 6.4, y: 5.05, w: 6.3, h: 1.35, rectRadius: 0.12, fill: { color: C.background2 }, line: { color: C.accent4, width: 1.25, dashType: "dash" }, objectName: "Placeholder PHQ-9 mean" });
+text(s, "Not computed yet", { x: 6.7, y: 5.25, w: 5.7, h: 0.55, fontSize: 24, color: C.text2 });
+text(s, "mean PHQ-9 total score (SD) at session 1", { x: 6.7, y: 5.83, w: 5.7, h: 0.45, fontSize: 14, color: C.text2 });
+s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\nMean (SD) of the PHQ-9 total score at session 1 is not in any report yet.");
 
 //### 6-8. CLINICAL REPORT ####
 
