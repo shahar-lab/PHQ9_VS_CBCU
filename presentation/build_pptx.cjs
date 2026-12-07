@@ -1,5 +1,6 @@
 // Builds cbcu_presentation.pptx from the figures in analysis/sigma_joint_icc/output/.
 // Rerun after the model is refitted:  node build_pptx.cjs
+const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
 
@@ -62,6 +63,12 @@ pres.defineSlideMaster({
 });
 
 //### HELPERS ####
+
+// Pixel size of a PNG, read from its header, so a figure keeps its aspect ratio after a rerun.
+function pngSize(file) {
+  const buf = fs.readFileSync(file);
+  return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+}
 
 function content(section, eyebrow, title) {
   const s = pres.addSlide({ masterName: "Content", sectionTitle: section });
@@ -227,19 +234,28 @@ s.addText("What the task tells us about one person", { placeholder: "subtitle" }
 s = content("Clinical report", "Clinical report · example 1", "Symptom priorities for one participant");
 text(s, "Session 1 · PHQ-9 = 16 · 10 of 15 symptoms chosen over “Neither” · choice consistency at the 36th percentile", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
 // The PNG's own working title (top 155 of 1950 px) is cropped away; the line above replaces it.
-const rep_w = 11.4, rep_h_full = rep_w * 1950 / 4200, rep_crop = rep_h_full * 155 / 1950;
+const rep_file = path.join(fig_dir, "14_clinical_report_v3_recommended.png");
+const rep_px   = pngSize(rep_file);
+const rep_w = 11.4, rep_h_full = rep_w * rep_px.h / rep_px.w, rep_crop = rep_h_full * 155 / rep_px.h;
 s.addImage({
-  path: path.join(fig_dir, "14_clinical_report_v3_recommended.png"),
+  path: rep_file,
   x: (W - rep_w) / 2, y: 2.05, w: rep_w, h: rep_h_full - rep_crop,
   sizing: { type: "crop", x: 0, y: rep_crop, w: rep_w, h: rep_h_full - rep_crop },
   altText: "Clinical report for one participant: win rate of each symptom against their other symptoms, coloured by PHQ-9 answer, and distance from the typical participant in SDs",
 });
 s.addNotes("A: win rate of each symptom against the person's other 14, coloured by their PHQ-9 answer for that item.\nB: distance from the typical participant, in SDs.\nPoint to where the CBCU separates items the PHQ-9 rated identically (several items all rated 3).\nPosterior medians only for now; intervals come after the refit with saved individual draws.");
 
-s = content("Clinical report", "Clinical report · more examples", "Further examples");
-placeholderBox(s, M, 1.95, cw, 4.8, "Example 2", "Clinical report for a second participant", "Placeholder example 2");
-placeholderBox(s, x2, 1.95, cw, 4.8, "Example 3", "Clinical report for a third participant", "Placeholder example 3");
-s.addNotes("Placeholder: add reports for further participants once generated (e.g. a low and a high PHQ-9 example).");
+s = content("Clinical report", "Clinical report · example 2", "A high-burden profile with safety items");
+// The job saves this report as PDF only; assets/ holds a 300 dpi PNG of
+// analysis/sigma_joint_icc_explorative_clinical_reports/output/09_clinical_report_6a03092916c4774734733954.pdf
+const ex2_file = path.join(__dirname, "assets", "clinical_report_6a03092916c4774734733954.png");
+const ex2_px   = pngSize(ex2_file);
+const ex2_h = 5.35, ex2_w = ex2_h * ex2_px.w / ex2_px.h;
+s.addImage({
+  path: ex2_file, x: (W - ex2_w) / 2, y: 1.8, w: ex2_w, h: ex2_h,
+  altText: "Clinical report for a second participant at session 1: all 15 symptoms noticeable, very high choice consistency, both suicidality items reported as present",
+});
+s.addNotes("Session 1. All 15 symptoms chosen over None, global burden severe, choice consistency very high (99%).\nBoth suicidality items are above None, so the report flags them for review; 'Better off dead' is this person's top symptom.\nA: distance from the population norm in SDs. B: personal burden, utility relative to None.");
 
 //### 9-11. RESULTS ####
 
