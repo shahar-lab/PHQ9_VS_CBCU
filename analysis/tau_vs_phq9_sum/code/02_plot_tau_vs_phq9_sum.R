@@ -38,4 +38,4 @@ plot_name <- "02_tau_vs_phq9_sum"
 ggsave(file.path(output_dir, paste0(plot_name, ".pdf")), plot = p_final, width = 120,
        height = 68, units = "mm", device = cairo_pdf, bg = "white")
 ggsave(file.path(output_dir, paste0(plot_name, ".png")), plot = p_final, width = 120,
-       height = 68, units = "mm", dpi = 300, bg = "white")
+       height = 68, units = "mm", dpi = 600, bg = "white")   # 600 dpi for the presentation slide
