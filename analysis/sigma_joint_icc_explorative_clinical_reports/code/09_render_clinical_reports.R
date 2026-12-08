@@ -1,13 +1,17 @@
 #### RENDER THE CLINICAL REPORTS ####
-# reads:  artifacts/report_items.rds, artifacts/report_participants.rds, artifacts/report_selection.csv
+# reads:  artifacts/report_items.rds, artifacts/report_participants.rds, artifacts/report_selection.csv,
+#         data/processed/demographics.csv (gender, age for the page header)
 # writes: output/09_clinical_report_<prolific_id>.pdf (one 16:9 page each),
 #         output/09_clinical_reports_combined.pdf, output/09_report_selection_summary.csv
 #
 # Uses the page-part functions from steps 06-08.
 
 df_report_items        <- readRDS(file.path(artifacts_dir, "report_items.rds"))
-df_report_participants <- readRDS(file.path(artifacts_dir, "report_participants.rds"))
 df_selection           <- read_csv(file.path(artifacts_dir, "report_selection.csv"), show_col_types = FALSE)
+df_demographics        <- read_csv(file.path(data_path, "demographics.csv"), show_col_types = FALSE) |>
+  select(prolific_id, gender, age)                     # one row per participant
+df_report_participants <- readRDS(file.path(artifacts_dir, "report_participants.rds")) |>
+  left_join(df_demographics, by = "prolific_id")
 
 make_report_page <- function(id) {
   df_one       <- filter(df_report_participants, prolific_id == id)

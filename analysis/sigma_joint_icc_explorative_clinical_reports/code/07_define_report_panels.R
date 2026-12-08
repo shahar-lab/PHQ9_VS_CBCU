@@ -4,8 +4,8 @@
 #
 # A = compared to norms (z within the report_session sample; orange above, blue below);
 # B = personal burden (U - tau; violet, suicidality items in the reserved critical red with a
-# [Safety] tag). Rows: noticeable symptoms (above None) first, then the rest, as two row-groups;
-# within each, sorted by A. Not-noticeable rows are grey. Panel B shares A's rows.
+# [Safety] tag). Rows: noticeable symptoms (above None) first, then the rest, as two row-groups
+# separated by a gap; within each, sorted by A. Not-noticeable rows are grey. Panel B shares A's rows.
 # Medians only: no interval bars (researcher's decision, 2026-12-03).
 
 make_report_panels <- function(df_items_one) {
@@ -44,6 +44,11 @@ make_report_panels <- function(df_items_one) {
     labs(title = "A  Compared to norms", subtitle = "SDs from the population norm (0 = norm)",
          x = "← less than norm   |   more than norm →", y = NULL)
 
+  # The two row-groups are told apart by the gap and the grey rows; the subtitle names the grey,
+  # only when there are not-noticeable rows (replaces the rotated section strip, 2026-12-08)
+  burden_subtitle <- "Utility relative to \"None\" (U − τ, before σ; 0 = None)"
+  if (any(!df_plot$active)) burden_subtitle <- paste0(burden_subtitle, " · grey = not noticeable")
+
   panel_burden <- ggplot(df_plot, aes(y = label)) +
     geom_vline(xintercept = burden_threshold, colour = pal_report[["ink_secondary"]], linewidth = 0.5) +
     geom_segment(aes(x = burden_threshold, xend = burden, yend = label, colour = colour_burden), linewidth = 1) +
@@ -52,12 +57,8 @@ make_report_panels <- function(df_items_one) {
                                    absent = pal_report[["absent"]]), guide = "none") +
     scale_x_continuous(expand = expansion(mult = 0.08)) +
     facets + theme_panels +
-    # Section names on the right edge, one per row-group
-    theme(axis.text.y  = element_blank(),
-          strip.text.y = element_text(size = 10.5, face = "bold", angle = -90,
-                                      colour = pal_report[["ink_secondary"]])) +
-    labs(title = "B  Personal burden", subtitle = "Utility relative to \"None\" (0 = None)",
-         x = "U − τ (before σ)", y = NULL)
+    theme(axis.text.y = element_blank()) +
+    labs(title = "B  Personal burden", subtitle = burden_subtitle, x = NULL, y = NULL)
 
   panel_norm + panel_burden + plot_layout(widths = c(1, 1))
 }

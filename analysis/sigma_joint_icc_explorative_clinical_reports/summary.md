@@ -130,6 +130,38 @@ Single-subject CBCU clinical reports (one A4 page each) from the joint two-sessi
     * 06–08 page parts; 09 render (outputs `09_`); 10 random baseline; 11 table.
   * Report PDFs from the earlier range-based picks were deleted.
 
+* 2026-12-08 — Age and gender added, and the page tidied (researcher's request: "cleaner"). No values,
+  cut points, sorting or colours changed.
+  * Step 09 joins `gender` and `age` from `data/processed/demographics.csv` (one row per participant).
+  * Header right now reads gender · age · session. The Prolific ID is no longer printed on the page
+    (researcher's request); it stays in the file names and `09_report_selection_summary.csv`.
+  * Consistency tile: one big value (the category); the percentage moved into the sub-line.
+  * Footer shortened: "None" chosen and intransitive choices, without the "Supplementary" label.
+  * Panel B: the rotated "Noticeable / Not noticeable" strip was removed. The two row-groups keep their gap
+    and the grey rows; the subtitle says "grey = not noticeable" when such rows exist. The x-axis title
+    (U − τ, before σ) moved into the subtitle.
+
+* 2026-12-08 — **Priority report with credible intervals** (researcher's specification), new steps 12–14.
+  The step 09 reports are unchanged and stay medians-only; this report adds intervals, because
+  `sigma_joint_icc` has saved 1000 per-subject draws (`draws_individual.rds`) since 2026-12-02.
+  * Reads two more files from `sigma_joint_icc/artifacts/`: `draws_individual.rds` and `subject_lookup.csv`
+    (extension of the read-only exception, researcher's decision 2026-12-08).
+  * `12_compute_priority_intervals.R` → `artifacts/priority_items.rds`. For the 8 selected participants at
+    `report_session`, per draw: burden_k = (u_k − tau) / sigma. Per symptom: median, `priority_ci_width` = 90%
+    credible interval (equal-tailed quantiles), and P(top `priority_top_n` = 3) = share of draws in which the
+    symptom is among the person's 3 highest. PHQ-9 answer to the parent question (split items share it).
+  * Flags (interval-based): "CBCU higher" when the whole 90% interval is above None and the PHQ-9 answer is
+    ≤ `flag_cbcu_higher_phq_max` = 0; "PHQ-9 higher" when the whole interval is below None and the answer is
+    ≥ `flag_phq_higher_phq_min` = 2.
+  * `13_define_priority_panels.R`: one row per symptom, sorted by median burden (highest on top), point = median,
+    bar = 90% interval, dashed line = None; x axis symmetric about None (PI rule). Beside it, on the same rows:
+    P(top 3), PHQ-9 answer (number and wording), flag.
+  * `14_render_priority_reports.R` → `output/14_priority_report_<id>.pdf`, `14_priority_reports_combined.pdf`
+    (16:9 page; header gender · age · session, no ID on the page; a summary line with PHQ-9 sum, noticeable count
+    by median and by whole interval, and consistency; two lines of notes), and `output/14_priority_items.csv`.
+  * "Noticeable" here is the median of the per-draw burden, so a borderline symptom can differ from the step 09
+    report, which uses median u / median sigma.
+
 ## 3. Artifacts
 
 `choice_prediction.csv` (with `n_model_top`), `transitive_trials.csv`, `report_items.rds` (participant × symptom), `report_participants.rds`, `report_selection.csv`.
