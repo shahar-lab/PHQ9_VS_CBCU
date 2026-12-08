@@ -1,5 +1,16 @@
-prolific_id,time,role,n_active,minus_tau,burden_label,choice_prediction,consistency_tier,safety_status
-6a119f8ef53d50d8dfd81fbf,time1,"High burden, high consistency",15,2.103870125750753,Severe,0.8845386015910935,High,REVIEW
-60b932147633bf0dd446941e,time1,Burden with low consistency,15,2.8940813965252787,Severe,0.5531602502657537,Very low,REVIEW
-6673eea04e15d2d270aa7ff8,time1,Low / mild burden,0,-2.3800294953394103,Minimal,0.999999645955504,Very high,CLEAR
-6a03092916c4774734733954,time1,Elevated safety item,15,1.7805913561011408,Severe,0.9882429951192956,Very high,REVIEW
+prolific_id,time,role,n_active,n_active_phq9,minus_tau,burden_label,choice_prediction,consistency_tier,safety_status
+5bf7be3abd1fd30001aa5498,time1,"Consistent, physical symptoms lead",4,4,-0.6276008028159905,Minimal,0.9598290771105956,Very high,CLEAR
+66b9c3a3e93996ce7d285665,time1,"Consistent, mood / self-blame symptoms lead",5,3,-0.7098365230034457,Minimal,0.972777658751714,Very high,CLEAR
+6a5f448dea24d9eb0cf2c204,time1,Least consistent at this burden,5,4,-0.7409864516146271,Minimal,0.6660156890531781,Low,CLEAR
+602cf4568083d86318913385,time1,"Consistent, physical symptoms lead",8,7,-0.010366767203252253,Mild,0.9632257820475196,Very high,CLEAR
+632222532c12ab0ab7ca00bd,time1,"Consistent, mood / self-blame symptoms lead",7,6,-0.2227258242440131,Mild,0.9677974763807884,Very high,REVIEW
+6a135d0137a8ad16f2590393,time1,Least consistent at this burden,4,4,-0.24425706543397982,Mild,0.47590815868379466,Very low,CLEAR
+6a02ed5bd6acf52c07ab46fa,time1,"Consistent, physical symptoms lead",8,6,0.14430006997163994,Moderate,0.9562699124443544,Very high,CLEAR
+63ed4ffc9e011d70035477c5,time1,"Consistent, mood / self-blame symptoms lead",10,6,0.6757291942975705,Moderate,0.9769690068447906,Very high,REVIEW
+69e91fe037d0abdb091c2c05,time1,Least consistent at this burden,9,7,0.6006179742986064,Moderate,0.6828019037615636,Low,CLEAR
+6a04b80e14874cdbefac323f,time1,"Consistent, physical symptoms lead",11,8,0.774222065754682,Moderately Severe,0.9736136046119472,Very high,CLEAR
+6978d224639f15b0bf444a8f,time1,"Consistent, mood / self-blame symptoms lead",12,9,1.1243832895019832,Moderately Severe,0.9515230798399816,Very high,REVIEW
+678e883a9ac653bfb7ff5f1f,time1,Least consistent at this burden,15,9,1.0332051773829598,Moderately Severe,0.5986611134826542,Very low,REVIEW
+665937686712e30718aac2f7,time1,"Consistent, physical symptoms lead",14,9,1.8892294634547384,Severe,0.9571076149870048,Very high,REVIEW
+6a03092916c4774734733954,time1,"Consistent, mood / self-blame symptoms lead",15,9,1.8015254261509486,Severe,0.9881432864214096,Very high,REVIEW
+66986ab71f2b54203f26ad32,time1,Least consistent at this burden,15,9,1.686888331864447,Severe,0.456391379920422,Very low,REVIEW

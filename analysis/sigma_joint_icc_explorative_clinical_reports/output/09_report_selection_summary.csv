@@ -1,9 +1,0 @@
-prolific_id,time,role,n_active,minus_tau,burden_label,choice_prediction,consistency_tier,safety_status,top_burden_symptom,top_signature_symptom
-6a119f8ef53d50d8dfd81fbf,time1,"High burden, high consistency",15,2.1,Severe,0.885,High,REVIEW,Feeling down or depressed,Thoughts of hurting yourself in some way
-60b932147633bf0dd446941e,time1,Burden with low consistency,15,2.89,Severe,0.553,Very low,REVIEW,Feeling tired or having little energy,Moving or speaking slowly that other people could have noticed
-6673eea04e15d2d270aa7ff8,time1,Low / mild burden,0,-2.38,Minimal,1,Very high,CLEAR,Feeling tired or having little energy,NA
-6a03092916c4774734733954,time1,Elevated safety item,15,1.78,Severe,0.988,Very high,REVIEW,Thoughts that you would be better off dead,Thoughts that you would be better off dead
-5bf7be3abd1fd30001aa5498,time1,Few but pronounced symptoms (4 noticeable),4,-0.63,Minimal,0.96,Very high,CLEAR,Trouble falling or staying asleep,Poor appetite
-5c7dd22debc24800018e7ca0,time1,Somatic profile,6,-0.57,Minimal,0.895,High,CLEAR,Being so fidgety or restless that you have been moving around a lot more than usual,Being so fidgety or restless that you have been moving around a lot more than usual
-6ad913a46985891a10f64be7,time1,Shame / blame profile,8,0.27,Moderate,0.94,High,CLEAR,Feeling that you have let yourself or your family down,Feeling that you have let yourself or your family down
-6a0493b0ba30180995ebd884,time1,Mood & anhedonia profile,13,1.73,Severe,0.899,High,CLEAR,Feeling down or depressed,Feeling down or depressed
