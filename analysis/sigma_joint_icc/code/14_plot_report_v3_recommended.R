@@ -1,5 +1,5 @@
 #### CLINICAL REPORT, VERSION 3: PRIORITY, DISTANCE FROM TYPICAL, PHQ-9 ####
-# reads: artifacts/clinical_report.rds
+# reads: artifacts/clinical_report.rds, data/processed/demographics.csv (age, gender)
 # writes: output/14_clinical_report_v3_recommended.{pdf,png}
 #
 # Rows in three groups, top to bottom (PI, 2026-12-02), each sorted by distance from typical:
@@ -15,6 +15,11 @@ group_levels    <- c("high", "typical", "below_none")   # top to bottom
 group_labels    <- c(high       = sprintf("Above 'None', more than +%.1f SD above typical", person$distance_cutoff),
                      typical    = "Above 'None', similar to or below typical",
                      below_none = "Below 'None'")
+
+# Age and gender of the report participant, for the subtitle (one demographics row per participant)
+person_demographics <- read_csv(file.path(data_path, "demographics.csv"), show_col_types = FALSE) |>
+  filter(prolific_id == report_participant)
+if (nrow(person_demographics) != 1) stop("Expected one demographics row for ", report_participant)
 
 row_order   <- clinical_report$symptoms |> arrange(match(group, group_levels), desc(distance_sd)) |> pull(label)
 df_symptoms <- clinical_report$symptoms |>
@@ -64,8 +69,9 @@ p <- (p_priority | p_distance) +
   plot_layout(widths = c(1.15, 1), guides = "collect") +
   plot_annotation(
     title    = "CBCU symptom report: version 3 (recommended)",
-    subtitle = sprintf(paste("Example participant, %s · PHQ-9 = %d · top 3 CBCU symptoms: %s ·",
+    subtitle = sprintf(paste("Example participant (%s, age %s), %s · PHQ-9 = %d · top 3 CBCU symptoms: %s ·",
                              "%d of %d symptoms chosen over 'None' · choice consistency at the %dth percentile"),
+                       person_demographics$gender, person_demographics$age,
                        person$session_label, person$phq9_sum, paste(person$top3, collapse = ", "),
                        person$n_above_none, n_items, person$sigma_percentile),
     theme    = theme(plot.title = element_text(face = "bold", size = 15), plot.subtitle = element_text(size = 9.5)))
