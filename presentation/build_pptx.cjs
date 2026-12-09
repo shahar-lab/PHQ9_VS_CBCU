@@ -256,7 +256,53 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
 });
 s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
-//### 6-13. RESULTS ####
+//### 6. MODEL ####
+
+s = content("Method", "The model", "A softmax over three options");
+// Equation card: P(A) = exp(σ·u_A) / (exp(σ·u_A) + exp(σ·u_B) + exp(σ·τ))
+card(s, M, 1.75, 6.4, 1.75, "Equation card");
+const eq = { fontSize: 22 };
+const sub = (t) => ({ text: t, options: Object.assign({ subscript: true }, eq) });
+const run = (t) => ({ text: t, options: Object.assign({}, eq) });
+text(s, [run("P(A)  =")], { x: M + 0.3, y: 1.75, w: 1.3, h: 1.75, valign: "middle", fontSize: 22 });
+text(s, [run("exp(σ · u"), sub("A"), run(")")], { x: M + 1.6, y: 1.95, w: 4.6, h: 0.6, align: "center", valign: "middle", fontSize: 22 });
+s.addShape(pres.shapes.LINE, { x: M + 1.65, y: 2.62, w: 4.5, h: 0, line: { color: C.text1, width: 1.25 }, objectName: "Fraction line" });
+text(s, [run("exp(σ · u"), sub("A"), run(") + exp(σ · u"), sub("B"), run(") + exp(σ · τ)")], { x: M + 1.6, y: 2.7, w: 4.6, h: 0.6, align: "center", valign: "middle", fontSize: 22 });
+
+[[[run("u"), sub("A"), run(", u"), sub("B")], "Utility of each offered symptom: how much it bothers this person"],
+ [[run("τ")], "Utility of “Neither”: the person’s burden threshold"],
+ [[run("σ")], "Choice consistency: multiplies every utility. Low σ: near-random choices. High σ: the larger utility wins"]].forEach(([sym, def], i) => {
+  const ry = 3.75 + i * 0.75;
+  text(s, sym.map((r) => ({ text: r.text, options: Object.assign({}, r.options, { fontSize: 20, bold: false }) })), { x: M, y: ry, w: 1.3, h: 0.7, valign: "top" });
+  text(s, def, { x: M + 1.35, y: ry + 0.02, w: 5.05, h: 0.7, fontSize: 15, color: C.text2 });
+});
+text(s, "u, τ and σ are estimated per participant and session, in one hierarchical model of both sessions; the test-retest ICCs are parameters of that model.", { x: M, y: 6.25, w: 6.4, h: 0.6, fontSize: 12, italic: true, color: C.text2 });
+
+// Illustration: population utilities (before σ) of one pair, at three values of σ
+const u_ex = [0.67, 0.31, -0.18];   // u_location: trouble concentrating, feeling hopeless, None (tau)
+const sig_ex = [[0.5, "σ = 0.5"], [2, "σ = 2"], [6, "σ = 6 (median)"]];
+const bar_col = [C.accent1, C.accent2, C.accent4];
+const gx0 = 7.55, gw = 1.75, base_y = 5.95, max_h = 3.1, bw = 0.42;
+text(s, "Example: the same two symptoms at three levels of σ", { x: gx0, y: 1.75, w: W - M - gx0, h: 0.35, fontSize: 14, bold: true });
+[["A  Trouble concentrating", 0], ["B  Feeling hopeless", 1], ["Neither", 2]].forEach(([lab, k]) => {
+  const ly = 2.15 + k * 0.3;
+  s.addShape(pres.shapes.RECTANGLE, { x: gx0, y: ly + 0.07, w: 0.16, h: 0.16, fill: { color: bar_col[k] }, line: { type: "none" }, objectName: `Legend ${lab}` });
+  text(s, lab, { x: gx0 + 0.25, y: ly, w: 3.5, h: 0.3, fontSize: 12, color: C.text2, valign: "middle" });
+});
+sig_ex.forEach(([sg, lab], g) => {
+  const ex = u_ex.map((u) => Math.exp(sg * u)), tot = ex.reduce((a, b) => a + b, 0);
+  ex.forEach((e, k) => {
+    const p = e / tot, bh = Math.max(p * max_h, 0.02), bx = gx0 + g * gw + k * (bw + 0.06);
+    s.addShape(pres.shapes.RECTANGLE, { x: bx, y: base_y - bh, w: bw, h: bh, fill: { color: bar_col[k] }, line: { type: "none" }, objectName: `Bar ${lab} ${k}` });
+    text(s, `${Math.round(p * 100)}%`, { x: bx - 0.1, y: base_y - bh - 0.3, w: bw + 0.2, h: 0.28, fontSize: 11, align: "center", color: C.text2 });
+  });
+  text(s, lab, { x: gx0 + g * gw - 0.1, y: base_y + 0.08, w: 3 * bw + 0.32, h: 0.35, fontSize: 13, align: "center" });
+});
+rule(s, gx0 - 0.05, base_y, 3 * gw - 0.2, "Baseline");
+text(s, "Utilities: population medians before σ (A 0.67, B 0.31, Neither −0.18). σ = 6 is the population median.", { x: gx0, y: 6.45, w: W - M - gx0, h: 0.45, fontSize: 11, color: C.text2 });
+s.addNotes("Likelihood of models/bradley_terry_sigma_joint_icc: on each trial, softmax over u[A], u[B], u[None], where u = sigma x (utility before sigma). tau is the utility of None.\nIllustration: u_location medians from analysis/sigma_joint_icc (trouble concentrating 0.67, feeling hopeless 0.31, None -0.18). exp(sigma_location_logscale) = exp(1.82), about 6.2, is the population median sigma at the session midpoint.\nSame preferences, different sigma: at low sigma the three options are close to equally likely; at the median sigma, A wins about 9 times in 10.");
+
+//### 7-14. RESULTS ####
 
 pres.addSection({ title: "Results" });
 // Posterior predictive checks: analysis/sigma_joint_icc_ppc (1000 draws, observed trials replayed).
@@ -387,7 +433,7 @@ text(s, "Per participant, how many of the 9 PHQ-9 questions count as present, ti
 });
 s.addNotes("Sources: presentation/assets/cbcu_questions_above_tau_test_retest_scatter.jpeg and phq9_items_above_0_test_retest_scatter.jpeg.\nPearson r between the two sessions, N = 185.");
 
-//### 14-20. CLINICAL REPORT ####
+//### 15-21. CLINICAL REPORT ####
 
 pres.addSection({ title: "Clinical report" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
@@ -431,7 +477,7 @@ reportSlide("Clinical report · participant C", "Participant C: minimal burden, 
   "Symptom profile of participant C, woman, 35, session 1: minimal burden, 4 of 9 symptoms noticeable, very high choice consistency (96%), no suicidal ideation, credibility high",
   "Woman, 35, session 1. Burden minimal (24th percentile), 4 of 9 PHQ-9 symptoms noticeable, burden indicated on 53 of 105 trials.\nChoice consistency very high, as for A: 96% mean choice predictability, 3% inconsistent choices, 3% transitivity violations.\nSuicidal ideation: no (0 of 2), death or self-harm picked on 0 of 28 trials; credibility high.");
 
-//### 21. END ####
+//### 22. END ####
 
 pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Close" });
