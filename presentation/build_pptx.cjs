@@ -167,22 +167,25 @@ s.addNotes("Illustration only, not data: three people with the same experience p
 
 pres.addSection({ title: "Method" });
 s = content("Method", "The CBCU task", "Choose between two symptoms");
-const dy = 0.6; // slide 4 content sits lower now that the model strip lives on slide 5
-card(s, M, 1.9 + dy, 6.3, 3.0, "Trial mock-up");
-text(s, "Which problem bothered you more over the past two weeks?", { x: M + 0.3, y: 2.1 + dy, w: 5.7, h: 0.5, align: "center", valign: "middle", bold: true });
+// Trial mock-up, drawn large: card at (tx, ty), size tw x th.
+const tx = M, ty = 1.9, tw = 7.4, th = 4.7;
+card(s, tx, ty, tw, th, "Trial mock-up");
+text(s, "Which problem bothered you more over the past two weeks?", { x: tx + 0.4, y: ty + 0.35, w: tw - 0.8, h: 0.75, align: "center", valign: "middle", bold: true, fontSize: 20 });
 ["Feeling tired or having little energy", "Trouble falling or staying asleep"].forEach((lab, i) => {
-  const bx = M + 0.3 + i * 2.95;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: 2.8 + dy, w: 2.75, h: 1.0, rectRadius: 0.08, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: `Option ${i === 0 ? "A" : "B"}` });
-  text(s, lab, { x: bx + 0.15, y: 2.8 + dy, w: 2.45, h: 1.0, align: "center", valign: "middle", fontSize: 15 });
+  const bw = (tw - 0.8 - 0.3) / 2, bx = tx + 0.4 + i * (bw + 0.3);
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: ty + 1.4, w: bw, h: 1.75, rectRadius: 0.1, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: `Option ${i === 0 ? "A" : "B"}` });
+  text(s, lab, { x: bx + 0.25, y: ty + 1.4, w: bw - 0.5, h: 1.75, align: "center", valign: "middle", fontSize: 20 });
 });
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1.95, y: 4.05 + dy, w: 2.4, h: 0.48, rectRadius: 0.24, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: "Neither option" });
-text(s, "Neither bothered me", { x: M + 1.95, y: 4.05 + dy, w: 2.4, h: 0.48, align: "center", valign: "middle", fontSize: 14, color: C.text2 });
+const nw = 3.3;
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: tx + (tw - nw) / 2, y: ty + 3.5, w: nw, h: 0.72, rectRadius: 0.36, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: "Neither option" });
+text(s, "Neither bothered me", { x: tx + (tw - nw) / 2, y: ty + 3.5, w: nw, h: 0.72, align: "center", valign: "middle", fontSize: 18, color: C.text2 });
 
+const fx = tx + tw + 0.5, fw = W - M - fx;
 [["15", "symptoms: the PHQ-9 with compound items split"], ["105", "trials: every pair once, in 4 blocks"], ["2", "sessions, same procedure: PHQ-9, then CBCU"]].forEach(([n, lab], i) => {
-  const fy = 1.95 + dy + i * 1.0;
-  text(s, n, { x: 7.45, y: fy, w: 1.3, h: 0.75, fontSize: 40, bold: true, valign: "middle" });
-  text(s, lab, { x: 8.85, y: fy, w: 3.9, h: 0.75, valign: "middle", color: C.text2 });
-  if (i < 2) rule(s, 7.45, fy + 0.88, 5.28, `Fact line ${i + 1}`);
+  const fy = ty + (th - 2.75) / 2 + i * 1.0;
+  text(s, n, { x: fx, y: fy, w: 1.3, h: 0.75, fontSize: 40, bold: true, valign: "middle" });
+  text(s, lab, { x: fx + 1.35, y: fy, w: fw - 1.35, h: 0.75, valign: "middle", color: C.text2 });
+  if (i < 2) rule(s, fx, fy + 0.88, fw, `Fact line ${i + 1}`);
 });
 
 s.addNotes("Each trial: two symptoms side by side and a third option, Neither bothered me. 105 trials cover every pair of the 15 symptoms once.");
