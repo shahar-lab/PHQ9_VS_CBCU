@@ -1,0 +1,17 @@
+prolific_id,n_safety_active,consistency_tier,si_noticeable,si_p_above_none,si_clear_by_post,si_capped,si_credibility,si_n_chosen,si_n_offered
+5bf7be3abd1fd30001aa5498,0,Very high,FALSE,0,TRUE,FALSE,High,0,28
+602cf4568083d86318913385,0,Very high,FALSE,0,TRUE,FALSE,High,0,28
+60b932147633bf0dd446941e,2,Very low,TRUE,1,TRUE,TRUE,Low,13,28
+632222532c12ab0ab7ca00bd,1,Very high,TRUE,1,TRUE,FALSE,High,12,28
+63ed4ffc9e011d70035477c5,2,Very high,TRUE,1,TRUE,FALSE,High,15,28
+665937686712e30718aac2f7,2,Very high,TRUE,1,TRUE,FALSE,High,6,28
+66986ab71f2b54203f26ad32,2,Very low,TRUE,1,TRUE,TRUE,Low,11,28
+66b9c3a3e93996ce7d285665,0,Very high,FALSE,0,TRUE,FALSE,High,0,28
+678e883a9ac653bfb7ff5f1f,2,Very low,TRUE,0.998,TRUE,TRUE,Low,8,28
+6978d224639f15b0bf444a8f,1,Very high,TRUE,0.999,TRUE,FALSE,High,4,28
+69e91fe037d0abdb091c2c05,0,Low,FALSE,0.061,TRUE,TRUE,Low,3,28
+6a02ed5bd6acf52c07ab46fa,0,Very high,FALSE,0,TRUE,FALSE,High,0,28
+6a03092916c4774734733954,2,Very high,TRUE,1,TRUE,FALSE,High,16,28
+6a04b80e14874cdbefac323f,0,Very high,FALSE,0.004,TRUE,FALSE,High,0,28
+6a135d0137a8ad16f2590393,0,Very low,FALSE,0.151,FALSE,TRUE,Low,6,28
+6a5f448dea24d9eb0cf2c204,0,Low,FALSE,0,TRUE,TRUE,Low,0,28

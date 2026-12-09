@@ -1,56 +1,46 @@
-#### SELECT THE PARTICIPANTS TO REPORT ####
-# reads:  artifacts/report_participants.rds
+#### SELECT THE PARTICIPANTS TO REPORT: ONE GRID OF BURDEN x CONSISTENCY ####
+# reads:  artifacts/report_participants.rds, artifacts/report_items.rds
 # writes: artifacts/report_selection_contrasts.csv
 #
-# Uses report_ids from main.R when it is set. Otherwise picks four contrasting profiles,
-# each from the participants not picked yet. When nobody meets a rule, the closest case
-# is taken and its role says so.
-# ASSUMED[burden order]: "most burden" = most active symptoms, ties broken by higher -tau.
+# Researcher's request, 2026-12-08: for each overall-burden level (Minimal ... Severe), three reports:
+#   two very consistent ones with different symptom profiles, one leading with physical symptoms and one with
+#   mood / self-blame symptoms (report_theme_items, main.R), and one very inconsistent one. Uses report_ids from
+#   main.R instead, when it is set.
+# ASSUMED[very consistent = the highest consistency tier present at that level, Very high where possible;
+#   very inconsistent = the lowest mean choice predictability at that level; theme score = mean burden of the
+#   theme's items minus the mean of the other theme's items, highest picked].
 
-df_report_participants <- readRDS(file.path(artifacts_dir, "report_participants.rds")) |>
-  mutate(burden_rank = n_active * 100 + minus_tau)
+df_report_participants <- readRDS(file.path(artifacts_dir, "report_participants.rds"))
+df_report_items        <- readRDS(file.path(artifacts_dir, "report_items.rds"))
 
-if (!is.null(report_ids)) {
-  df_selection <- df_report_participants |>
-    filter(prolific_id %in% report_ids) |>
-    mutate(role = "Chosen by the researcher")
-  stopifnot(nrow(df_selection) == length(report_ids))
-} else {
-  pool <- df_report_participants
+theme_mean  <- \(items) df_report_items |> filter(item_number %in% items) |>
+  summarise(m = mean(burden), .by = prolific_id)
+df_theme <- full_join(rename(theme_mean(report_theme_items$physical), physical = m),
+                      rename(theme_mean(report_theme_items$self), self = m), by = "prolific_id") |>
+  mutate(physical_lead = physical - self)
+pool <- left_join(df_report_participants, df_theme, by = "prolific_id")
 
-  # 1. High burden, high consistency (High or Very high, i.e. >= 85%)
-  meets <- filter(pool, consistency_tier %in% c("Very high", "High"))
-  high  <- if (nrow(meets) > 0) {
-    meets |> slice_max(burden_rank, n = 1, with_ties = FALSE) |> mutate(role = "High burden, high consistency")
-  } else {
-    pool |> slice_max(burden_rank, n = 1, with_ties = FALSE) |> mutate(role = "High burden (no High-consistency case)")
-  }
-  pool <- filter(pool, prolific_id != high$prolific_id)
-
-  # 2. Burden with low consistency
-  # ASSUMED[low = Very low]: the clearest contrast to case 1
-  meets    <- filter(pool, consistency_tier == "Very low")
-  low_cons <- if (nrow(meets) > 0) {
-    meets |> slice_max(burden_rank, n = 1, with_ties = FALSE) |> mutate(role = "Burden with low consistency")
-  } else {
-    pool |> slice_min(choice_prediction, n = 1, with_ties = FALSE) |> mutate(role = "Lowest consistency (no Low-tier case)")
-  }
-  pool <- filter(pool, prolific_id != low_cons$prolific_id)
-
-  # 3. Low / mild burden: fewest active symptoms, lowest -tau (= highest tau)
-  mild <- pool |> slice_min(burden_rank, n = 1, with_ties = FALSE) |> mutate(role = "Low / mild burden")
-  pool <- filter(pool, prolific_id != mild$prolific_id)
-
-  # 4. Elevated safety item: the highest suicidality burden left in the pool
-  safety <- pool |> slice_max(safety_max, n = 1, with_ties = FALSE) |>
-    mutate(role = if_else(safety_status == "REVIEW", "Elevated safety item",
-                          "Closest safety item to None (none above)"))
-
-  df_selection <- bind_rows(high, low_cons, mild, safety)
+pick_level <- function(level) {
+  at_level <- filter(pool, burden_label == level)
+  top_tier <- consistency_labels[consistency_labels %in% at_level$consistency_tier][1]   # labels run Very high -> Very low
+  steady   <- filter(at_level, consistency_tier == top_tier)
+  # (pick_ names: "physical" and "self" are also columns, which filter() would read first)
+  pick_physical <- slice_max(steady, physical_lead, n = 1, with_ties = FALSE) |> mutate(role = "Consistent, physical symptoms lead")
+  pick_self     <- steady |> filter(prolific_id != pick_physical$prolific_id) |>
+    slice_min(physical_lead, n = 1, with_ties = FALSE) |> mutate(role = "Consistent, mood / self-blame symptoms lead")
+  pick_shaky    <- at_level |> filter(!prolific_id %in% c(pick_physical$prolific_id, pick_self$prolific_id)) |>
+    slice_min(choice_prediction, n = 1, with_ties = FALSE) |> mutate(role = "Least consistent at this burden")
+  bind_rows(pick_physical, pick_self, pick_shaky)
 }
 
+df_selection <- if (!is.null(report_ids)) {
+  df_report_participants |> filter(prolific_id %in% report_ids) |> mutate(role = "Chosen by the researcher")
+} else {
+  map(burden_labels, pick_level) |> list_rbind()
+}
+stopifnot(!anyDuplicated(df_selection$prolific_id))
+
 df_selection <- df_selection |>
-  select(prolific_id, time, role, n_active, minus_tau, burden_label,
-         choice_prediction, consistency_tier, safety_status)
-print(df_selection)
+  select(prolific_id, time, role, n_active, n_active_phq9, minus_tau, burden_label, choice_prediction, consistency_tier, safety_status)
+print(df_selection, width = Inf)
 write_csv(df_selection, file.path(artifacts_dir, "report_selection_contrasts.csv"))

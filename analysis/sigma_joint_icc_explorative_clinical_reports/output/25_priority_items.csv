@@ -1,0 +1,241 @@
+prolific_id,item_number,item_text,burden_median,burden_lower,burden_upper,p_top_n,phq9_item,phq9_answer,flag
+5bf7be3abd1fd30001aa5498,1,Little interest or pleasure in doing things,-0.09,-0.283,0.007,0,1,0,none
+5bf7be3abd1fd30001aa5498,2,Feeling down or depressed,-1.026,-2.455,-0.277,0,2,0,none
+5bf7be3abd1fd30001aa5498,3,Feeling hopeless,-1.095,-2.692,-0.34,0,2,0,none
+5bf7be3abd1fd30001aa5498,4,Trouble falling or staying asleep,1.874,1.095,3.01,1,3,2,none
+5bf7be3abd1fd30001aa5498,5,Sleeping too much,-1.281,-2.775,-0.365,0,3,2,phq_higher
+5bf7be3abd1fd30001aa5498,6,Feeling tired or having little energy,0.964,0.434,1.675,0.921,4,1,none
+5bf7be3abd1fd30001aa5498,7,Poor appetite,1.166,0.598,1.856,0.98,5,1,none
+5bf7be3abd1fd30001aa5498,8,Overeating,-1.164,-2.59,-0.367,0,5,1,none
+5bf7be3abd1fd30001aa5498,9,Feeling bad about yourself or that you are a failure,-1.074,-2.414,-0.324,0,6,0,none
+5bf7be3abd1fd30001aa5498,10,Feeling that you have let yourself or your family down,-1.078,-2.513,-0.321,0,6,0,none
+5bf7be3abd1fd30001aa5498,11,Trouble concentrating,0.591,0.225,1.16,0.099,7,0,cbcu_higher
+5bf7be3abd1fd30001aa5498,12,Moving or speaking slowly that other people could have noticed,-1.995,-3.668,-0.663,0,8,0,none
+5bf7be3abd1fd30001aa5498,13,Being so fidgety or restless that you have been moving around a lot more than usual,-1.399,-3.051,-0.365,0,8,0,none
+5bf7be3abd1fd30001aa5498,14,Thoughts that you would be better off dead,-2.049,-3.825,-0.607,0,9,0,none
+5bf7be3abd1fd30001aa5498,15,Thoughts of hurting yourself in some way,-2.152,-3.904,-0.661,0,9,0,none
+66b9c3a3e93996ce7d285665,1,Little interest or pleasure in doing things,-0.99,-2.231,-0.36,0,1,0,none
+66b9c3a3e93996ce7d285665,2,Feeling down or depressed,0.8,0.421,1.323,0.743,2,0,cbcu_higher
+66b9c3a3e93996ce7d285665,3,Feeling hopeless,0.78,0.407,1.296,0.715,2,0,cbcu_higher
+66b9c3a3e93996ce7d285665,4,Trouble falling or staying asleep,-0.986,-2.107,-0.36,0,3,0,none
+66b9c3a3e93996ce7d285665,5,Sleeping too much,-1.392,-2.839,-0.434,0,3,0,none
+66b9c3a3e93996ce7d285665,6,Feeling tired or having little energy,-0.879,-1.983,-0.351,0,4,0,none
+66b9c3a3e93996ce7d285665,7,Poor appetite,-1.524,-2.971,-0.555,0,5,0,none
+66b9c3a3e93996ce7d285665,8,Overeating,-1.315,-2.763,-0.462,0,5,0,none
+66b9c3a3e93996ce7d285665,9,Feeling bad about yourself or that you are a failure,1.133,0.676,1.735,0.992,6,1,none
+66b9c3a3e93996ce7d285665,10,Feeling that you have let yourself or your family down,0.678,0.325,1.156,0.319,6,1,none
+66b9c3a3e93996ce7d285665,11,Trouble concentrating,0.62,0.295,1.084,0.231,7,0,cbcu_higher
+66b9c3a3e93996ce7d285665,12,Moving or speaking slowly that other people could have noticed,-2.086,-3.739,-0.736,0,8,0,none
+66b9c3a3e93996ce7d285665,13,Being so fidgety or restless that you have been moving around a lot more than usual,-1.544,-3.044,-0.452,0,8,0,none
+66b9c3a3e93996ce7d285665,14,Thoughts that you would be better off dead,-2.208,-3.885,-0.772,0,9,0,none
+66b9c3a3e93996ce7d285665,15,Thoughts of hurting yourself in some way,-2.211,-3.953,-0.831,0,9,0,none
+6a5f448dea24d9eb0cf2c204,1,Little interest or pleasure in doing things,-0.419,-0.918,-0.058,0.001,1,1,none
+6a5f448dea24d9eb0cf2c204,2,Feeling down or depressed,0.021,-0.331,0.328,0.071,2,0,none
+6a5f448dea24d9eb0cf2c204,3,Feeling hopeless,-1.671,-2.827,-0.849,0,2,0,none
+6a5f448dea24d9eb0cf2c204,4,Trouble falling or staying asleep,0.336,0.028,0.755,0.797,3,1,none
+6a5f448dea24d9eb0cf2c204,5,Sleeping too much,0.606,0.289,1.031,0.97,3,1,none
+6a5f448dea24d9eb0cf2c204,6,Feeling tired or having little energy,0.07,-0.239,0.412,0.148,4,1,none
+6a5f448dea24d9eb0cf2c204,7,Poor appetite,-1.104,-2.002,-0.516,0,5,1,none
+6a5f448dea24d9eb0cf2c204,8,Overeating,-0.078,-0.44,0.253,0.036,5,1,none
+6a5f448dea24d9eb0cf2c204,9,Feeling bad about yourself or that you are a failure,-1.615,-2.875,-0.787,0,6,0,none
+6a5f448dea24d9eb0cf2c204,10,Feeling that you have let yourself or your family down,-1.672,-2.932,-0.836,0,6,0,none
+6a5f448dea24d9eb0cf2c204,11,Trouble concentrating,-1.539,-2.669,-0.733,0,7,0,none
+6a5f448dea24d9eb0cf2c204,12,Moving or speaking slowly that other people could have noticed,0.632,0.262,1.129,0.977,8,0,cbcu_higher
+6a5f448dea24d9eb0cf2c204,13,Being so fidgety or restless that you have been moving around a lot more than usual,-1.099,-2.063,-0.479,0,8,0,none
+6a5f448dea24d9eb0cf2c204,14,Thoughts that you would be better off dead,-2.38,-3.868,-1.16,0,9,0,none
+6a5f448dea24d9eb0cf2c204,15,Thoughts of hurting yourself in some way,-1.421,-2.508,-0.692,0,9,0,none
+602cf4568083d86318913385,1,Little interest or pleasure in doing things,1.243,0.782,1.834,0.31,1,1,none
+602cf4568083d86318913385,2,Feeling down or depressed,-0.959,-2.002,-0.34,0,2,0,none
+602cf4568083d86318913385,3,Feeling hopeless,0.619,0.254,1.165,0,2,0,cbcu_higher
+602cf4568083d86318913385,4,Trouble falling or staying asleep,0.764,0.362,1.273,0.003,3,2,none
+602cf4568083d86318913385,5,Sleeping too much,1.182,0.736,1.733,0.169,3,2,none
+602cf4568083d86318913385,6,Feeling tired or having little energy,1.364,0.916,1.961,0.724,4,3,none
+602cf4568083d86318913385,7,Poor appetite,-1.207,-2.506,-0.402,0,5,3,phq_higher
+602cf4568083d86318913385,8,Overeating,1.742,1.173,2.443,0.989,5,3,none
+602cf4568083d86318913385,9,Feeling bad about yourself or that you are a failure,-0.937,-2.051,-0.34,0,6,0,none
+602cf4568083d86318913385,10,Feeling that you have let yourself or your family down,-1.009,-2.251,-0.322,0,6,0,none
+602cf4568083d86318913385,11,Trouble concentrating,1.397,0.918,2.08,0.802,7,3,none
+602cf4568083d86318913385,12,Moving or speaking slowly that other people could have noticed,-1.554,-3.05,-0.498,0,8,2,phq_higher
+602cf4568083d86318913385,13,Being so fidgety or restless that you have been moving around a lot more than usual,0.895,0.503,1.414,0.003,8,2,none
+602cf4568083d86318913385,14,Thoughts that you would be better off dead,-1.631,-3.224,-0.52,0,9,0,none
+602cf4568083d86318913385,15,Thoughts of hurting yourself in some way,-1.701,-3.255,-0.566,0,9,0,none
+632222532c12ab0ab7ca00bd,1,Little interest or pleasure in doing things,0.551,0.24,1.04,0.004,1,0,cbcu_higher
+632222532c12ab0ab7ca00bd,2,Feeling down or depressed,-0.942,-2.125,-0.289,0,2,0,none
+632222532c12ab0ab7ca00bd,3,Feeling hopeless,1.843,1.066,2.938,0.999,2,0,cbcu_higher
+632222532c12ab0ab7ca00bd,4,Trouble falling or staying asleep,-0.83,-1.873,-0.263,0,3,0,none
+632222532c12ab0ab7ca00bd,5,Sleeping too much,-1.12,-2.401,-0.36,0,3,0,none
+632222532c12ab0ab7ca00bd,6,Feeling tired or having little energy,0.201,0.056,0.475,0,4,0,cbcu_higher
+632222532c12ab0ab7ca00bd,7,Poor appetite,-1.197,-2.537,-0.392,0,5,0,none
+632222532c12ab0ab7ca00bd,8,Overeating,-1.071,-2.424,-0.302,0,5,0,none
+632222532c12ab0ab7ca00bd,9,Feeling bad about yourself or that you are a failure,1.122,0.675,1.734,0.785,6,0,cbcu_higher
+632222532c12ab0ab7ca00bd,10,Feeling that you have let yourself or your family down,0.789,0.394,1.296,0.037,6,0,cbcu_higher
+632222532c12ab0ab7ca00bd,11,Trouble concentrating,1.05,0.638,1.569,0.541,7,0,cbcu_higher
+632222532c12ab0ab7ca00bd,12,Moving or speaking slowly that other people could have noticed,-1.652,-3.298,-0.466,0,8,0,none
+632222532c12ab0ab7ca00bd,13,Being so fidgety or restless that you have been moving around a lot more than usual,-1.162,-2.616,-0.336,0,8,0,none
+632222532c12ab0ab7ca00bd,14,Thoughts that you would be better off dead,1.069,0.64,1.62,0.634,9,0,cbcu_higher
+632222532c12ab0ab7ca00bd,15,Thoughts of hurting yourself in some way,-1.782,-3.643,-0.615,0,9,0,none
+6a135d0137a8ad16f2590393,1,Little interest or pleasure in doing things,0.496,0.016,0.948,0.816,1,0,cbcu_higher
+6a135d0137a8ad16f2590393,2,Feeling down or depressed,0.078,-0.4,0.557,0.152,2,0,none
+6a135d0137a8ad16f2590393,3,Feeling hopeless,-0.217,-0.835,0.265,0.023,2,0,none
+6a135d0137a8ad16f2590393,4,Trouble falling or staying asleep,-0,-0.558,0.442,0.086,3,0,none
+6a135d0137a8ad16f2590393,5,Sleeping too much,-0.25,-0.921,0.243,0.029,3,0,none
+6a135d0137a8ad16f2590393,6,Feeling tired or having little energy,0.936,0.487,1.498,0.993,4,1,none
+6a135d0137a8ad16f2590393,7,Poor appetite,0.564,0.098,1.057,0.852,5,0,cbcu_higher
+6a135d0137a8ad16f2590393,8,Overeating,-0.239,-0.876,0.233,0.02,5,0,none
+6a135d0137a8ad16f2590393,9,Feeling bad about yourself or that you are a failure,-0.594,-1.413,-0.076,0.002,6,0,none
+6a135d0137a8ad16f2590393,10,Feeling that you have let yourself or your family down,-0.608,-1.394,-0.055,0.002,6,0,none
+6a135d0137a8ad16f2590393,11,Trouble concentrating,-0.579,-1.352,-0.038,0.002,7,0,none
+6a135d0137a8ad16f2590393,12,Moving or speaking slowly that other people could have noticed,-0.331,-1.052,0.181,0.012,8,0,none
+6a135d0137a8ad16f2590393,13,Being so fidgety or restless that you have been moving around a lot more than usual,-1.662,-2.963,-0.7,0,8,0,none
+6a135d0137a8ad16f2590393,14,Thoughts that you would be better off dead,-0.341,-1.081,0.174,0.01,9,0,none
+6a135d0137a8ad16f2590393,15,Thoughts of hurting yourself in some way,-0.838,-1.801,-0.238,0.001,9,0,none
+6a02ed5bd6acf52c07ab46fa,1,Little interest or pleasure in doing things,2.446,1.629,3.603,0.999,1,1,none
+6a02ed5bd6acf52c07ab46fa,2,Feeling down or depressed,0.398,0.132,0.795,0,2,0,cbcu_higher
+6a02ed5bd6acf52c07ab46fa,3,Feeling hopeless,-0.231,-0.654,-0.035,0,2,0,none
+6a02ed5bd6acf52c07ab46fa,4,Trouble falling or staying asleep,1.439,0.908,2.114,0.917,3,1,none
+6a02ed5bd6acf52c07ab46fa,5,Sleeping too much,0.946,0.519,1.522,0.008,3,1,none
+6a02ed5bd6acf52c07ab46fa,6,Feeling tired or having little energy,1.743,1.136,2.461,0.995,4,1,none
+6a02ed5bd6acf52c07ab46fa,7,Poor appetite,1.045,0.578,1.619,0.032,5,1,none
+6a02ed5bd6acf52c07ab46fa,8,Overeating,1.03,0.599,1.596,0.026,5,1,none
+6a02ed5bd6acf52c07ab46fa,9,Feeling bad about yourself or that you are a failure,-0.759,-1.905,-0.234,0,6,0,none
+6a02ed5bd6acf52c07ab46fa,10,Feeling that you have let yourself or your family down,-0.808,-1.925,-0.256,0,6,0,none
+6a02ed5bd6acf52c07ab46fa,11,Trouble concentrating,1.009,0.538,1.578,0.023,7,0,cbcu_higher
+6a02ed5bd6acf52c07ab46fa,12,Moving or speaking slowly that other people could have noticed,-1.362,-3.023,-0.383,0,8,0,none
+6a02ed5bd6acf52c07ab46fa,13,Being so fidgety or restless that you have been moving around a lot more than usual,-1.036,-2.277,-0.303,0,8,0,none
+6a02ed5bd6acf52c07ab46fa,14,Thoughts that you would be better off dead,-1.432,-3.083,-0.421,0,9,0,none
+6a02ed5bd6acf52c07ab46fa,15,Thoughts of hurting yourself in some way,-1.478,-3.104,-0.443,0,9,0,none
+63ed4ffc9e011d70035477c5,1,Little interest or pleasure in doing things,1.782,1.131,2.552,0.095,1,1,none
+63ed4ffc9e011d70035477c5,2,Feeling down or depressed,2.587,1.832,3.564,0.997,2,2,none
+63ed4ffc9e011d70035477c5,3,Feeling hopeless,2.793,2.018,3.778,0.999,2,2,none
+63ed4ffc9e011d70035477c5,4,Trouble falling or staying asleep,-0.338,-0.797,-0.079,0,3,0,none
+63ed4ffc9e011d70035477c5,5,Sleeping too much,-0.807,-1.946,-0.215,0,3,0,none
+63ed4ffc9e011d70035477c5,6,Feeling tired or having little energy,1.143,0.619,1.82,0,4,0,cbcu_higher
+63ed4ffc9e011d70035477c5,7,Poor appetite,-0.316,-0.76,-0.055,0,5,0,none
+63ed4ffc9e011d70035477c5,8,Overeating,-0.765,-1.783,-0.204,0,5,0,none
+63ed4ffc9e011d70035477c5,9,Feeling bad about yourself or that you are a failure,2.148,1.437,2.923,0.905,6,1,none
+63ed4ffc9e011d70035477c5,10,Feeling that you have let yourself or your family down,1.433,0.845,2.131,0.004,6,1,none
+63ed4ffc9e011d70035477c5,11,Trouble concentrating,-0.418,-0.952,-0.111,0,7,0,none
+63ed4ffc9e011d70035477c5,12,Moving or speaking slowly that other people could have noticed,0.335,0.128,0.681,0,8,0,cbcu_higher
+63ed4ffc9e011d70035477c5,13,Being so fidgety or restless that you have been moving around a lot more than usual,0.09,-0.048,0.271,0,8,0,none
+63ed4ffc9e011d70035477c5,14,Thoughts that you would be better off dead,0.817,0.408,1.396,0,9,0,cbcu_higher
+63ed4ffc9e011d70035477c5,15,Thoughts of hurting yourself in some way,0.541,0.236,0.999,0,9,0,cbcu_higher
+69e91fe037d0abdb091c2c05,1,Little interest or pleasure in doing things,1.699,1.033,2.458,0.26,1,1,none
+69e91fe037d0abdb091c2c05,2,Feeling down or depressed,-0.228,-0.864,0.356,0,2,1,none
+69e91fe037d0abdb091c2c05,3,Feeling hopeless,0.688,0.183,1.302,0,2,1,none
+69e91fe037d0abdb091c2c05,4,Trouble falling or staying asleep,2.111,1.364,3.059,0.783,3,2,none
+69e91fe037d0abdb091c2c05,5,Sleeping too much,1.724,1.074,2.557,0.283,3,2,none
+69e91fe037d0abdb091c2c05,6,Feeling tired or having little energy,1.896,1.243,2.667,0.52,4,3,none
+69e91fe037d0abdb091c2c05,7,Poor appetite,-0.825,-1.721,-0.107,0,5,2,phq_higher
+69e91fe037d0abdb091c2c05,8,Overeating,0.894,0.306,1.511,0.001,5,2,none
+69e91fe037d0abdb091c2c05,9,Feeling bad about yourself or that you are a failure,1.649,1.029,2.362,0.201,6,3,none
+69e91fe037d0abdb091c2c05,10,Feeling that you have let yourself or your family down,1.011,0.482,1.748,0.007,6,3,none
+69e91fe037d0abdb091c2c05,11,Trouble concentrating,2.386,1.648,3.345,0.945,7,3,none
+69e91fe037d0abdb091c2c05,12,Moving or speaking slowly that other people could have noticed,-1.027,-2.077,-0.252,0,8,0,none
+69e91fe037d0abdb091c2c05,13,Being so fidgety or restless that you have been moving around a lot more than usual,-0.54,-1.348,0.126,0,8,0,none
+69e91fe037d0abdb091c2c05,14,Thoughts that you would be better off dead,-1.019,-2.18,-0.244,0,9,1,none
+69e91fe037d0abdb091c2c05,15,Thoughts of hurting yourself in some way,-0.695,-1.672,0.001,0,9,1,none
+6a04b80e14874cdbefac323f,1,Little interest or pleasure in doing things,2.388,1.705,3.188,0.946,1,0,cbcu_higher
+6a04b80e14874cdbefac323f,2,Feeling down or depressed,-0.68,-1.547,-0.135,0,2,0,none
+6a04b80e14874cdbefac323f,3,Feeling hopeless,1.366,0.838,2.053,0,2,0,cbcu_higher
+6a04b80e14874cdbefac323f,4,Trouble falling or staying asleep,1.789,1.15,2.591,0.011,3,0,cbcu_higher
+6a04b80e14874cdbefac323f,5,Sleeping too much,2.285,1.592,3.123,0.859,3,0,cbcu_higher
+6a04b80e14874cdbefac323f,6,Feeling tired or having little energy,2.032,1.371,2.91,0.184,4,0,cbcu_higher
+6a04b80e14874cdbefac323f,7,Poor appetite,1.183,0.69,1.831,0,5,0,cbcu_higher
+6a04b80e14874cdbefac323f,8,Overeating,1.074,0.574,1.735,0,5,0,cbcu_higher
+6a04b80e14874cdbefac323f,9,Feeling bad about yourself or that you are a failure,0.661,0.235,1.254,0,6,0,cbcu_higher
+6a04b80e14874cdbefac323f,10,Feeling that you have let yourself or your family down,0.619,0.228,1.22,0,6,0,cbcu_higher
+6a04b80e14874cdbefac323f,11,Trouble concentrating,3.155,2.239,4.346,1,7,0,cbcu_higher
+6a04b80e14874cdbefac323f,12,Moving or speaking slowly that other people could have noticed,-1.033,-2.445,-0.241,0,8,0,none
+6a04b80e14874cdbefac323f,13,Being so fidgety or restless that you have been moving around a lot more than usual,0.707,0.288,1.31,0,8,0,cbcu_higher
+6a04b80e14874cdbefac323f,14,Thoughts that you would be better off dead,-1.042,-2.479,-0.258,0,9,0,none
+6a04b80e14874cdbefac323f,15,Thoughts of hurting yourself in some way,-1.183,-2.626,-0.308,0,9,0,none
+6978d224639f15b0bf444a8f,1,Little interest or pleasure in doing things,1.92,1.276,2.67,0.133,1,1,none
+6978d224639f15b0bf444a8f,2,Feeling down or depressed,2.727,1.874,3.633,0.997,2,2,none
+6978d224639f15b0bf444a8f,3,Feeling hopeless,3.303,2.369,4.479,0.999,2,2,none
+6978d224639f15b0bf444a8f,4,Trouble falling or staying asleep,1.661,1.098,2.357,0.008,3,0,cbcu_higher
+6978d224639f15b0bf444a8f,5,Sleeping too much,-0.355,-0.94,0.061,0,3,0,none
+6978d224639f15b0bf444a8f,6,Feeling tired or having little energy,0.614,0.191,1.197,0,4,0,cbcu_higher
+6978d224639f15b0bf444a8f,7,Poor appetite,1.685,1.09,2.382,0.007,5,1,none
+6978d224639f15b0bf444a8f,8,Overeating,-0.368,-0.965,0.084,0,5,1,none
+6978d224639f15b0bf444a8f,9,Feeling bad about yourself or that you are a failure,1.235,0.698,1.863,0,6,0,cbcu_higher
+6978d224639f15b0bf444a8f,10,Feeling that you have let yourself or your family down,0.889,0.423,1.467,0,6,0,cbcu_higher
+6978d224639f15b0bf444a8f,11,Trouble concentrating,2.202,1.518,2.988,0.825,7,2,none
+6978d224639f15b0bf444a8f,12,Moving or speaking slowly that other people could have noticed,1.764,1.186,2.456,0.031,8,1,none
+6978d224639f15b0bf444a8f,13,Being so fidgety or restless that you have been moving around a lot more than usual,1.328,0.785,1.977,0,8,1,none
+6978d224639f15b0bf444a8f,14,Thoughts that you would be better off dead,-1,-2.254,-0.211,0,9,0,none
+6978d224639f15b0bf444a8f,15,Thoughts of hurting yourself in some way,0.615,0.218,1.167,0,9,0,cbcu_higher
+678e883a9ac653bfb7ff5f1f,1,Little interest or pleasure in doing things,1.274,0.747,1.944,0.225,1,1,none
+678e883a9ac653bfb7ff5f1f,2,Feeling down or depressed,0.651,0.182,1.29,0,2,1,none
+678e883a9ac653bfb7ff5f1f,3,Feeling hopeless,1.202,0.737,1.813,0.117,2,1,none
+678e883a9ac653bfb7ff5f1f,4,Trouble falling or staying asleep,1.097,0.681,1.65,0.044,3,1,none
+678e883a9ac653bfb7ff5f1f,5,Sleeping too much,0.998,0.54,1.492,0.014,3,1,none
+678e883a9ac653bfb7ff5f1f,6,Feeling tired or having little energy,1.438,0.875,2.213,0.594,4,1,none
+678e883a9ac653bfb7ff5f1f,7,Poor appetite,1.291,0.8,1.879,0.251,5,1,none
+678e883a9ac653bfb7ff5f1f,8,Overeating,0.99,0.513,1.516,0.011,5,1,none
+678e883a9ac653bfb7ff5f1f,9,Feeling bad about yourself or that you are a failure,1.214,0.71,1.857,0.122,6,0,cbcu_higher
+678e883a9ac653bfb7ff5f1f,10,Feeling that you have let yourself or your family down,1.641,0.986,2.507,0.901,6,0,cbcu_higher
+678e883a9ac653bfb7ff5f1f,11,Trouble concentrating,1.478,0.89,2.276,0.655,7,0,cbcu_higher
+678e883a9ac653bfb7ff5f1f,12,Moving or speaking slowly that other people could have noticed,0.969,0.539,1.548,0.006,8,1,none
+678e883a9ac653bfb7ff5f1f,13,Being so fidgety or restless that you have been moving around a lot more than usual,1.148,0.69,1.754,0.06,8,1,none
+678e883a9ac653bfb7ff5f1f,14,Thoughts that you would be better off dead,0.526,0.011,1.061,0,9,0,cbcu_higher
+678e883a9ac653bfb7ff5f1f,15,Thoughts of hurting yourself in some way,0.75,0.308,1.25,0,9,0,cbcu_higher
+665937686712e30718aac2f7,1,Little interest or pleasure in doing things,3.757,2.758,4.969,0.998,1,1,none
+665937686712e30718aac2f7,2,Feeling down or depressed,3.552,2.556,4.807,0.988,2,1,none
+665937686712e30718aac2f7,3,Feeling hopeless,3.022,2.023,4.176,0.262,2,1,none
+665937686712e30718aac2f7,4,Trouble falling or staying asleep,1.745,0.932,2.859,0,3,1,none
+665937686712e30718aac2f7,5,Sleeping too much,2.305,1.473,3.39,0,3,1,none
+665937686712e30718aac2f7,6,Feeling tired or having little energy,2.291,1.436,3.425,0,4,0,cbcu_higher
+665937686712e30718aac2f7,7,Poor appetite,1.305,0.501,2.436,0,5,1,none
+665937686712e30718aac2f7,8,Overeating,1.86,1.047,2.975,0,5,1,none
+665937686712e30718aac2f7,9,Feeling bad about yourself or that you are a failure,3.165,2.22,4.375,0.752,6,1,none
+665937686712e30718aac2f7,10,Feeling that you have let yourself or your family down,2.313,1.44,3.428,0,6,1,none
+665937686712e30718aac2f7,11,Trouble concentrating,2.403,1.527,3.503,0,7,0,cbcu_higher
+665937686712e30718aac2f7,12,Moving or speaking slowly that other people could have noticed,-0.065,-1.467,1.069,0,8,0,none
+665937686712e30718aac2f7,13,Being so fidgety or restless that you have been moving around a lot more than usual,0.711,0.063,1.746,0,8,0,cbcu_higher
+665937686712e30718aac2f7,14,Thoughts that you would be better off dead,1.61,0.795,2.746,0,9,1,none
+665937686712e30718aac2f7,15,Thoughts of hurting yourself in some way,1.201,0.389,2.311,0,9,1,none
+6a03092916c4774734733954,1,Little interest or pleasure in doing things,2.408,1.614,3.513,0,1,2,none
+6a03092916c4774734733954,2,Feeling down or depressed,3.019,2.198,4.107,0.75,2,1,none
+6a03092916c4774734733954,3,Feeling hopeless,3.406,2.501,4.634,0.998,2,1,none
+6a03092916c4774734733954,4,Trouble falling or staying asleep,2.112,1.327,3.235,0,3,2,none
+6a03092916c4774734733954,5,Sleeping too much,0.068,-1.053,1.226,0,3,2,none
+6a03092916c4774734733954,6,Feeling tired or having little energy,1.906,1.201,3.007,0,4,1,none
+6a03092916c4774734733954,7,Poor appetite,1.499,0.82,2.58,0,5,1,none
+6a03092916c4774734733954,8,Overeating,1.178,0.547,2.172,0,5,1,none
+6a03092916c4774734733954,9,Feeling bad about yourself or that you are a failure,2.659,1.84,3.827,0.02,6,3,none
+6a03092916c4774734733954,10,Feeling that you have let yourself or your family down,2.892,2.031,4.012,0.232,6,3,none
+6a03092916c4774734733954,11,Trouble concentrating,1.419,0.768,2.498,0,7,2,none
+6a03092916c4774734733954,12,Moving or speaking slowly that other people could have noticed,0.665,0.107,1.664,0,8,0,cbcu_higher
+6a03092916c4774734733954,13,Being so fidgety or restless that you have been moving around a lot more than usual,1.067,0.421,2.097,0,8,0,cbcu_higher
+6a03092916c4774734733954,14,Thoughts that you would be better off dead,3.864,2.828,5.159,1,9,3,none
+6a03092916c4774734733954,15,Thoughts of hurting yourself in some way,0.904,0.303,1.89,0,9,3,none
+66986ab71f2b54203f26ad32,1,Little interest or pleasure in doing things,1.954,0.858,3.327,0.159,1,0,cbcu_higher
+66986ab71f2b54203f26ad32,2,Feeling down or depressed,2.716,1.492,4.208,0.749,2,0,cbcu_higher
+66986ab71f2b54203f26ad32,3,Feeling hopeless,2.25,1.109,3.638,0.39,2,0,cbcu_higher
+66986ab71f2b54203f26ad32,4,Trouble falling or staying asleep,2.429,1.319,3.953,0.518,3,0,cbcu_higher
+66986ab71f2b54203f26ad32,5,Sleeping too much,2.038,0.832,3.53,0.172,3,0,cbcu_higher
+66986ab71f2b54203f26ad32,6,Feeling tired or having little energy,1.899,0.872,3.224,0.127,4,0,cbcu_higher
+66986ab71f2b54203f26ad32,7,Poor appetite,1.908,0.867,3.231,0.152,5,0,cbcu_higher
+66986ab71f2b54203f26ad32,8,Overeating,2.04,0.944,3.394,0.182,5,0,cbcu_higher
+66986ab71f2b54203f26ad32,9,Feeling bad about yourself or that you are a failure,1.004,-0.025,2.192,0.002,6,0,none
+66986ab71f2b54203f26ad32,10,Feeling that you have let yourself or your family down,1.36,0.213,2.675,0.013,6,0,cbcu_higher
+66986ab71f2b54203f26ad32,11,Trouble concentrating,2.41,1.208,3.838,0.46,7,0,cbcu_higher
+66986ab71f2b54203f26ad32,12,Moving or speaking slowly that other people could have noticed,0.246,-0.768,1.4,0,8,0,none
+66986ab71f2b54203f26ad32,13,Being so fidgety or restless that you have been moving around a lot more than usual,1.269,0.264,2.633,0.006,8,0,cbcu_higher
+66986ab71f2b54203f26ad32,14,Thoughts that you would be better off dead,1.609,0.573,2.89,0.049,9,0,cbcu_higher
+66986ab71f2b54203f26ad32,15,Thoughts of hurting yourself in some way,1.479,0.506,2.813,0.021,9,0,cbcu_higher
+60b932147633bf0dd446941e,1,Little interest or pleasure in doing things,3.72,2.544,5.184,0.687,1,2,none
+60b932147633bf0dd446941e,2,Feeling down or depressed,3.506,2.397,4.896,0.437,2,2,none
+60b932147633bf0dd446941e,3,Feeling hopeless,3.122,2.012,4.473,0.074,2,2,none
+60b932147633bf0dd446941e,4,Trouble falling or staying asleep,3.164,1.937,4.596,0.11,3,2,none
+60b932147633bf0dd446941e,5,Sleeping too much,2.29,1.22,3.489,0,3,2,none
+60b932147633bf0dd446941e,6,Feeling tired or having little energy,3.894,2.679,5.352,0.824,4,2,none
+60b932147633bf0dd446941e,7,Poor appetite,3.002,1.972,4.212,0.044,5,2,none
+60b932147633bf0dd446941e,8,Overeating,2.703,1.567,4.013,0.006,5,2,none
+60b932147633bf0dd446941e,9,Feeling bad about yourself or that you are a failure,3.567,2.375,4.882,0.439,6,2,none
+60b932147633bf0dd446941e,10,Feeling that you have let yourself or your family down,3.234,2.061,4.675,0.142,6,2,none
+60b932147633bf0dd446941e,11,Trouble concentrating,3.033,1.927,4.338,0.041,7,1,none
+60b932147633bf0dd446941e,12,Moving or speaking slowly that other people could have noticed,3.163,2.12,4.482,0.111,8,2,none
+60b932147633bf0dd446941e,13,Being so fidgety or restless that you have been moving around a lot more than usual,2.08,1.051,3.313,0,8,2,none
+60b932147633bf0dd446941e,14,Thoughts that you would be better off dead,2.884,1.846,4.284,0.025,9,1,none
+60b932147633bf0dd446941e,15,Thoughts of hurting yourself in some way,3.089,1.956,4.408,0.06,9,1,none

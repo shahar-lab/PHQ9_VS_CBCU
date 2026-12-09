@@ -1,65 +1,44 @@
-#### SELECT PROFILES BETWEEN 0 AND 15 NOTICEABLE SYMPTOMS ####
-# reads:  artifacts/report_participants.rds, artifacts/report_items.rds, artifacts/report_selection_contrasts.csv
-# writes: artifacts/report_selection.csv (the four contrasts from step 04, then the profiles added here)
+#### ADD THE INCONSISTENT HIGH-BURDEN CASE AND NAME THE REPORTS ####
+# reads:  artifacts/report_participants.rds, artifacts/report_selection_contrasts.csv, data/processed/phq.csv
+# writes: artifacts/report_selection.csv (the burden x consistency grid of step 04, plus the case added here,
+#         each with report_tag, the name of its report file)
 #
-# 1. Few but pronounced: few_noticeable_range noticeable symptoms, highest mean burden among them.
-# 2. One themed profile per entry of symptom_clusters (main.R): some symptoms noticeable
-#    (some_noticeable_range), and the top-k burden symptoms all in the cluster (k = 3, or the
-#    cluster's size if smaller). Among those, the largest gap between the cluster's mean burden
-#    and the mean burden of the other symptoms. If nobody qualifies, the top symptom alone must be in the cluster.
-# ASSUMED[readable profiles]: consistency Moderate or better, so the symptom order can be read.
+# Researcher's request, 2026-12-08: (1) one participant with all nine symptoms noticeable and a high PHQ-9 but
+# completely inconsistent choices. ASSUMED[high PHQ-9 = at least the lower edge of "Moderately severe"
+# (phq9_severity_breaks); completely inconsistent = the lowest mean choice predictability among them]. When that
+# person is already in the grid, the grid entry gets the extra role and nobody is added.
+# (2) Report files named by burden and consistency, numbered in burden order (Minimal first), with A, B, C only
+# when two or more reports share both, e.g. 01_minimal-burden_very-high-consistency_A.
 
 df_report_participants <- readRDS(file.path(artifacts_dir, "report_participants.rds"))
-df_report_items        <- readRDS(file.path(artifacts_dir, "report_items.rds"))
 df_contrasts           <- read_csv(file.path(artifacts_dir, "report_selection_contrasts.csv"), show_col_types = FALSE)
+df_phq_sum             <- read_csv(file.path(data_path, "phq.csv"), show_col_types = FALSE) |>
+  filter(time == report_session) |> select(prolific_id, phq9_sum)
 
-pool <- df_report_participants |>
-  filter(!prolific_id %in% df_contrasts$prolific_id,
-         consistency_tier %in% c("Very high", "High", "Moderate"))
+special_role <- "All nine symptoms, high PHQ-9, very inconsistent"
+special <- df_report_participants |>
+  left_join(df_phq_sum, by = "prolific_id") |>
+  filter(n_active_phq9 == 9, phq9_sum >= phq9_severity_breaks[4]) |>
+  slice_min(choice_prediction, n = 1, with_ties = FALSE) |>
+  mutate(role = special_role)
+stopifnot(nrow(special) == 1)
+message(sprintf("%s: %s (PHQ-9 %d, predictability %.2f, %s)", special_role, special$prolific_id,
+                special$phq9_sum, special$choice_prediction, special$consistency_tier))
 
-# 1. Few but pronounced
-df_few <- df_report_items |>
-  filter(active) |>
-  group_by(prolific_id) |>
-  summarise(mean_active_burden = mean(burden), .groups = "drop")
-few <- pool |>
-  filter(n_active %in% few_noticeable_range) |>
-  left_join(df_few, by = "prolific_id") |>
-  slice_max(mean_active_burden, n = 1, with_ties = FALSE) |>
-  mutate(role = sprintf("Few but pronounced symptoms (%d noticeable)", n_active))
-stopifnot(nrow(few) == 1)
-pool <- filter(pool, prolific_id != few$prolific_id)
-
-# 2. Themed profiles: how much each participant's symptoms lead with each cluster
-score_cluster <- function(cluster_items) {
-  k <- min(3, length(cluster_items))
-  df_report_items |>
-    group_by(prolific_id) |>
-    summarise(top_k_in_cluster = all(item_number[order(-burden)][1:k] %in% cluster_items),
-              top_in_cluster   = item_number[which.max(burden)] %in% cluster_items,
-              cluster_gap      = mean(burden[item_number %in% cluster_items]) -
-                                 mean(burden[!item_number %in% cluster_items]), .groups = "drop")
+df_selection <- if (!is.null(report_ids)) df_contrasts else if (special$prolific_id %in% df_contrasts$prolific_id) {
+  mutate(df_contrasts, role = if_else(prolific_id == special$prolific_id, paste(role, "·", special_role), role))
+} else {
+  bind_rows(df_contrasts, select(special, any_of(names(df_contrasts))))
 }
 
-df_themed <- tibble()
-for (cluster_name in names(symptom_clusters)) {
-  candidates <- pool |>
-    filter(n_active %in% some_noticeable_range) |>
-    left_join(score_cluster(symptom_clusters[[cluster_name]]), by = "prolific_id")
-  qualified <- filter(candidates, top_k_in_cluster)
-  role      <- paste(cluster_name, "profile")
-  if (nrow(qualified) == 0) {                 # relax: only the top symptom has to be in the cluster
-    qualified <- filter(candidates, top_in_cluster)
-    role      <- paste(role, "(top symptom only)")
-  }
-  stopifnot(nrow(qualified) > 0)
-  pick <- qualified |> slice_max(cluster_gap, n = 1, with_ties = FALSE) |> mutate(role = role)
-  message(sprintf("%s: %d qualified; picked %s (%d noticeable, gap %.2f)",
-                  cluster_name, nrow(qualified), pick$prolific_id, pick$n_active, pick$cluster_gap))
-  df_themed <- bind_rows(df_themed, pick)
-  pool      <- filter(pool, prolific_id != pick$prolific_id)
-}
-
-df_added     <- if (is.null(report_ids)) bind_rows(few, df_themed) else tibble()
-df_selection <- bind_rows(df_contrasts, select(df_added, any_of(names(df_contrasts))))
+slug <- \(s) str_replace_all(str_to_lower(s), " ", "-")
+df_selection <- df_selection |>
+  mutate(level = match(burden_label, burden_labels), order_in_level = row_number(), .by = burden_label) |>
+  arrange(level, order_in_level) |>
+  mutate(combo  = paste0(slug(burden_label), "-burden_", slug(consistency_tier), "-consistency")) |>
+  mutate(letter = if (n() > 1) LETTERS[row_number()] else "", .by = combo) |>
+  mutate(report_tag = paste0(sprintf("%02d_", row_number()), combo, if_else(letter == "", "", paste0("_", letter)))) |>
+  select(-level, -order_in_level, -combo, -letter)
+stopifnot(!anyDuplicated(df_selection$report_tag))
+print(select(df_selection, report_tag, prolific_id, role), width = Inf)
 write_csv(df_selection, file.path(artifacts_dir, "report_selection.csv"))
