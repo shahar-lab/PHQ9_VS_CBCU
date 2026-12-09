@@ -1,27 +1,24 @@
 Job Card
 JOB
-Two-panel scatter: tau against the PHQ-9 sum score (A: tau / sigma, B: tau after sigma)
+Compare participants with and without a depression diagnosis on the CBCU parameters (global burden, choice consistency, noticeable symptom count), per session, as posterior group differences
 FOLDER
-analysis/tau_vs_phq9_sum/ (new)
+analysis/sigma_joint_icc_diagnosis_groups/ (new)
 ROUTED READS
-- 02-analysis/rules.md
-- 02-analysis/template_main.R
-- 02-analysis/template_summary.md
-- visualization/plot-types/plot-scatter.md
-- visualization/standards/COLOR_STANDARD.md
+- visualization/plot-types/plot-posterior.md
+- visualization/plot-types/plot-posterior.png
 - visualization/standards/EXPORT_STANDARD.md
 - visualization/standards/PANEL_TAGGING_STANDARD.md
 CHECKS
-- x and y columns
-- Same-scale or different
-- Colour mapping
-- Trend-line band or line alone
+- Which parameters or effects
+- Effect vs bounded vs other
 - Single figure or composite
 SPECIFICATION
-- Input: analysis/sigma_joint_icc/artifacts/participant_parameters.csv (posterior medians per
-  participant-session; researcher-approved read of another folder's artifacts, 2026-12-07, read only)
-- x: phq9_sum, full range 0-27. y: A = tau / sigma; B = tau (after sigma). Different scales.
-- Colour: session, time1 #4477AA, time2 #EE6677. One point per participant-session (370).
-- OLS line per session, no band. Pearson r per session, top-right.
-- Composite: two square panels, A/B tags, 120 x 68 mm, PDF + 300 dpi PNG, sibling publication theme.
-- No thresholds.
+- Groups: depression_diagnosis (data/processed/demographics.csv) Yes (n = 44) vs No (n = 137); "Prefer not to say" (4) left out
+- Estimates: analysis/sigma_joint_icc/artifacts/draws_individual.rds (1000 thinned draws per participant-session), read only; no new fit
+- Parameters, per draw and participant: global burden -tau/sigma; sigma; noticeable count = number of the 15 items with (u - tau)/sigma > 0
+- Sessions: time1 and time2, side by side (each estimated separately)
+- Group difference per draw: mean(Yes) - mean(No); reported as median, 90% interval, pd
+- Effect posteriors (symmetric about 0, zero line, [median, pd])
+- Composite: one figure, difference posteriors only; rows = parameter, columns = session; x range shared within a row
+- Table of the same numbers (CSV)
+- Caveat: the fit had no diagnosis term, so the differences are shrunk toward 0

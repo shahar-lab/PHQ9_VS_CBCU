@@ -1,0 +1,7 @@
+﻿"Parameter","Session","Mean, Yes","Mean, No","Difference (Yes - No), median","Lower 90%","Upper 90%","pd (%)"
+"Global burden (−τ/σ)","Session 1",0.82,0.02,0.8,0.72,0.89,100
+"Global burden (−τ/σ)","Session 2",0.77,-0.06,0.83,0.75,0.93,100
+"Choice consistency (σ)","Session 1",6.16,6.7,-0.56,-1.39,0.3,86.4
+"Choice consistency (σ)","Session 2",7.46,8.58,-1.1,-2.17,-0.06,96
+"Noticeable symptoms (of 15)","Session 1",10.64,7.72,2.91,2.78,3.05,100
+"Noticeable symptoms (of 15)","Session 2",10.52,7.43,3.09,2.97,3.23,100
