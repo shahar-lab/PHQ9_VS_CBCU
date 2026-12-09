@@ -256,9 +256,33 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
 });
 s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
-//### 6-11. RESULTS ####
+//### 6-13. RESULTS ####
 
 pres.addSection({ title: "Results" });
+// Posterior predictive checks: analysis/sigma_joint_icc_ppc (1000 draws, observed trials replayed).
+const ppc_dir = path.join(project_root, "analysis", "sigma_joint_icc_ppc", "output");
+[["skip rate", "Posterior predictive check: skip rate", "05_ppc_skip_rate.png",
+  "Skip rate: the share of the 105 trials answered “Neither”, per participant and session",
+  "Checks τ, the utility of “Neither”",
+  "Observed skip rate against the simulated median and 90% interval per participant-session; points on the equality line, Pearson r = 1.00, none outside the 90% interval"],
+ ["symptom choice share", "Posterior predictive check: symptom choices", "04_ppc_item_share.png",
+  "Choice share: how often each symptom was chosen in its 14 offers, per participant and session",
+  "Checks the 15 symptom utilities",
+  "Observed against simulated choice share for each of the 15 symptoms; Pearson r 0.99 to 1.00 in every panel, none outside the 90% interval"]].forEach(([stat, title, file, what, checks, alt]) => {
+  const sl = content("Results", "Results · model check", title);
+  text(sl, [
+    { text: what, options: { bullet: true, breakLine: true } },
+    { text: checks, options: { bullet: true, breakLine: true } },
+    { text: "1000 datasets simulated from the fitted model, replaying each participant’s own trials", options: { bullet: true, breakLine: true } },
+    { text: "Observed values fall on the equality line; none fall outside the 90% interval (about 10% expected)", options: { bullet: true } },
+  ], { x: M, y: 1.8, w: 4.6, h: 4.2, fontSize: 16, paraSpaceAfter: 10 });
+  text(sl, "Optimistic check: the same trials fitted the model and are checked.", { x: M, y: 6.25, w: 4.6, h: 0.5, fontSize: 11, italic: true, color: C.text2 });
+  const f = path.join(ppc_dir, file), px = pngSize(f);
+  const ih = 5.75, iw = ih * px.w / px.h;
+  sl.addImage({ path: f, x: W - M - iw + 0.2, y: 1.45, w: iw, h: ih, altText: alt });
+  sl.addNotes(`Source: analysis/sigma_joint_icc_ppc/output/${file}.\nPer participant-session: x = observed ${stat}, y = median and 90% interval of the same statistic over 1000 simulated datasets (draws of u per participant and session; observed trial order replayed; one response drawn per trial).\nShare outside the 90% interval: 0% for every symptom and session, and for the skip rate (output/03_ppc_outside_interval.csv). About 10% would be expected for a perfect model, somewhat less because the statistics are discrete; 0% reflects that each participant-session's own utilities were fitted to these same trials.`);
+});
+
 s = content("Results", "Results · reliability", "Test-retest reliability");
 const hdr = (t, al) => ({ text: t, options: { bold: true, fontSize: 13, color: C.text2, align: al, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 1.5, color: HEX.dk1 }, { type: "none" }] } });
 const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 16, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 0.75, color: HEX.accent3 }, { type: "none" }] }, o) });
@@ -363,7 +387,7 @@ text(s, "Per participant, how many of the 9 PHQ-9 questions count as present, ti
 });
 s.addNotes("Sources: presentation/assets/cbcu_questions_above_tau_test_retest_scatter.jpeg and phq9_items_above_0_test_retest_scatter.jpeg.\nPearson r between the two sessions, N = 185.");
 
-//### 12-18. CLINICAL REPORT ####
+//### 14-20. CLINICAL REPORT ####
 
 pres.addSection({ title: "Clinical report" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
@@ -407,7 +431,7 @@ reportSlide("Clinical report · participant C", "Participant C: minimal burden, 
   "Symptom profile of participant C, woman, 35, session 1: minimal burden, 4 of 9 symptoms noticeable, very high choice consistency (96%), no suicidal ideation, credibility high",
   "Woman, 35, session 1. Burden minimal (24th percentile), 4 of 9 PHQ-9 symptoms noticeable, burden indicated on 53 of 105 trials.\nChoice consistency very high, as for A: 96% mean choice predictability, 3% inconsistent choices, 3% transitivity violations.\nSuicidal ideation: no (0 of 2), death or self-harm picked on 0 of 28 trials; credibility high.");
 
-//### 19. END ####
+//### 21. END ####
 
 pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Close" });
