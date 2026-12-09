@@ -1,0 +1,20 @@
+{
+  "name": "cbcu-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "figures": "node sync-figures.mjs",
+    "dev": "node sync-figures.mjs && slidev --open",
+    "build": "node sync-figures.mjs && slidev build",
+    "export": "node sync-figures.mjs && slidev export",
+    "pptx": "node build_pptx.cjs"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.65.2",
+    "pptxgenjs": "3.12.0"
+  }
+}
