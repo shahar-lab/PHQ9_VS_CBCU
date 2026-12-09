@@ -237,16 +237,16 @@ s.addTable([
   [cell("“Neither” (τ)"), num("0.94", true), num("0.94")],
   [cell("Choice consistency (σ)"), num("0.82", true), num("0.76")],
   [cell("PHQ-9 sum score", { color: C.text2 }), cell("0.92", { colspan: 2, align: "right", color: C.text2 })],
-  [cell("PHQ-9 items", { color: C.text2 }), cell("0.65", { colspan: 2, align: "right", color: C.text2 })],
+  [cell("PHQ-9 items", { color: C.text2 }), num("0.66", false, true), num("0.65", false, true)],
 ], { x: M, y: 1.95, w: 5.6, colW: [2.8, 1.4, 1.4], rowH: 0.5, margin: [0, 0.05, 0, 0.05], valign: "middle", objectName: "ICC table" });
-text(s, "ICC posterior medians, N = 185. CBCU: joint two-session model. PHQ-9: separate ICC fit (analysis/beta_tau_halfnormal_stz).", { x: M, y: 5.25, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
+text(s, "ICC posterior medians, N = 185. CBCU: joint two-session model. PHQ-9 items: analysis/phq9_items_icc; sum score: analysis/beta_tau_halfnormal_stz.", { x: M, y: 5.25, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
 const icc_h = 6.2;
 s.addImage({
   path: path.join(fig_dir, "04_icc_posteriors.png"),
   x: W - M - icc_h + 0.15, y: 0.6, w: icc_h, h: icc_h,
   altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for sigma, the symptom utilities and None",
 });
-s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.65 for the PHQ-9 items.");
+s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.66 for the PHQ-9 items (consistency; agreement 0.93 vs 0.65).");
 
 s = content("Results", "Results · population", "Symptom hierarchy");
 text(s, "Population utility of each symptom, before σ", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
