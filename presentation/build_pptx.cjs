@@ -70,6 +70,35 @@ function pngSize(file) {
   return { w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
 }
 
+// Pixel size of a JPEG, read from its SOF marker.
+function jpegSize(file) {
+  const buf = fs.readFileSync(file);
+  let i = 2;
+  while (i < buf.length) {
+    const marker = buf[i + 1], len = buf.readUInt16BE(i + 2);
+    if (marker >= 0xC0 && marker <= 0xCF && ![0xC4, 0xC8, 0xCC].includes(marker))
+      return { w: buf.readUInt16BE(i + 7), h: buf.readUInt16BE(i + 5) };
+    i += 2 + len;
+  }
+  throw new Error("No SOF marker in " + file);
+}
+
+// Place an image of height h at (x, y), keeping its aspect ratio; returns its width.
+// tag_px: [w, h] in source pixels of a panel tag ("A", "C") in the top-left corner,
+// hidden under a white box because the slide shows the panel on its own.
+const asset_dir = path.join(__dirname, "assets");
+function assetImage(s, file, x, y, h, alt, tag_px) {
+  const img = path.join(asset_dir, file);
+  const px  = /\.png$/i.test(file) ? pngSize(img) : jpegSize(img);
+  const w   = h * px.w / px.h;
+  s.addImage({ path: img, x, y, w, h, altText: alt });
+  if (tag_px) {
+    const k = h / px.h;
+    s.addShape(pres.shapes.RECTANGLE, { x, y, w: tag_px[0] * k, h: tag_px[1] * k, fill: { color: "FFFFFF" }, line: { type: "none" }, objectName: "Panel tag mask" });
+  }
+  return w;
+}
+
 function content(section, eyebrow, title) {
   const s = pres.addSlide({ masterName: "Content", sectionTitle: section });
   s.addText(eyebrow.toUpperCase(), { placeholder: "eyebrow" });
@@ -227,7 +256,7 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
 });
 s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
-//### 6-10. RESULTS ####
+//### 6-13. RESULTS ####
 
 pres.addSection({ title: "Results" });
 s = content("Results", "Results · reliability", "Test-retest reliability");
@@ -250,6 +279,19 @@ s.addImage({
   altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for sigma, the symptom utilities and None",
 });
 s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.66 for the PHQ-9 items (consistency; agreement 0.93 vs 0.65).");
+
+s = content("Results", "Results · reliability", "Consistency category across sessions");
+text(s, "Choice consistency (mean choice prediction), time 1 against time 2", { x: M, y: 1.6, w: 6.2, h: 0.35, fontSize: 14, color: C.text2 });
+[["61%", "in the same category at both sessions (112 of 185)"], ["95%", "in the same or a neighbouring category"], ["9", "participants moved two or more categories"]].forEach(([n, lab], i) => {
+  const fy = 2.45 + i * 1.15;
+  text(s, n, { x: M, y: fy, w: 1.7, h: 0.8, fontSize: 40, bold: true, valign: "middle", color: i === 0 ? C.accent1 : C.text1 });
+  text(s, lab, { x: M + 1.8, y: fy, w: 4.2, h: 0.8, valign: "middle", color: C.text2 });
+  if (i < 2) rule(s, M, fy + 0.98, 6.0, `Fact line ${i + 1}`);
+});
+const heat_h = 5.4, heat_w = heat_h * 341 / 354;
+assetImage(s, "cbcu_consistency_category_test_retest_heatmap.jpeg", W - M - heat_w, 1.65, heat_h,
+  "Heatmap of consistency category at time 1 (columns) against time 2 (rows); the diagonal holds 61% of participants", [45, 42]);
+s.addNotes("Source: presentation/assets/cbcu_consistency_category_test_retest_heatmap.jpeg.\nDiagonal: 3 + 1 + 6 + 58 + 44 = 112 of 185 (61%). Neighbouring categories add 64, so 176 of 185 (95%) are within one category. Most movement is between High and Very high.");
 
 s = content("Results", "Results · population", "Symptom hierarchy");
 text(s, "Population utility of each symptom, before σ", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
@@ -301,6 +343,16 @@ s.addImage({
 });
 s.addNotes("Source: analysis/tau_vs_phq9_sum (posterior medians from the joint sigma fit).\nA higher tau means None is preferred over symptoms, i.e. less burden, so agreement with the PHQ-9 shows as a negative correlation.\nA: tau before sigma, on the same scale as the item utilities. B: tau after sigma, which also carries choice consistency.\nPearson r describes association only.");
 
+s = content("Results", "Results · validity", "Symptoms above τ and the PHQ-9 sum");
+text(s, [
+  { text: "For each PHQ-9 question: is any of its CBCU symptoms preferred over “Neither”?", options: { bullet: true, breakLine: true } },
+  { text: "The count of such questions (0–9) correlates r = 0.61 with the PHQ-9 sum at time 1", options: { bullet: true, breakLine: true } },
+  { text: "Colour: choice consistency at time 1", options: { bullet: true } },
+], { x: M, y: 1.75, w: 3.9, h: 4.2, fontSize: 17, paraSpaceAfter: 12 });
+assetImage(s, "phq9_sum_vs_cbcu_questions_above_tau_time1_scatter.jpeg", 4.75, 1.6, 5.3,
+  "Scatter of the PHQ-9 sum score against the number of PHQ-9 questions with a CBCU symptom above tau, time 1, coloured by consistency category; r = 0.61", [50, 55]);
+s.addNotes("Source: presentation/assets/phq9_sum_vs_cbcu_questions_above_tau_time1_scatter.jpeg.\nA question counts when any of its CBCU items (compound PHQ-9 items are split in two) has a utility above tau.\nConsistency groups: high or very high (>= 85% mean choice prediction, n = 149), moderate (75-85%, n = 22), low or very low (< 75%, n = 14).");
+
 s = content("Results", "Results · relation to the PHQ-9", "Item-level reliability: CBCU against PHQ-9");
 [["0.94 / 0.93", "CBCU symptom profile ICC (consistency / agreement)", C.accent1],
  ["0.66 / 0.65", "PHQ-9 item profile ICC (consistency / agreement)", C.text1],
@@ -319,7 +371,23 @@ s.addImage({
 });
 s.addNotes("Source: analysis/sigma_joint_icc/output/15_icc_difference_phq9 (PHQ-9 item ICC from analysis/phq9_items_icc).\nDraw k of the CBCU ICC is paired with draw k of the PHQ-9 ICC (8000 each). The two models are fitted separately, so the correlation between the two ICCs (same participants) is not modelled.\nThe CBCU ICC is on the before-sigma symptom profile.");
 
-//### 11-17. CLINICAL REPORT ####
+s = content("Results", "Results · relation to the PHQ-9", "Counting symptoms present across sessions");
+text(s, "Per participant, how many of the 9 PHQ-9 questions count as present, time 1 against time 2", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
+[["CBCU", "a symptom of the question above τ", "r = 0.96", "cbcu_questions_above_tau_test_retest_scatter.jpeg", [35, 35], C.accent1],
+ ["PHQ-9", "a response above 0 (“Not at all”)", "r = 0.87", "phq9_items_above_0_test_retest_scatter.jpeg", null, C.text1]].forEach(([head, def, r, file, tag, col], i) => {
+  const cx = M + i * (CW / 2);
+  text(s, [
+    { text: head + "  ", options: { bold: true, fontSize: 20 } },
+    { text: r, options: { bold: true, fontSize: 20, color: col } },
+  ], { x: cx, y: 2.15, w: CW / 2 - 0.3, h: 0.45, align: "center" });
+  text(s, "present = " + def, { x: cx, y: 2.6, w: CW / 2 - 0.3, h: 0.35, fontSize: 13, color: C.text2, align: "center" });
+  const ih = 4.0, iw = ih * (i === 0 ? 302 / 328 : 278 / 292);
+  assetImage(s, file, cx + (CW / 2 - 0.3 - iw) / 2, 3.1, ih,
+    `${head}: number of PHQ-9 questions present at time 1 against time 2, ${r}`, tag);
+});
+s.addNotes("Sources: presentation/assets/cbcu_questions_above_tau_test_retest_scatter.jpeg and phq9_items_above_0_test_retest_scatter.jpeg.\nPearson r between the two sessions, N = 185.");
+
+//### 14-20. CLINICAL REPORT ####
 
 pres.addSection({ title: "Clinical report" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
@@ -363,7 +431,7 @@ reportSlide("Clinical report · participant B", "Participant B: severe burden, v
   "Symptom profile of participant B, man, 29, session 1: severe burden, 9 of 9 symptoms noticeable, very low choice consistency (46%), suicidal ideation yes, credibility low",
   "Man, 29, session 1. Same headline as A: severe, 9 of 9, suicidal ideation yes.\nBut choice consistency is very low (46%): 41% of choices inconsistent with his burden structure, 30% violate transitivity. Credibility of the suicidal-ideation signal: low.");
 
-//### 18. END ####
+//### 21. END ####
 
 pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Close" });
