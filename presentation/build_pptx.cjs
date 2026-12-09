@@ -224,51 +224,7 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
 });
 s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
-//### 6-12. CLINICAL REPORT ####
-
-pres.addSection({ title: "Clinical report" });
-s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
-s.addText("RESULTS", { placeholder: "eyebrow" });
-s.addText("Clinical report", { placeholder: "title" });
-s.addText("Two participants, both severe on the task, with very different choice consistency", { placeholder: "subtitle" });
-
-// Report pages are PNGs (250 dpi) of the PDFs in assets/20_clinical_report_*.pdf.
-function reportSlide(eyebrow, title, file, alt, notes) {
-  const sl   = content("Clinical report", eyebrow, title);
-  const img  = path.join(__dirname, "assets", file);
-  const px   = pngSize(img);
-  const h    = 5.45, w = h * px.w / px.h, x = (W - w) / 2, y = 1.75;
-  sl.addImage({ path: img, x, y, w, h, altText: alt });
-  sl.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { type: "none" }, line: { color: C.accent3, width: 1 }, objectName: "Report frame" });
-  sl.addNotes(notes);
-  return sl;
-}
-
-reportSlide("Clinical report · overview", "How to read the report", "report_13_p5.png",
-  "Annotated guide to the CBCU report: depression burden, choice consistency, suicidal ideation, and the two symptom panels",
-  "Walk through the three cards (burden, consistency, suicidal ideation) and the two panels: compared with other participants (SDs from the average), and personal burden (each symptom against the no-burden choice).\nDot = best estimate, band = 90% of plausible values, grey = not noticeable.");
-
-reportSlide("Clinical report · participant A", "Participant A: severe burden, very high consistency", "report_13_p1.png",
-  "Symptom profile of participant A, man, 44, session 1: severe burden, 9 of 9 symptoms noticeable, very high choice consistency (96%), suicidal ideation yes, credibility high",
-  "Man, 44, session 1. Burden severe (91st percentile), all 9 PHQ-9 symptoms noticeable.\nChoice consistency very high: 96% mean choice predictability, 3% inconsistent choices, 1% transitivity violations.\nSuicidal ideation: both items noticeable, credibility high.");
-
-reportSlide("Clinical report · participant A", "Participant A on the PHQ-9: 6 of 27, mild", "report_13_p4.png",
-  "PHQ-9 answers of participant A next to his CBCU personal burden for each item: PHQ-9 total 6 of 27, mild",
-  "Same person, same session. The PHQ-9 puts him in the mild band (6 of 27), while every CBCU item sits above no burden.\nLeft: his PHQ-9 answer per question. Right: the matching CBCU items and their personal burden.");
-
-reportSlide("Clinical report · participant A", "Participant A: the model predicts almost every choice", "report_13_p2.png",
-  "Trial-by-trial view for participant A: the model predicts the chosen option on nearly all 105 trials; response times shown as exploratory",
-  "Top: model prediction per trial; red = the model predicted another option. Only 3 of 105 trials.\nBottom: response times, exploratory only, not used in any score.");
-
-reportSlide("Clinical report · participant A", "Participant A: the choices behind the profile", "report_13_p3.png",
-  "Profile details for participant A: percent of offers in which each symptom was picked, and choice consistency details against the typical range",
-  "Raw counts: how often each symptom was picked when offered (picking None counts as picking neither).\nRight: consistency details against the typical range in the sample.");
-
-reportSlide("Clinical report · participant B", "Participant B: severe burden, very low consistency", "report_15_p1.png",
-  "Symptom profile of participant B, man, 29, session 1: severe burden, 9 of 9 symptoms noticeable, very low choice consistency (46%), suicidal ideation yes, credibility low",
-  "Man, 29, session 1. Same headline as A: severe, 9 of 9, suicidal ideation yes.\nBut choice consistency is very low (46%): 41% of choices inconsistent with his burden structure, 30% violate transitivity. Credibility of the suicidal-ideation signal: low.");
-
-//### 13-15. RESULTS ####
+//### 6-8. RESULTS ####
 
 pres.addSection({ title: "Results" });
 s = content("Results", "Results · population", "Symptom utilities");
@@ -324,7 +280,51 @@ s.addImage({
 });
 s.addNotes("Source: analysis/tau_vs_phq9_sum (posterior medians from the joint sigma fit).\nA higher tau means None is preferred over symptoms, i.e. less burden, so agreement with the PHQ-9 shows as a negative correlation.\nA: tau before sigma, on the same scale as the item utilities. B: tau after sigma, which also carries choice consistency.\nPearson r describes association only.");
 
-//### 12. END ####
+//### 9-15. CLINICAL REPORT ####
+
+pres.addSection({ title: "Clinical report" });
+s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
+s.addText("RESULTS", { placeholder: "eyebrow" });
+s.addText("Clinical report", { placeholder: "title" });
+s.addText("Two participants, both severe on the task, with very different choice consistency", { placeholder: "subtitle" });
+
+// Report pages are PNGs (250 dpi) of the PDFs in assets/20_clinical_report_*.pdf.
+function reportSlide(eyebrow, title, file, alt, notes) {
+  const sl   = content("Clinical report", eyebrow, title);
+  const img  = path.join(__dirname, "assets", file);
+  const px   = pngSize(img);
+  const h    = 5.45, w = h * px.w / px.h, x = (W - w) / 2, y = 1.75;
+  sl.addImage({ path: img, x, y, w, h, altText: alt });
+  sl.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { type: "none" }, line: { color: C.accent3, width: 1 }, objectName: "Report frame" });
+  sl.addNotes(notes);
+  return sl;
+}
+
+reportSlide("Clinical report · overview", "How to read the report", "report_13_p5.png",
+  "Annotated guide to the CBCU report: depression burden, choice consistency, suicidal ideation, and the two symptom panels",
+  "Walk through the three cards (burden, consistency, suicidal ideation) and the two panels: compared with other participants (SDs from the average), and personal burden (each symptom against the no-burden choice).\nDot = best estimate, band = 90% of plausible values, grey = not noticeable.");
+
+reportSlide("Clinical report · participant A", "Participant A: severe burden, very high consistency", "report_13_p1.png",
+  "Symptom profile of participant A, man, 44, session 1: severe burden, 9 of 9 symptoms noticeable, very high choice consistency (96%), suicidal ideation yes, credibility high",
+  "Man, 44, session 1. Burden severe (91st percentile), all 9 PHQ-9 symptoms noticeable.\nChoice consistency very high: 96% mean choice predictability, 3% inconsistent choices, 1% transitivity violations.\nSuicidal ideation: both items noticeable, credibility high.");
+
+reportSlide("Clinical report · participant A", "Participant A on the PHQ-9: 6 of 27, mild", "report_13_p4.png",
+  "PHQ-9 answers of participant A next to his CBCU personal burden for each item: PHQ-9 total 6 of 27, mild",
+  "Same person, same session. The PHQ-9 puts him in the mild band (6 of 27), while every CBCU item sits above no burden.\nLeft: his PHQ-9 answer per question. Right: the matching CBCU items and their personal burden.");
+
+reportSlide("Clinical report · participant A", "Participant A: the model predicts almost every choice", "report_13_p2.png",
+  "Trial-by-trial view for participant A: the model predicts the chosen option on nearly all 105 trials; response times shown as exploratory",
+  "Top: model prediction per trial; red = the model predicted another option. Only 3 of 105 trials.\nBottom: response times, exploratory only, not used in any score.");
+
+reportSlide("Clinical report · participant A", "Participant A: the choices behind the profile", "report_13_p3.png",
+  "Profile details for participant A: percent of offers in which each symptom was picked, and choice consistency details against the typical range",
+  "Raw counts: how often each symptom was picked when offered (picking None counts as picking neither).\nRight: consistency details against the typical range in the sample.");
+
+reportSlide("Clinical report · participant B", "Participant B: severe burden, very low consistency", "report_15_p1.png",
+  "Symptom profile of participant B, man, 29, session 1: severe burden, 9 of 9 symptoms noticeable, very low choice consistency (46%), suicidal ideation yes, credibility low",
+  "Man, 29, session 1. Same headline as A: severe, 9 of 9, suicidal ideation yes.\nBut choice consistency is very low (46%): 41% of choices inconsistent with his burden structure, 30% violate transitivity. Credibility of the suicidal-ideation signal: low.");
+
+//### 16. END ####
 
 pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Close" });
