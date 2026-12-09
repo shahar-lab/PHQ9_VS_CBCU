@@ -167,33 +167,25 @@ s.addNotes("Illustration only, not data: three people with the same experience p
 
 pres.addSection({ title: "Method" });
 s = content("Method", "The CBCU task", "Choose between two symptoms");
-card(s, M, 1.9, 6.3, 3.0, "Trial mock-up");
-text(s, "Which problem bothered you more over the past two weeks?", { x: M + 0.3, y: 2.1, w: 5.7, h: 0.5, align: "center", valign: "middle", bold: true });
+const dy = 0.6; // slide 4 content sits lower now that the model strip lives on slide 5
+card(s, M, 1.9 + dy, 6.3, 3.0, "Trial mock-up");
+text(s, "Which problem bothered you more over the past two weeks?", { x: M + 0.3, y: 2.1 + dy, w: 5.7, h: 0.5, align: "center", valign: "middle", bold: true });
 ["Feeling tired or having little energy", "Trouble falling or staying asleep"].forEach((lab, i) => {
   const bx = M + 0.3 + i * 2.95;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: 2.8, w: 2.75, h: 1.0, rectRadius: 0.08, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: `Option ${i === 0 ? "A" : "B"}` });
-  text(s, lab, { x: bx + 0.15, y: 2.8, w: 2.45, h: 1.0, align: "center", valign: "middle", fontSize: 15 });
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: 2.8 + dy, w: 2.75, h: 1.0, rectRadius: 0.08, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: `Option ${i === 0 ? "A" : "B"}` });
+  text(s, lab, { x: bx + 0.15, y: 2.8 + dy, w: 2.45, h: 1.0, align: "center", valign: "middle", fontSize: 15 });
 });
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1.95, y: 4.05, w: 2.4, h: 0.48, rectRadius: 0.24, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: "Neither option" });
-text(s, "Neither bothered me", { x: M + 1.95, y: 4.05, w: 2.4, h: 0.48, align: "center", valign: "middle", fontSize: 14, color: C.text2 });
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 1.95, y: 4.05 + dy, w: 2.4, h: 0.48, rectRadius: 0.24, fill: { color: C.background1 }, line: { color: C.accent3, width: 1 }, objectName: "Neither option" });
+text(s, "Neither bothered me", { x: M + 1.95, y: 4.05 + dy, w: 2.4, h: 0.48, align: "center", valign: "middle", fontSize: 14, color: C.text2 });
 
 [["15", "symptoms: the PHQ-9 with compound items split"], ["105", "trials: every pair once, in 4 blocks"], ["2", "sessions, same procedure: PHQ-9, then CBCU"]].forEach(([n, lab], i) => {
-  const fy = 1.95 + i * 1.0;
+  const fy = 1.95 + dy + i * 1.0;
   text(s, n, { x: 7.45, y: fy, w: 1.3, h: 0.75, fontSize: 40, bold: true, valign: "middle" });
   text(s, lab, { x: 8.85, y: fy, w: 3.9, h: 0.75, valign: "middle", color: C.text2 });
   if (i < 2) rule(s, 7.45, fy + 0.88, 5.28, `Fact line ${i + 1}`);
 });
 
-card(s, M, 5.2, CW, 1.65, "Model summary");
-text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5.38, w: CW - 0.8, h: 0.3, fontSize: 11, bold: true, color: C.text2, charSpacing: 1 });
-[["Utilities", "The burden of each of the 15 symptoms"], ["τ (tau)", "The utility of “Neither”: an individual burden threshold"], ["σ (sigma)", "Choice consistency: separates signal from noisy responding"]].forEach(([h, d], i) => {
-  const mx = M + 0.4 + i * 3.95;
-  text(s, [
-    { text: h, options: { bold: true, fontSize: 16, breakLine: true } },
-    { text: d, options: { fontSize: 14, color: C.text2 } },
-  ], { x: mx, y: 5.78, w: 3.65, h: 0.95, paraSpaceAfter: 2 });
-});
-s.addNotes("Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
+s.addNotes("Each trial: two symptoms side by side and a third option, Neither bothered me. 105 trials cover every pair of the 15 symptoms once.");
 
 //### 5. SAMPLE ####
 
@@ -202,26 +194,35 @@ text(s, [
   { text: "240  ", options: { fontSize: 40, bold: true } },
   { text: "began the study on Prolific", options: { fontSize: 16, color: C.text2 } },
 ], { x: M, y: 1.95, w: 5.4, h: 0.7, valign: "middle" });
-s.addShape(pres.shapes.LINE, { x: M + 0.3, y: 2.8, w: 0, h: 1.7, line: { color: C.accent4, width: 1.5 }, objectName: "Flow connector" });
+s.addShape(pres.shapes.LINE, { x: M + 0.3, y: 2.72, w: 0, h: 1.22, line: { color: C.accent4, width: 1.5 }, objectName: "Flow connector" });
 ["− 33 did not complete both sessions", "− 9 left the study window (> 2 times or > 30 s)", "− 13 made > 4 errors on the task quiz"].forEach((t, i) =>
-  text(s, t, { x: M + 0.6, y: 2.85 + i * 0.55, w: 4.9, h: 0.45, valign: "middle", fontSize: 15, color: C.text2 }));
+  text(s, t, { x: M + 0.6, y: 2.75 + i * 0.45, w: 4.9, h: 0.45, valign: "middle", fontSize: 15, color: C.text2 }));
 text(s, [
   { text: "185  ", options: { fontSize: 40, bold: true, color: C.accent1 } },
   { text: "in the final sample", options: { fontSize: 16, color: C.text2 } },
-], { x: M, y: 4.65, w: 5.4, h: 0.7, valign: "middle" });
-text(s, "No exclusions based on response times.", { x: M, y: 5.6, w: 5.4, h: 0.4, fontSize: 13, italic: true, color: C.text2 });
+], { x: M, y: 3.98, w: 5.4, h: 0.7, valign: "middle" });
+text(s, "No exclusions based on response times.", { x: M, y: 4.82, w: 5.4, h: 0.4, fontSize: 13, italic: true, color: C.text2 });
 
 const stats = [
   ["38.7", "mean age (SD 11.5; 19–66)"], ["108 / 76", "women / men (1 not disclosed)"],
   ["23.8%", "ever diagnosed with depression (now or in the past)"], ["13.5%", "currently on medication for depression"],
 ];
 stats.forEach(([n, lab], i) => {
-  const sx = 6.4 + (i % 2) * 3.25, sy = 1.95 + Math.floor(i / 2) * 1.55;
+  const sx = 6.4 + (i % 2) * 3.25, sy = 1.95 + Math.floor(i / 2) * 1.5;
   card(s, sx, sy, 3.05, 1.35, `Stat ${i + 1}`);
   text(s, n, { x: sx + 0.3, y: sy + 0.2, w: 2.5, h: 0.55, fontSize: 28, bold: true });
   text(s, lab, { x: sx + 0.3, y: sy + 0.78, w: 2.6, h: 0.45, fontSize: 14, color: C.text2 });
 });
-s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.");
+card(s, M, 5.45, CW, 1.45, "Model summary");
+text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5.6, w: CW - 0.8, h: 0.3, fontSize: 11, bold: true, color: C.text2, charSpacing: 1 });
+[["Utilities", "The burden of each of the 15 symptoms"], ["τ (tau)", "The utility of “Neither”: an individual burden threshold"], ["σ (sigma)", "Choice consistency: separates signal from noisy responding"]].forEach(([h, d], i) => {
+  const mx = M + 0.4 + i * 3.95;
+  text(s, [
+    { text: h, options: { bold: true, fontSize: 16, breakLine: true } },
+    { text: d, options: { fontSize: 14, color: C.text2 } },
+  ], { x: mx, y: 5.95, w: 3.65, h: 0.85, paraSpaceAfter: 2 });
+});
+s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
 //### 6-8. CLINICAL REPORT ####
 
