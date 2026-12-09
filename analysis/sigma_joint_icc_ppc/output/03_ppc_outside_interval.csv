@@ -1,0 +1,33 @@
+statistic,item_phq9,item_text,time,interval,n_participant_sessions,share_outside,share_below,share_above
+symptom choice share,1,Little interest or pleasure in doing things,time1,90%,185,0,0,0
+symptom choice share,1,Little interest or pleasure in doing things,time2,90%,185,0,0,0
+symptom choice share,2a,Feeling down or depressed,time1,90%,185,0,0,0
+symptom choice share,2a,Feeling down or depressed,time2,90%,185,0,0,0
+symptom choice share,2b,Feeling hopeless,time1,90%,185,0,0,0
+symptom choice share,2b,Feeling hopeless,time2,90%,185,0,0,0
+symptom choice share,3a,Trouble falling or staying asleep,time1,90%,185,0,0,0
+symptom choice share,3a,Trouble falling or staying asleep,time2,90%,185,0,0,0
+symptom choice share,3b,Sleeping too much,time1,90%,185,0,0,0
+symptom choice share,3b,Sleeping too much,time2,90%,185,0,0,0
+symptom choice share,4,Feeling tired or having little energy,time1,90%,185,0,0,0
+symptom choice share,4,Feeling tired or having little energy,time2,90%,185,0,0,0
+symptom choice share,5a,Poor appetite,time1,90%,185,0,0,0
+symptom choice share,5a,Poor appetite,time2,90%,185,0,0,0
+symptom choice share,5b,Overeating,time1,90%,185,0,0,0
+symptom choice share,5b,Overeating,time2,90%,185,0,0,0
+symptom choice share,6a,Feeling bad about yourself or that you are a failure,time1,90%,185,0,0,0
+symptom choice share,6a,Feeling bad about yourself or that you are a failure,time2,90%,185,0,0,0
+symptom choice share,6b,Feeling that you have let yourself or your family down,time1,90%,185,0,0,0
+symptom choice share,6b,Feeling that you have let yourself or your family down,time2,90%,185,0,0,0
+symptom choice share,7,Trouble concentrating,time1,90%,185,0,0,0
+symptom choice share,7,Trouble concentrating,time2,90%,185,0,0,0
+symptom choice share,8a,Moving or speaking slowly that other people could have noticed,time1,90%,185,0,0,0
+symptom choice share,8a,Moving or speaking slowly that other people could have noticed,time2,90%,185,0,0,0
+symptom choice share,8b,Being so fidgety or restless that you have been moving around a lot more than usual,time1,90%,185,0,0,0
+symptom choice share,8b,Being so fidgety or restless that you have been moving around a lot more than usual,time2,90%,185,0,0,0
+symptom choice share,9a,Thoughts that you would be better off dead,time1,90%,185,0,0,0
+symptom choice share,9a,Thoughts that you would be better off dead,time2,90%,185,0,0,0
+symptom choice share,9b,Thoughts of hurting yourself in some way,time1,90%,185,0,0,0
+symptom choice share,9b,Thoughts of hurting yourself in some way,time2,90%,185,0,0,0
+skip rate,None,None (skip),time1,90%,185,0,0,0
+skip rate,None,None (skip),time2,90%,185,0,0,0
