@@ -256,7 +256,7 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
 });
 s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
-//### 6-12. RESULTS ####
+//### 6-11. RESULTS ####
 
 pres.addSection({ title: "Results" });
 s = content("Results", "Results · reliability", "Test-retest reliability");
@@ -297,24 +297,6 @@ const heat_h = 5.4, heat_w = heat_h * 341 / 354;
 assetImage(s, "cbcu_consistency_category_test_retest_heatmap.jpeg", W - M - heat_w, 1.65, heat_h,
   "Heatmap of consistency category at time 1 (columns) against time 2 (rows); the diagonal holds 61% of participants", [45, 42]);
 s.addNotes("Source: presentation/assets/cbcu_consistency_category_test_retest_heatmap.jpeg.\nDiagonal: 3 + 1 + 6 + 58 + 44 = 112 of 185 (61%). Neighbouring categories add 64, so 176 of 185 (95%) are within one category. Most movement is between High and Very high.");
-
-s = content("Results", "Results · population", "Symptom hierarchy");
-text(s, "Population utility of each symptom, before σ", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
-text(s, [
-  { text: "Highest burden: tiredness (1.34), sleep trouble (0.89), loss of interest (0.85)", options: { bullet: true, breakLine: true } },
-  { text: "Lowest: thoughts of self-harm (−1.37) or death (−1.36), slowed movement (−1.20)", options: { bullet: true, breakLine: true } },
-  { text: "“Neither” (τ) sits just below the average symptom (−0.18)", options: { bullet: true, breakLine: true } },
-  { text: "Narrow posteriors: the hierarchy is well estimated", options: { bullet: true } },
-], { x: M, y: 2.3, w: 5.6, h: 3.6, fontSize: 18, paraSpaceAfter: 12 });
-text(s, "Dashed line at 0: the average utility (utilities sum to zero). Grey: posterior; black: median with 90% CI.", { x: M, y: 6.0, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
-const loc_file = path.join(fig_dir, "06_u_location.png");
-const loc_px   = pngSize(loc_file);
-const loc_h = 6.75, loc_w = loc_h * loc_px.w / loc_px.h;
-s.addImage({
-  path: loc_file, x: W - M - loc_w + 0.25, y: 0.4, w: loc_w, h: loc_h,
-  altText: "Posterior of the population utility location for each of the 15 symptoms and None, before sigma, ordered by median",
-});
-s.addNotes("Source: analysis/sigma_joint_icc/output/06_u_location (u_location, sum-to-zero over 16 utilities).\nPanels are ordered by the posterior median, from least to most burdensome.");
 
 s = content("Results", "Results · population", "Symptom utilities");
 text(s, "Across the sample, both sessions", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
@@ -381,13 +363,13 @@ text(s, "Per participant, how many of the 9 PHQ-9 questions count as present, ti
 });
 s.addNotes("Sources: presentation/assets/cbcu_questions_above_tau_test_retest_scatter.jpeg and phq9_items_above_0_test_retest_scatter.jpeg.\nPearson r between the two sessions, N = 185.");
 
-//### 13-18. CLINICAL REPORT ####
+//### 12-18. CLINICAL REPORT ####
 
 pres.addSection({ title: "Clinical report" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
 s.addText("RESULTS", { placeholder: "eyebrow" });
 s.addText("Clinical report", { placeholder: "title" });
-s.addText("Two participants, both severe on the task, with very different choice consistency", { placeholder: "subtitle" });
+s.addText("Three participants: two with severe burden and very different choice consistency, one with minimal burden", { placeholder: "subtitle" });
 
 // Report pages are PNGs (250 dpi) of the PDFs in assets/20_clinical_report_*.pdf.
 function reportSlide(eyebrow, title, file, alt, notes) {
@@ -420,6 +402,10 @@ reportSlide("Clinical report · participant A", "Participant A: the choices behi
 reportSlide("Clinical report · participant B", "Participant B: severe burden, very low consistency", "report_15_p1.png",
   "Symptom profile of participant B, man, 29, session 1: severe burden, 9 of 9 symptoms noticeable, very low choice consistency (46%), suicidal ideation yes, credibility low",
   "Man, 29, session 1. Same headline as A: severe, 9 of 9, suicidal ideation yes.\nBut choice consistency is very low (46%): 41% of choices inconsistent with his burden structure, 30% violate transitivity. Credibility of the suicidal-ideation signal: low.");
+
+reportSlide("Clinical report · participant C", "Participant C: minimal burden, very high consistency", "report_01_p1.png",
+  "Symptom profile of participant C, woman, 35, session 1: minimal burden, 4 of 9 symptoms noticeable, very high choice consistency (96%), no suicidal ideation, credibility high",
+  "Woman, 35, session 1. Burden minimal (24th percentile), 4 of 9 PHQ-9 symptoms noticeable, burden indicated on 53 of 105 trials.\nChoice consistency very high, as for A: 96% mean choice predictability, 3% inconsistent choices, 3% transitivity violations.\nSuicidal ideation: no (0 of 2), death or self-harm picked on 0 of 28 trials; credibility high.");
 
 //### 19. END ####
 
