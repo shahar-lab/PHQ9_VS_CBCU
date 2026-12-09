@@ -227,27 +227,6 @@ s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md an
 //### 6-8. RESULTS ####
 
 pres.addSection({ title: "Results" });
-s = content("Results", "Results · population", "Symptom utilities");
-text(s, "Across the sample, both sessions", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
-text(s, [
-  { text: "Fatigue, sleep trouble and loss of interest carry the most burden", options: { bullet: true, breakLine: true } },
-  { text: "Thoughts of death or self-harm and slowed movement carry the least", options: { bullet: true, breakLine: true } },
-  { text: "“Neither” sits near the middle of the hierarchy", options: { bullet: true, breakLine: true } },
-  { text: "Individuals spread widely around each population value", options: { bullet: true } },
-], { x: M, y: 2.3, w: 5.6, h: 3.0, fontSize: 18, paraSpaceAfter: 12 });
-[["time 1", C.accent1], ["time 2", C.accent2], ["population (90% CI)", C.text1]].forEach(([lab, col], i) => {
-  const lx = M + [0, 1.25, 2.5][i];
-  s.addShape(pres.shapes.OVAL, { x: lx, y: 5.62, w: 0.16, h: 0.16, fill: { color: col }, line: { type: "none" }, objectName: `Legend ${lab}` });
-  text(s, lab, { x: lx + 0.25, y: 5.52, w: 2.2, h: 0.35, fontSize: 13, color: C.text2, valign: "middle" });
-});
-const pop_h = 6.85, pop_w = pop_h * 3000 / 3600;
-s.addImage({
-  path: path.join(fig_dir, "10_population_and_individual_u.png"),
-  x: W - M - pop_w + 0.25, y: 0.35, w: pop_w, h: pop_h,
-  altText: "Utility of each symptom and of None: individual participants at time 1 and time 2 as dots, population posterior with 90% CI in black",
-});
-s.addNotes("Each dot is one participant at one session (utility before sigma). The black eye shape is the posterior of the population utility with its 90% CI.\nItems are ordered by the population median.");
-
 s = content("Results", "Results · reliability", "Test-retest reliability");
 const hdr = (t, al) => ({ text: t, options: { bold: true, fontSize: 13, color: C.text2, align: al, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 1.5, color: HEX.dk1 }, { type: "none" }] } });
 const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 16, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 0.75, color: HEX.accent3 }, { type: "none" }] }, o) });
@@ -268,6 +247,27 @@ s.addImage({
   altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for sigma, the symptom utilities and None",
 });
 s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.65 for the PHQ-9 items.");
+
+s = content("Results", "Results · population", "Symptom utilities");
+text(s, "Across the sample, both sessions", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
+text(s, [
+  { text: "Fatigue, sleep trouble and loss of interest carry the most burden", options: { bullet: true, breakLine: true } },
+  { text: "Thoughts of death or self-harm and slowed movement carry the least", options: { bullet: true, breakLine: true } },
+  { text: "“Neither” sits near the middle of the hierarchy", options: { bullet: true, breakLine: true } },
+  { text: "Individuals spread widely around each population value", options: { bullet: true } },
+], { x: M, y: 2.3, w: 5.6, h: 3.0, fontSize: 18, paraSpaceAfter: 12 });
+[["time 1", C.accent1], ["time 2", C.accent2], ["population (90% CI)", C.text1]].forEach(([lab, col], i) => {
+  const lx = M + [0, 1.25, 2.5][i];
+  s.addShape(pres.shapes.OVAL, { x: lx, y: 5.62, w: 0.16, h: 0.16, fill: { color: col }, line: { type: "none" }, objectName: `Legend ${lab}` });
+  text(s, lab, { x: lx + 0.25, y: 5.52, w: 2.2, h: 0.35, fontSize: 13, color: C.text2, valign: "middle" });
+});
+const pop_h = 6.85, pop_w = pop_h * 3000 / 3600;
+s.addImage({
+  path: path.join(fig_dir, "10_population_and_individual_u.png"),
+  x: W - M - pop_w + 0.25, y: 0.35, w: pop_w, h: pop_h,
+  altText: "Utility of each symptom and of None: individual participants at time 1 and time 2 as dots, population posterior with 90% CI in black",
+});
+s.addNotes("Each dot is one participant at one session (utility before sigma). The black eye shape is the posterior of the population utility with its 90% CI.\nItems are ordered by the population median.");
 
 s = content("Results", "Results · validity", "Relation to the PHQ-9");
 text(s, "One dot per participant per session · a higher τ (utility of “None”) means less burden, so agreement shows as a negative r", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
