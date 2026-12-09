@@ -256,7 +256,7 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
 });
 s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
-//### 6-13. RESULTS ####
+//### 6-12. RESULTS ####
 
 pres.addSection({ title: "Results" });
 s = content("Results", "Results · reliability", "Test-retest reliability");
@@ -337,17 +337,6 @@ s.addImage({
 });
 s.addNotes("Each dot is one participant at one session (utility before sigma). The black eye shape is the posterior of the population utility with its 90% CI.\nItems are ordered by the population median.");
 
-s = content("Results", "Results · validity", "Relation to the PHQ-9");
-text(s, "One dot per participant per session · a higher τ (utility of “None”) means less burden, so agreement shows as a negative r", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
-const phq_file = path.join(project_root, "analysis", "tau_vs_phq9_sum", "output", "02_tau_vs_phq9_sum.png");
-const phq_px   = pngSize(phq_file);
-const phq_h = 5.05, phq_w = phq_h * phq_px.w / phq_px.h;
-s.addImage({
-  path: phq_file, x: (W - phq_w) / 2, y: 2.1, w: phq_w, h: phq_h,
-  altText: "Scatter plots of tau against the PHQ-9 sum score at time 1 and time 2: A, tau before sigma (Pearson r -0.64 and -0.70); B, tau after sigma (r -0.59 and -0.65)",
-});
-s.addNotes("Source: analysis/tau_vs_phq9_sum (posterior medians from the joint sigma fit).\nA higher tau means None is preferred over symptoms, i.e. less burden, so agreement with the PHQ-9 shows as a negative correlation.\nA: tau before sigma, on the same scale as the item utilities. B: tau after sigma, which also carries choice consistency.\nPearson r describes association only.");
-
 s = content("Results", "Results · validity", "Symptoms above τ and the PHQ-9 sum");
 text(s, [
   { text: "For each PHQ-9 question: is any of its CBCU symptoms preferred over “Neither”?", options: { bullet: true, breakLine: true } },
@@ -392,7 +381,7 @@ text(s, "Per participant, how many of the 9 PHQ-9 questions count as present, ti
 });
 s.addNotes("Sources: presentation/assets/cbcu_questions_above_tau_test_retest_scatter.jpeg and phq9_items_above_0_test_retest_scatter.jpeg.\nPearson r between the two sessions, N = 185.");
 
-//### 14-20. CLINICAL REPORT ####
+//### 13-19. CLINICAL REPORT ####
 
 pres.addSection({ title: "Clinical report" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
@@ -436,7 +425,7 @@ reportSlide("Clinical report · participant B", "Participant B: severe burden, v
   "Symptom profile of participant B, man, 29, session 1: severe burden, 9 of 9 symptoms noticeable, very low choice consistency (46%), suicidal ideation yes, credibility low",
   "Man, 29, session 1. Same headline as A: severe, 9 of 9, suicidal ideation yes.\nBut choice consistency is very low (46%): 41% of choices inconsistent with his burden structure, 30% violate transitivity. Credibility of the suicidal-ideation signal: low.");
 
-//### 21. END ####
+//### 20. END ####
 
 pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Close" });
