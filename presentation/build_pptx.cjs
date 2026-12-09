@@ -224,7 +224,7 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
 });
 s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
-//### 6-14. CLINICAL REPORT ####
+//### 6-12. CLINICAL REPORT ####
 
 pres.addSection({ title: "Clinical report" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
@@ -268,15 +268,7 @@ reportSlide("Clinical report · participant B", "Participant B: severe burden, v
   "Symptom profile of participant B, man, 29, session 1: severe burden, 9 of 9 symptoms noticeable, very low choice consistency (46%), suicidal ideation yes, credibility low",
   "Man, 29, session 1. Same headline as A: severe, 9 of 9, suicidal ideation yes.\nBut choice consistency is very low (46%): 41% of choices inconsistent with his burden structure, 30% violate transitivity. Credibility of the suicidal-ideation signal: low.");
 
-reportSlide("Clinical report · participant B", "Participant B: many choices the model cannot predict", "report_15_p2.png",
-  "Trial-by-trial view for participant B: many trials where the chosen option was not the predicted one",
-  "Compare with participant A: here many trials are red, and the probability of the chosen option often falls to chance level.");
-
-reportSlide("Clinical report · participant B", "Participant B on the PHQ-9: 0 of 27", "report_15_p4.png",
-  "PHQ-9 answers of participant B: total 0 of 27, minimal, next to his CBCU personal burden",
-  "He answered Not at all to every PHQ-9 question, while his task choices put every symptom above no burden, with very low consistency.\nA questionnaire alone gives no signal that something is off; the task's consistency measure does.");
-
-//### 15-17. RESULTS ####
+//### 13-15. RESULTS ####
 
 pres.addSection({ title: "Results" });
 s = content("Results", "Results · population", "Symptom utilities");
