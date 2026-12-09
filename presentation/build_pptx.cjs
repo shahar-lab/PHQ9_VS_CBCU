@@ -239,10 +239,10 @@ s.addTable([
   [cell("Symptom utilities"), num("0.94", true), num("0.93")],
   [cell("“Neither” (τ)"), num("0.94", true), num("0.94")],
   [cell("Choice consistency (σ)"), num("0.82", true), num("0.76")],
-  [cell("PHQ-9 sum score", { color: C.text2 }), cell("0.92", { colspan: 2, align: "right", color: C.text2 })],
+  [cell("PHQ-9 sum score", { color: C.text2 }), num("0.93", false, true), num("0.92", false, true)],
   [cell("PHQ-9 items", { color: C.text2 }), num("0.66", false, true), num("0.65", false, true)],
 ], { x: M, y: 1.95, w: 5.6, colW: [2.8, 1.4, 1.4], rowH: 0.5, margin: [0, 0.05, 0, 0.05], valign: "middle", objectName: "ICC table" });
-text(s, "ICC posterior medians, N = 185. CBCU: joint two-session model. PHQ-9 items: analysis/phq9_items_icc; sum score: analysis/beta_tau_halfnormal_stz.", { x: M, y: 5.25, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
+text(s, "ICC posterior medians, N = 185. CBCU: joint two-session model. PHQ-9: separate fits (analysis/phq9_sum_icc, analysis/phq9_items_icc).", { x: M, y: 5.25, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
 const icc_h = 6.2;
 s.addImage({
   path: path.join(fig_dir, "04_icc_posteriors.png"),
