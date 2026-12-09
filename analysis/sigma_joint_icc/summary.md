@@ -87,6 +87,8 @@ Defined in the `.stan` file's `model {}` block.
   `report_distance_cutoff_sd` = +0.5 SD above the population mean (cut-off set by the researcher);
   blue = above None, similar to or below typical; white = below None. Group colours are on the
   panel B dots; panel A keeps its PHQ-9 fill. Versions 1 and 2 still sort by utility.
+- 2026-12-08: report version 3 subtitle now gives the participant's gender and age, read from
+  `data/processed/demographics.csv` (`gender`, `age`) in step 14 (researcher's request).
 - `output/15_icc_difference_phq9.csv`, `output/15_icc_difference_phq9.{pdf,png}`: ICC of the CBCU
   symptom profile (`u_sym_icc_consistency`, `u_sym_icc_agreement`) minus the PHQ-9 item-profile ICC
   from `analysis/phq9_items_icc/` (`output/04_icc_draws.csv`; run that folder first). Per draw,

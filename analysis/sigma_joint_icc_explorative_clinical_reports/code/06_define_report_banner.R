@@ -19,11 +19,12 @@ tile_text <- function(x, y, label, size, colour = pal_report[["ink"]], face = "p
            colour = colour, label = label)
 }
 
+# Header: title left; who the report is about right (gender, age, session). No participant ID on the page.
 make_report_header <- function(df_one) {
   canvas() +
     tile_text(0.005, 0.5, "CBCU symptom profile — depression", 15, face = "bold") +
-    tile_text(2.995, 0.5, sprintf("Participant %s   ·   Session %s", df_one$prolific_id, df_one$time),
-              11, pal_report[["ink_secondary"]], hjust = 1)
+    tile_text(2.995, 0.5, sprintf("%s   ·   Age %s   ·   Session %s", df_one$gender, df_one$age, df_one$time),
+              12, pal_report[["ink"]], hjust = 1)
 }
 
 stat_tile <- function(x0, x1, title, value, sub) {
@@ -57,11 +58,10 @@ make_report_banner <- function(df_one) {
     stat_tile(x[1], x[1] + w, "Symptoms noticeable to the respondent",
               sprintf("%d of %d", df_one$n_active, n_items),
               sprintf("Global burden: %s (−τ = %+.2f)", df_one$burden_label, df_one$minus_tau)) +
-    # Consistency: category leads, percentage after it, scale below
+    # Consistency: category leads, scale below; the percentage moves into the sub-line (one big value per tile)
     stat_tile(x[2], x[2] + w, "Choice consistency", df_one$consistency_tier,
-              "Mean predicted probability of each choice · chance 33%") +
-    tile_text(x[2] + w - 0.03, 0.58, sprintf("%.0f%%", 100 * df_one$choice_prediction), 20,
-              pal_report[["ink_secondary"]], face = "bold", hjust = 1) +
+              sprintf("Mean predicted probability of each choice: %.0f%% (chance 33%%)",
+                      100 * df_one$choice_prediction)) +
     consistency_scale(x[2], x[2] + w, df_one$consistency_tier) +
     stat_tile(x[3], x[3] + w, "Suicidality items reported as present",
               sprintf("%d of %d", df_one$n_safety_active, length(safety_items)),
@@ -76,8 +76,8 @@ make_report_footer <- function(df_one) {
   n_break <- df_one$n_trials - df_one$n_transitive
   canvas() +
     tile_text(0.005, 0.5, sprintf(paste(
-      "Supplementary:   \"None\" chosen on %d of %d trials (%.0f%%)   ·   Choices that break transitivity",
-      "(not explained by any single ranking of the symptoms and None): %d of %d (%.0f%%)"),
+      "\"None\" chosen: %d of %d trials (%.0f%%)   ·   Choices no single ranking explains",
+      "(intransitive): %d of %d (%.0f%%)"),
       df_one$n_none, df_one$n_trials, 100 * df_one$n_none / df_one$n_trials,
       n_break, df_one$n_trials, 100 * n_break / df_one$n_trials), 10, pal_report[["ink_secondary"]])
 }
