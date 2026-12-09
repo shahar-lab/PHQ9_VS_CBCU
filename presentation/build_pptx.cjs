@@ -263,15 +263,20 @@ s = content("Results", "Results · reliability", "Test-retest reliability");
 const hdr = (t, al) => ({ text: t, options: { bold: true, fontSize: 13, color: C.text2, align: al, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 1.5, color: HEX.dk1 }, { type: "none" }] } });
 const cell = (t, o = {}) => ({ text: t, options: Object.assign({ fontSize: 16, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 0.75, color: HEX.accent3 }, { type: "none" }] }, o) });
 const num = (t, hi, muted) => cell(t, { align: "right", bold: hi, color: hi ? C.accent1 : (muted ? C.text2 : C.text1) });
+// Rows grouped so each CBCU measure sits next to its PHQ-9 counterpart.
+const grp = (t) => [{ text: t.toUpperCase(), options: { colspan: 3, bold: true, fontSize: 10, color: C.text2, charSpacing: 1, valign: "bottom", border: [{ type: "none" }, { type: "none" }, { type: "none" }, { type: "none" }] } }];
 s.addTable([
   [hdr("", "left"), hdr("Consistency", "right"), hdr("Agreement", "right")],
-  [cell("Symptom utilities"), num("0.94", true), num("0.93")],
+  grp("Overall burden"),
   [cell("“Neither” (τ)"), num("0.94", true), num("0.94")],
-  [cell("Choice consistency (σ)"), num("0.82", true), num("0.76")],
   [cell("PHQ-9 sum score", { color: C.text2 }), num("0.93", false, true), num("0.92", false, true)],
+  grp("Symptom profile"),
+  [cell("Symptom utilities"), num("0.94", true), num("0.93")],
   [cell("PHQ-9 items", { color: C.text2 }), num("0.66", false, true), num("0.65", false, true)],
-], { x: M, y: 1.95, w: 5.6, colW: [2.8, 1.4, 1.4], rowH: 0.5, margin: [0, 0.05, 0, 0.05], valign: "middle", objectName: "ICC table" });
-text(s, "ICC posterior medians, N = 185. CBCU: joint two-session model. PHQ-9: separate fits (analysis/phq9_sum_icc, analysis/phq9_items_icc).", { x: M, y: 5.25, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
+  grp("Choice consistency (CBCU only)"),
+  [cell("Choice consistency (σ)"), num("0.82", true), num("0.76")],
+], { x: M, y: 1.85, w: 5.6, colW: [2.8, 1.4, 1.4], rowH: [0.45, 0.4, 0.45, 0.45, 0.4, 0.45, 0.45, 0.4, 0.45], margin: [0, 0.05, 0.02, 0.05], valign: "middle", objectName: "ICC table" });
+text(s, "ICC posterior medians, N = 185. CBCU: joint two-session model. PHQ-9: separate fits (analysis/phq9_sum_icc, analysis/phq9_items_icc).", { x: M, y: 5.95, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
 const icc_h = 6.2;
 s.addImage({
   path: path.join(fig_dir, "04_icc_posteriors.png"),
