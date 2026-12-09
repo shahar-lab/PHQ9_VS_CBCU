@@ -381,7 +381,7 @@ text(s, "Per participant, how many of the 9 PHQ-9 questions count as present, ti
 });
 s.addNotes("Sources: presentation/assets/cbcu_questions_above_tau_test_retest_scatter.jpeg and phq9_items_above_0_test_retest_scatter.jpeg.\nPearson r between the two sessions, N = 185.");
 
-//### 13-19. CLINICAL REPORT ####
+//### 13-18. CLINICAL REPORT ####
 
 pres.addSection({ title: "Clinical report" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
@@ -400,10 +400,6 @@ function reportSlide(eyebrow, title, file, alt, notes) {
   sl.addNotes(notes);
   return sl;
 }
-
-reportSlide("Clinical report · overview", "How to read the report", "report_13_p5.png",
-  "Annotated guide to the CBCU report: depression burden, choice consistency, suicidal ideation, and the two symptom panels",
-  "Walk through the three cards (burden, consistency, suicidal ideation) and the two panels: compared with other participants (SDs from the average), and personal burden (each symptom against the no-burden choice).\nDot = best estimate, band = 90% of plausible values, grey = not noticeable.");
 
 reportSlide("Clinical report · participant A", "Participant A: severe burden, very high consistency", "report_13_p1.png",
   "Symptom profile of participant A, man, 44, session 1: severe burden, 9 of 9 symptoms noticeable, very high choice consistency (96%), suicidal ideation yes, credibility high",
@@ -425,7 +421,7 @@ reportSlide("Clinical report · participant B", "Participant B: severe burden, v
   "Symptom profile of participant B, man, 29, session 1: severe burden, 9 of 9 symptoms noticeable, very low choice consistency (46%), suicidal ideation yes, credibility low",
   "Man, 29, session 1. Same headline as A: severe, 9 of 9, suicidal ideation yes.\nBut choice consistency is very low (46%): 41% of choices inconsistent with his burden structure, 30% violate transitivity. Credibility of the suicidal-ideation signal: low.");
 
-//### 20. END ####
+//### 19. END ####
 
 pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Close" });
