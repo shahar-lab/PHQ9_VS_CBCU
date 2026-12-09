@@ -224,7 +224,7 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
 });
 s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
-//### 6-8. RESULTS ####
+//### 6-10. RESULTS ####
 
 pres.addSection({ title: "Results" });
 s = content("Results", "Results · reliability", "Test-retest reliability");
@@ -247,6 +247,24 @@ s.addImage({
   altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for sigma, the symptom utilities and None",
 });
 s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.65 for the PHQ-9 items.");
+
+s = content("Results", "Results · population", "Symptom hierarchy");
+text(s, "Population utility of each symptom, before σ", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
+text(s, [
+  { text: "Highest burden: tiredness (1.34), sleep trouble (0.89), loss of interest (0.85)", options: { bullet: true, breakLine: true } },
+  { text: "Lowest: thoughts of self-harm (−1.37) or death (−1.36), slowed movement (−1.20)", options: { bullet: true, breakLine: true } },
+  { text: "“Neither” (τ) sits just below the average symptom (−0.18)", options: { bullet: true, breakLine: true } },
+  { text: "Narrow posteriors: the hierarchy is well estimated", options: { bullet: true } },
+], { x: M, y: 2.3, w: 5.6, h: 3.6, fontSize: 18, paraSpaceAfter: 12 });
+text(s, "Dashed line at 0: the average utility (utilities sum to zero). Grey: posterior; black: median with 90% CI.", { x: M, y: 6.0, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
+const loc_file = path.join(fig_dir, "06_u_location.png");
+const loc_px   = pngSize(loc_file);
+const loc_h = 6.75, loc_w = loc_h * loc_px.w / loc_px.h;
+s.addImage({
+  path: loc_file, x: W - M - loc_w + 0.25, y: 0.4, w: loc_w, h: loc_h,
+  altText: "Posterior of the population utility location for each of the 15 symptoms and None, before sigma, ordered by median",
+});
+s.addNotes("Source: analysis/sigma_joint_icc/output/06_u_location (u_location, sum-to-zero over 16 utilities).\nPanels are ordered by the posterior median, from least to most burdensome.");
 
 s = content("Results", "Results · population", "Symptom utilities");
 text(s, "Across the sample, both sessions", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
@@ -280,7 +298,25 @@ s.addImage({
 });
 s.addNotes("Source: analysis/tau_vs_phq9_sum (posterior medians from the joint sigma fit).\nA higher tau means None is preferred over symptoms, i.e. less burden, so agreement with the PHQ-9 shows as a negative correlation.\nA: tau before sigma, on the same scale as the item utilities. B: tau after sigma, which also carries choice consistency.\nPearson r describes association only.");
 
-//### 9-15. CLINICAL REPORT ####
+s = content("Results", "Results · relation to the PHQ-9", "Item-level reliability: CBCU against PHQ-9");
+[["0.94 / 0.93", "CBCU symptom profile ICC (consistency / agreement)", C.accent1],
+ ["0.66 / 0.65", "PHQ-9 item profile ICC (consistency / agreement)", C.text1],
+ ["+0.28", "difference, 95% CrI 0.25–0.31 · P(> 0) = 1", C.accent1]].forEach(([n, lab, col], i) => {
+  const cw = (CW - 0.6) / 3, cx = M + i * (cw + 0.3);
+  card(s, cx, 1.75, cw, 1.3, `Stat ${i + 1}`);
+  text(s, n, { x: cx + 0.3, y: 1.9, w: cw - 0.6, h: 0.55, fontSize: 28, bold: true, color: col });
+  text(s, lab, { x: cx + 0.3, y: 2.47, w: cw - 0.5, h: 0.5, fontSize: 13, color: C.text2 });
+});
+const dif_file = path.join(fig_dir, "15_icc_difference_phq9.png");
+const dif_px   = pngSize(dif_file);
+const dif_h = 3.85, dif_w = dif_h * dif_px.w / dif_px.h;
+s.addImage({
+  path: dif_file, x: (W - dif_w) / 2, y: 3.3, w: dif_w, h: dif_h,
+  altText: "Posterior of the ICC difference, CBCU symptom utilities minus PHQ-9 items, for consistency and agreement; both centred at 0.28, well above zero",
+});
+s.addNotes("Source: analysis/sigma_joint_icc/output/15_icc_difference_phq9 (PHQ-9 item ICC from analysis/phq9_items_icc).\nDraw k of the CBCU ICC is paired with draw k of the PHQ-9 ICC (8000 each). The two models are fitted separately, so the correlation between the two ICCs (same participants) is not modelled.\nThe CBCU ICC is on the before-sigma symptom profile.");
+
+//### 11-17. CLINICAL REPORT ####
 
 pres.addSection({ title: "Clinical report" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Clinical report" });
@@ -324,7 +360,7 @@ reportSlide("Clinical report · participant B", "Participant B: severe burden, v
   "Symptom profile of participant B, man, 29, session 1: severe burden, 9 of 9 symptoms noticeable, very low choice consistency (46%), suicidal ideation yes, credibility low",
   "Man, 29, session 1. Same headline as A: severe, 9 of 9, suicidal ideation yes.\nBut choice consistency is very low (46%): 41% of choices inconsistent with his burden structure, 30% violate transitivity. Credibility of the suicidal-ideation signal: low.");
 
-//### 16. END ####
+//### 18. END ####
 
 pres.addSection({ title: "Close" });
 s = pres.addSlide({ masterName: "Section", sectionTitle: "Close" });
