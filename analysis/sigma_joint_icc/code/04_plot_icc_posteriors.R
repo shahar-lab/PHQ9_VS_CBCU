@@ -1,17 +1,16 @@
 #### PLOT ICC POSTERIORS ####
 # reads: artifacts/draws_population.rds · writes: output/04_icc_posteriors.{pdf,png}
 #
-# One panel per measure (None, the 15 symptom utilities, sigma); each overlays the
+# One panel per measure (sigma, the 15 symptom utilities, None); each overlays the
 # consistency ICC (parameter) and the agreement ICC (derived). Bounded: x axis 0-1.
-# Panel order follows the reliability table in the presentation (researcher's request, 2026-12-10).
 
 draws_population <- readRDS(file.path(artifacts_dir, "draws_population.rds"))
 draws_matrix     <- unclass(as_draws_matrix(draws_population))
 
 icc_measures <- c(
-  u_tau = "None utility (tau)",
+  sigma = "Choice consistency (sigma)",
   u_sym = "Symptom utilities (15 items, shared ICC)",
-  sigma = "Choice consistency (sigma)"
+  u_tau = "None utility (tau)"
 )
 pal <- c("Consistency" = "#0072B2", "Agreement" = "#E69F00")
 

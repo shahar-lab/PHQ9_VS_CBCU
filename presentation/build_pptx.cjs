@@ -337,21 +337,21 @@ const num = (t, hi, muted) => cell(t, { align: "right", bold: hi, color: hi ? C.
 const grp = (t) => [{ text: t.toUpperCase(), options: { colspan: 3, bold: true, fontSize: 10, color: C.text2, charSpacing: 1, valign: "bottom", border: [{ type: "none" }, { type: "none" }, { type: "none" }, { type: "none" }] } }];
 s.addTable([
   [hdr("", "left"), hdr("Consistency", "right"), hdr("Agreement", "right")],
-  grp("Overall burden"),
-  [cell("“Neither” (τ)"), num("0.94", true), num("0.94")],
-  [cell("PHQ-9 sum score", { color: C.text2 }), num("0.93", false, true), num("0.92", false, true)],
+  grp("Choice consistency (CBCU only)"),
+  [cell("Choice consistency (σ)"), num("0.82", true), num("0.76")],
   grp("Symptom profile"),
   [cell("Symptom utilities"), num("0.94", true), num("0.93")],
   [cell("PHQ-9 items", { color: C.text2 }), num("0.66", false, true), num("0.65", false, true)],
-  grp("Choice consistency (CBCU only)"),
-  [cell("Choice consistency (σ)"), num("0.82", true), num("0.76")],
-], { x: M, y: 1.85, w: 5.6, colW: [2.8, 1.4, 1.4], rowH: [0.45, 0.4, 0.45, 0.45, 0.4, 0.45, 0.45, 0.4, 0.45], margin: [0, 0.05, 0.02, 0.05], valign: "middle", objectName: "ICC table" });
+  grp("Overall burden"),
+  [cell("“Neither” (τ)"), num("0.94", true), num("0.94")],
+  [cell("PHQ-9 sum score", { color: C.text2 }), num("0.93", false, true), num("0.92", false, true)],
+], { x: M, y: 1.85, w: 5.6, colW: [2.8, 1.4, 1.4], rowH: [0.45, 0.4, 0.45, 0.4, 0.45, 0.45, 0.4, 0.45, 0.45], margin: [0, 0.05, 0.02, 0.05], valign: "middle", objectName: "ICC table" });
 text(s, "ICC posterior medians, N = 185. CBCU: joint two-session model. PHQ-9: separate fits (analysis/phq9_sum_icc, analysis/phq9_items_icc).", { x: M, y: 5.95, w: 5.6, h: 0.65, fontSize: 11, color: C.text2 });
 const icc_h = 6.2;
 s.addImage({
   path: path.join(fig_dir, "04_icc_posteriors.png"),
   x: W - M - icc_h + 0.15, y: 0.6, w: icc_h, h: icc_h,
-  altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for None (tau), the symptom utilities and sigma",
+  altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for sigma, the symptom utilities and None",
 });
 s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.66 for the PHQ-9 items (consistency; agreement 0.93 vs 0.65).");
 

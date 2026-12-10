@@ -60,7 +60,7 @@ report_distance_cutoff_sd <- 0.5
 source(file.path(code_dir, "01_prep_data.R"))                # Stan data list, subject and item lookups
 source(file.path(code_dir, "02_fit_model.R"))                # one joint fit; population draws, individual summaries and draws
 source(file.path(code_dir, "03_diagnose_fit.R"))             # output/03_diagnostic.pdf, 03_convergence.csv
-source(file.path(code_dir, "04_plot_icc_posteriors.R"))      # tau, items, sigma: consistency vs agreement
+source(file.path(code_dir, "04_plot_icc_posteriors.R"))      # sigma, items, tau: consistency vs agreement
 source(file.path(code_dir, "05_plot_sigma_population.R"))    # location, scale, session effect of log sigma
 source(file.path(code_dir, "06_plot_u_population.R"))        # u_location and u_session_effect, 16 panels each
 source(file.path(code_dir, "07_join_phq9_and_write.R"))      # artifacts/participant_parameters.csv
