@@ -133,7 +133,6 @@ let s = pres.addSlide({ masterName: "Cover", sectionTitle: "Background" });
 s.addText("SHAHAR-LAB · TEL AVIV UNIVERSITY", { placeholder: "eyebrow" });
 s.addText([{ text: "Choosing between symptoms", options: { breakLine: true } }, { text: "instead of rating them" }], { placeholder: "title" });
 s.addText("A pairwise-choice task (CBCU) compared with the PHQ-9 questionnaire on test-retest reliability", { placeholder: "subtitle" });
-s.addNotes("Opening: the PHQ-9 is the standard, but a Likert rating carries less information than we treat it as carrying.");
 
 //### 2. ATTENTION AND UNCERTAINTY ####
 
@@ -166,7 +165,6 @@ text(s, "Uncertainty", { x: x2 + 0.4, y: cy + 0.35, w: cw - 0.8, h: 0.45, fontSi
 });
 text(s, "Sum score: every item counts the same", { x: x2 + 0.4, y: cy + 2.55, w: cw - 0.8, h: 0.35, fontSize: 13, italic: true, color: C.text2 });
 text(s, "The respondent's confidence in each rating is never recorded, so every item is treated as equally indicative.", { x: x2 + 0.4, y: cy + 3.25, w: cw - 0.8, h: 1.2, color: C.text2 });
-s.addNotes("Attention: infrequency items can flag pervasive inattention, but they say nothing about any specific rating.\nUncertainty: a 2 given confidently and a 2 given as a guess enter the sum identically.");
 
 //### 3. RESPONSE STYLES ####
 
@@ -190,7 +188,6 @@ dot_x.forEach((dx, i) => text(s, String(i), { x: dx - 0.2, y: 2.25, w: 0.4, h: 0
 });
 text(s, "Same experience of a symptom, three different ratings", { x: x2 + 0.4, y: 4.75, w: cw - 0.8, h: 0.35, fontSize: 13, italic: true, color: C.text2 });
 text(s, "The score mixes the symptom with the way the person uses the scale.", { x: M, y: 6.05, w: CW, h: 0.5, fontSize: 20, bold: true });
-s.addNotes("Illustration only, not data: three people with the same experience produce different ratings because of how they use the scale.");
 
 //### 4. TASK ####
 
@@ -217,7 +214,6 @@ const fx = tx + tw + 0.5, fw = W - M - fx;
   if (i < 2) rule(s, fx, fy + 0.88, fw, `Fact line ${i + 1}`);
 });
 
-s.addNotes("Each trial: two symptoms side by side and a third option, Neither bothered me. 105 trials cover every pair of the 15 symptoms once.");
 
 //### 5. SAMPLE ####
 
@@ -254,7 +250,6 @@ text(s, "BRADLEY–TERRY MODEL, PER PARTICIPANT AND SESSION", { x: M + 0.4, y: 5
     { text: d, options: { fontSize: 14, color: C.text2 } },
   ], { x: mx, y: 5.95, w: 3.65, h: 0.85, paraSpaceAfter: 2 });
 });
-s.addNotes("Source: preprocessing/output/processed/15_participants_excerpt.md and exclusion.md.\n\nModel strip. Ties back to the limitations:\n- sigma is a per-person measure of how consistent choices are, so inattentive responding shows up as low sigma rather than as high symptom scores\n- every estimate has a posterior, so we know how certain we are about each person's utilities\n- there is no rating scale, so acquiescence and extreme response style have nothing to act on");
 
 //### 6. MODEL ####
 
@@ -300,7 +295,6 @@ sig_ex.forEach(([sg, lab], g) => {
 });
 rule(s, gx0 - 0.05, base_y, 3 * gw - 0.2, "Baseline");
 text(s, "Utilities: population medians before σ (A 0.67, B 0.31, Neither −0.18). σ = 6 is the population median.", { x: gx0, y: 6.45, w: W - M - gx0, h: 0.45, fontSize: 11, color: C.text2 });
-s.addNotes("Likelihood of models/bradley_terry_sigma_joint_icc: on each trial, softmax over u[A], u[B], u[None], where u = sigma x (utility before sigma). tau is the utility of None.\nIllustration: u_location medians from analysis/sigma_joint_icc (trouble concentrating 0.67, feeling hopeless 0.31, None -0.18). exp(sigma_location_logscale) = exp(1.82), about 6.2, is the population median sigma at the session midpoint.\nSame preferences, different sigma: at low sigma the three options are close to equally likely; at the median sigma, A wins about 9 times in 10.");
 
 //### 7-14. RESULTS ####
 
@@ -326,7 +320,6 @@ const ppc_dir = path.join(project_root, "analysis", "sigma_joint_icc_ppc", "outp
   const f = path.join(ppc_dir, file), px = pngSize(f);
   const ih = 5.75, iw = ih * px.w / px.h;
   sl.addImage({ path: f, x: W - M - iw + 0.2, y: 1.45, w: iw, h: ih, altText: alt });
-  sl.addNotes(`Source: analysis/sigma_joint_icc_ppc/output/${file}.\nPer participant-session: x = observed ${stat}, y = median and 90% interval of the same statistic over 1000 simulated datasets (draws of u per participant and session; observed trial order replayed; one response drawn per trial).\nShare outside the 90% interval: 0% for every symptom and session, and for the skip rate (output/03_ppc_outside_interval.csv). About 10% would be expected for a perfect model, somewhat less because the statistics are discrete; 0% reflects that each participant-session's own utilities were fitted to these same trials.`);
 });
 
 s = content("Results", "Results · reliability", "Test-retest reliability");
@@ -353,7 +346,6 @@ s.addImage({
   x: W - M - icc_h + 0.15, y: 0.6, w: icc_h, h: icc_h,
   altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for sigma, the symptom utilities and None",
 });
-s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.66 for the PHQ-9 items (consistency; agreement 0.93 vs 0.65).");
 
 s = content("Results", "Results · reliability", "Consistency category across sessions");
 text(s, "Choice consistency (mean choice prediction), time 1 against time 2", { x: M, y: 1.6, w: 6.2, h: 0.35, fontSize: 14, color: C.text2 });
@@ -366,7 +358,6 @@ text(s, "Choice consistency (mean choice prediction), time 1 against time 2", { 
 const heat_h = 5.4, heat_w = heat_h * 341 / 354;
 assetImage(s, "cbcu_consistency_category_test_retest_heatmap.jpeg", W - M - heat_w, 1.65, heat_h,
   "Heatmap of consistency category at time 1 (columns) against time 2 (rows); the diagonal holds 61% of participants", [45, 42]);
-s.addNotes("Source: presentation/assets/cbcu_consistency_category_test_retest_heatmap.jpeg.\nDiagonal: 3 + 1 + 6 + 58 + 44 = 112 of 185 (61%). Neighbouring categories add 64, so 176 of 185 (95%) are within one category. Most movement is between High and Very high.");
 
 s = content("Results", "Results · population", "Symptom utilities");
 text(s, "Across the sample, both sessions", { x: M, y: 1.6, w: 5.6, h: 0.35, fontSize: 14, color: C.text2 });
@@ -387,7 +378,6 @@ s.addImage({
   x: W - M - pop_w + 0.25, y: 0.35, w: pop_w, h: pop_h,
   altText: "Utility of each symptom and of None: individual participants at time 1 and time 2 as dots, population posterior with 90% CI in black",
 });
-s.addNotes("Each dot is one participant at one session (utility before sigma). The black eye shape is the posterior of the population utility with its 90% CI.\nItems are ordered by the population median.");
 
 s = content("Results", "Results · validity", "Symptoms above τ and the PHQ-9 sum");
 text(s, [
@@ -397,7 +387,6 @@ text(s, [
 ], { x: M, y: 1.75, w: 3.9, h: 4.2, fontSize: 17, paraSpaceAfter: 12 });
 assetImage(s, "phq9_sum_vs_cbcu_questions_above_tau_time1_scatter.jpeg", 4.75, 1.6, 5.3,
   "Scatter of the PHQ-9 sum score against the number of PHQ-9 questions with a CBCU symptom above tau, time 1, coloured by consistency category; r = 0.61", [50, 55]);
-s.addNotes("Source: presentation/assets/phq9_sum_vs_cbcu_questions_above_tau_time1_scatter.jpeg.\nA question counts when any of its CBCU items (compound PHQ-9 items are split in two) has a utility above tau.\nConsistency groups: high or very high (>= 85% mean choice prediction, n = 149), moderate (75-85%, n = 22), low or very low (< 75%, n = 14).");
 
 s = content("Results", "Results · relation to the PHQ-9", "Item-level reliability: CBCU against PHQ-9");
 [["0.94 / 0.93", "CBCU symptom profile ICC (consistency / agreement)", C.accent1],
@@ -415,7 +404,6 @@ s.addImage({
   path: dif_file, x: (W - dif_w) / 2, y: 3.3, w: dif_w, h: dif_h,
   altText: "Posterior of the ICC difference, CBCU symptom utilities minus PHQ-9 items, for consistency and agreement; both centred at 0.28, well above zero",
 });
-s.addNotes("Source: analysis/sigma_joint_icc/output/15_icc_difference_phq9 (PHQ-9 item ICC from analysis/phq9_items_icc).\nDraw k of the CBCU ICC is paired with draw k of the PHQ-9 ICC (8000 each). The two models are fitted separately, so the correlation between the two ICCs (same participants) is not modelled.\nThe CBCU ICC is on the before-sigma symptom profile.");
 
 s = content("Results", "Results · relation to the PHQ-9", "Counting symptoms present across sessions");
 text(s, "Per participant, how many of the 9 PHQ-9 questions count as present, time 1 against time 2", { x: M, y: 1.6, w: CW, h: 0.35, fontSize: 14, color: C.text2 });
@@ -431,7 +419,6 @@ text(s, "Per participant, how many of the 9 PHQ-9 questions count as present, ti
   assetImage(s, file, cx + (CW / 2 - 0.3 - iw) / 2, 3.1, ih,
     `${head}: number of PHQ-9 questions present at time 1 against time 2, ${r}`, tag);
 });
-s.addNotes("Sources: presentation/assets/cbcu_questions_above_tau_test_retest_scatter.jpeg and phq9_items_above_0_test_retest_scatter.jpeg.\nPearson r between the two sessions, N = 185.");
 
 //### 15-21. CLINICAL REPORT ####
 
@@ -449,7 +436,6 @@ function reportSlide(eyebrow, title, file, alt, notes) {
   const h    = 5.45, w = h * px.w / px.h, x = (W - w) / 2, y = 1.75;
   sl.addImage({ path: img, x, y, w, h, altText: alt });
   sl.addShape(pres.shapes.RECTANGLE, { x, y, w, h, fill: { type: "none" }, line: { color: C.accent3, width: 1 }, objectName: "Report frame" });
-  sl.addNotes(notes);
   return sl;
 }
 
