@@ -1,16 +1,17 @@
 #### PLOT ICC POSTERIORS ####
 # reads: artifacts/draws_population.rds · writes: output/04_icc_posteriors.{pdf,png}
 #
-# One panel per measure (sigma, the 15 symptom utilities, None); each overlays the
+# One panel per measure (None, the 15 symptom utilities, sigma); each overlays the
 # consistency ICC (parameter) and the agreement ICC (derived). Bounded: x axis 0-1.
+# Panel order follows the reliability table in the presentation (researcher's request, 2026-12-10).
 
 draws_population <- readRDS(file.path(artifacts_dir, "draws_population.rds"))
 draws_matrix     <- unclass(as_draws_matrix(draws_population))
 
 icc_measures <- c(
-  sigma = "Choice consistency (sigma)",
+  u_tau = "None utility (tau)",
   u_sym = "Symptom utilities (15 items, shared ICC)",
-  u_tau = "None utility (tau)"
+  sigma = "Choice consistency (sigma)"
 )
 pal <- c("Consistency" = "#0072B2", "Agreement" = "#E69F00")
 
@@ -26,15 +27,17 @@ for (measure in names(icc_measures)) {
   icc_stats <- df_icc |>
     group_by(icc_type) |>
     summarise(med = median(icc), .groups = "drop") |>
-    mutate(label = sprintf("%s: [median = %.2f]", icc_type, med))
+    mutate(label = sprintf("%s: [median = %.2f]", icc_type, med),
+           # labels go left of the median line when it sits near 1, so they stay inside the panel
+           label_hjust = if_else(med > 0.6, 1.05, -0.05))
 
   icc_panels[[measure]] <- ggplot(df_icc, aes(x = icc, y = 0, fill = icc_type, colour = icc_type)) +
     stat_slab(alpha = 0.50) +
     stat_pointinterval(.width = 0.90, point_size = 3) +
     geom_vline(data = icc_stats, aes(xintercept = med, colour = icc_type),
                linetype = "dashed", linewidth = 0.4, show.legend = FALSE) +
-    geom_text(data = icc_stats, aes(x = med, y = Inf, label = label, colour = icc_type),
-              hjust = -0.05, vjust = seq(1.4, by = 1.4, length.out = nrow(icc_stats)),
+    geom_text(data = icc_stats, aes(x = med, y = Inf, label = label, colour = icc_type, hjust = label_hjust),
+              vjust = seq(1.4, by = 1.4, length.out = nrow(icc_stats)),
               size = 3.2, show.legend = FALSE) +
     scale_fill_manual(values = pal, guide = guide_legend(override.aes = list(alpha = 0.7))) +
     scale_colour_manual(values = pal, guide = "none") +
@@ -47,8 +50,8 @@ for (measure in names(icc_measures)) {
       axis.line.y            = element_blank(),
       axis.line.x            = element_line(colour = "grey30"),
       legend.position        = "inside",
-      legend.position.inside = c(1, 0.95),
-      legend.justification   = c("right", "top"),
+      legend.position.inside = c(0, 0.95),
+      legend.justification   = c("left", "top"),
       legend.background      = element_blank(),
       legend.key             = element_blank()
     ) +

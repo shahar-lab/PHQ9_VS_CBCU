@@ -351,7 +351,7 @@ const icc_h = 6.2;
 s.addImage({
   path: path.join(fig_dir, "04_icc_posteriors.png"),
   x: W - M - icc_h + 0.15, y: 0.6, w: icc_h, h: icc_h,
-  altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for sigma, the symptom utilities and None",
+  altText: "Posterior distributions of the test-retest ICC, consistency and agreement, for None (tau), the symptom utilities and sigma",
 });
 s.addNotes("Preregistered threshold was ICC > 0.80 for utilities, beta/sigma and tau.\nItem level is where the contrast with the PHQ-9 is: 0.94 for the CBCU symptom utilities against 0.66 for the PHQ-9 items (consistency; agreement 0.93 vs 0.65).");
 

@@ -56,7 +56,8 @@ Defined in the `.stan` file's `model {}` block.
 - `output/03_diagnostic.pdf`, `output/03_convergence.csv`: divergences, max treedepth, E-BFMI per chain;
   R-hat and bulk/tail ESS for every population quantity; worst R-hat and ESS over the individual
   quantities; rank plots; pairs plot of the population scalars. Read first.
-- `output/04_icc_posteriors.{pdf,png}`: ICC posteriors for sigma, items and tau, consistency vs agreement, x 0-1, 90% CI.
+- `output/04_icc_posteriors.{pdf,png}`: ICC posteriors for tau, items and sigma, consistency vs agreement, x 0-1, 90% CI.
+- 2026-12-10: step 04 panel order changed to tau, items, sigma, to match the reliability table in the presentation; median labels moved left of the line when it sits above 0.6, legend moved to top left (researcher's request).
 - `output/05_sigma_population.{pdf,png}`: location, scale and session effect of log sigma.
 - `output/06_u_location.{pdf,png}`, `output/06_u_session_effect.{pdf,png}`: 16 panels each, before multiplying by sigma.
 - `artifacts/participant_parameters.csv`: posterior medians per participant per session (sigma,
