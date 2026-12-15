@@ -80,6 +80,9 @@ and `u_subject_per_session`, for comparison with the old fit.
 reports (joint 11-14) and the ICC-vs-PHQ-9 difference (joint 15) were not requested.
 2026-12-15: removed the individual-utilities figure (joint 08 equivalent): the population-and-individual
 figure shows the same dots (researcher's request). Steps 10-11 renumbered to 09-10.
+2026-12-15: added `output/model_parameters_explained.pdf` (researcher's request): every free parameter, how
+it is estimated (equations as in the .stan), its prior, the fixed constants, how the ICC is identified, and the
+derived quantities. Written by hand from the .stan, not by a step in `main.R`, so it has no number.
 
 ## 6. Results of the run
 
