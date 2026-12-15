@@ -69,6 +69,17 @@ and `u_subject_per_session`, for comparison with the old fit.
 | 03 | `03_diagnose_fit.R` | `output/03_convergence.csv`, `output/03_diagnostic.pdf` (as sigma_joint_icc step 03, plus min tail ESS over the individual quantities) |
 | 04 | `04_compare_old_fit.R` | `output/04_compare_old_fit.csv` (41 population quantities: median, 90% interval, MCSE, new vs old, difference in MCSE units), `output/04_compare_old_fit_individual.csv` (per session: r and max difference between this fit's u_std medians and the old fit's u / sigma, divided per draw), `output/04_verdict.txt` |
 | 05 | `05_write_parameters.R` | `artifacts/participant_parameters.csv`: 370 rows (participant x session), `sigma`, `u_std_1`..`u_std_15`, `tau_std`, PHQ-9 joined as sigma_joint_icc step 07 |
+| 06 | `06_plot_icc_posteriors.R` | `output/06_icc_posteriors.{pdf,png}`: as sigma_joint_icc 04 (ICC consistency vs agreement, x 0-1, 90% CI) |
+| 07 | `07_plot_sigma_population.R` | `output/07_sigma_population.{pdf,png}`: as sigma_joint_icc 05 (location, scale, session effect of log sigma) |
+| 08 | `08_plot_u_population.R` | `output/08_u_location.{pdf,png}`, `output/08_u_session_effect.{pdf,png}`: as sigma_joint_icc 06 |
+| 09 | `09_plot_raw_vs_u.R` | `output/09_raw_vs_u.{pdf,png}`: as sigma_joint_icc 09, but y = median u_std (before sigma). ASSUMED[y before sigma] |
+| 10 | `10_plot_population_and_individual_u.R` | `output/10_population_and_individual_u.{pdf,png}`: as sigma_joint_icc 10, dots = median u_std (exact, not median u / median sigma) |
+
+2026-12-15: added steps 06-11, the model figures of `sigma_joint_icc` (its 04, 05, 06, 08, 09, 10) for this fit
+(researcher's request). Plot types and x axes unchanged; item order by median u_location. The clinical
+reports (joint 11-14) and the ICC-vs-PHQ-9 difference (joint 15) were not requested.
+2026-12-15: removed the individual-utilities figure (joint 08 equivalent): the population-and-individual
+figure shows the same dots (researcher's request). Steps 10-11 renumbered to 09-10.
 
 ## 6. Results of the run
 

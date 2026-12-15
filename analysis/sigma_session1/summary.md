@@ -61,6 +61,9 @@ u_subject[i, k]      = sigma_subject[i] * u_std_subject[i, k]          (generate
 | 03 | `03_diagnose_fit.R` | `output/03_convergence.csv`, `output/03_diagnostic.pdf` (as sigma_joint_icc step 03, plus min tail ESS over the individual quantities) |
 | 04 | `04_write_parameters.R` | `artifacts/participant_parameters.csv`: 185 rows, `prolific_id`, `time`, `sigma`, `u_std_1`..`u_std_15`, `tau_std` (posterior medians) |
 | 05 | `05_check_against_joint.R` | `output/05_population_vs_joint.csv` (medians: this fit, joint at the session midpoint, joint at this session), `output/05_distance_from_location.csv` (per participant: `n_none`, `all_none`, `sigma`, `u_std_sym_distance` = mean distance of the 15 u_std medians from u_location, `tau_std` next to `u_tau_location`). ASSUMED[step added]: makes the checks below reproducible |
+| 06 | `06_plot_sigma_population.R` | `output/06_sigma_population.{pdf,png}`: posteriors of `sigma_location_logscale` (draws' range +20% each end) and `sigma_scale_logscale` (from 0), slab + median + 90% CI, as sigma_joint_icc 05 without the session-effect panel |
+
+2026-12-15: added step 06 (researcher's request: sigma population posteriors only).
 
 ## 6. Results of the run
 

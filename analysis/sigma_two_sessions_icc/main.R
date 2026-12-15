@@ -7,6 +7,8 @@ library(tidyverse)
 library(cmdstanr)
 library(posterior)
 library(bayesplot)
+library(ggdist)
+library(patchwork)
 library(gridExtra)   # the diagnostic tables (step 03)
 
 # Joint two-session fit with sigma only inside the softmax (utilities before sigma, u_std).
@@ -50,3 +52,8 @@ source(file.path(code_dir, "02_fit_model.R"))          # one joint fit; populati
 source(file.path(code_dir, "03_diagnose_fit.R"))       # output/03_diagnostic.pdf, 03_convergence.csv
 source(file.path(code_dir, "04_compare_old_fit.R"))    # output/04_compare_old_fit*.csv, 04_verdict.txt
 source(file.path(code_dir, "05_write_parameters.R"))   # artifacts/participant_parameters.csv, with PHQ-9
+source(file.path(code_dir, "06_plot_icc_posteriors.R"))     # sigma, items, tau: consistency vs agreement
+source(file.path(code_dir, "07_plot_sigma_population.R"))   # location, scale, session effect of log sigma
+source(file.path(code_dir, "08_plot_u_population.R"))       # u_location and u_session_effect, 16 panels each
+source(file.path(code_dir, "09_plot_raw_vs_u.R"))           # raw choice share vs individual u_std (shrinkage check)
+source(file.path(code_dir, "10_plot_population_and_individual_u.R"))  # u_location posterior over the individual u_std

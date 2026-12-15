@@ -7,6 +7,8 @@ library(tidyverse)
 library(cmdstanr)
 library(posterior)
 library(bayesplot)
+library(ggdist)
+library(patchwork)
 library(gridExtra)   # the diagnostic tables (step 03)
 
 # Fit of the sigma model to ONE session, so each session's parameters are estimated
@@ -50,3 +52,4 @@ source(file.path(code_dir, "02_fit_model.R"))          # one fit; population dra
 source(file.path(code_dir, "03_diagnose_fit.R"))       # output/03_diagnostic.pdf, 03_convergence.csv
 source(file.path(code_dir, "04_write_parameters.R"))   # artifacts/participant_parameters.csv
 source(file.path(code_dir, "05_check_against_joint.R")) # output/05_*: population vs joint, all-None participants
+source(file.path(code_dir, "06_plot_sigma_population.R")) # location and scale of log sigma
