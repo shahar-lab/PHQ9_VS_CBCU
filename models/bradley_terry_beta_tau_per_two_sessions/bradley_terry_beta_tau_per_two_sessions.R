@@ -1,5 +1,5 @@
-#### MODEL: bradley_terry_beta_tau_per_indep ####
-# Generating code, matching the likelihood in bradley_terry_beta_tau_per_indep.stan.
+#### MODEL: bradley_terry_beta_tau_per_two_sessions ####
+# Generating code, matching the likelihood in bradley_terry_beta_tau_per_two_sessions.stan.
 # Two-session extension of bradley_terry_beta_tau_per following the "independent
 # model" of Schurr et al. (2024): each scalar parameter (log_beta, tau,
 # logit_key_decay, rho) has a subject mean mu^s ~ N(mu^g, eta), and each session

@@ -1,6 +1,6 @@
-#### MODEL: bradley_terry_beta_tau_per_indep — test-retest reliability ####
+#### MODEL: bradley_terry_beta_tau_per_two_sessions — test-retest reliability ####
 # Computes test-retest reliability from a cmdstanr fit of
-# bradley_terry_beta_tau_per_indep.stan. Defines functions only (no top-level side
+# bradley_terry_beta_tau_per_two_sessions.stan. Defines functions only (no top-level side
 # effects) so it can be source()d from an analysis main.R. Requires tidyverse and
 # posterior to be loaded.
 #

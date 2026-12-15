@@ -1,5 +1,8 @@
-// MODEL: bradley_terry_beta_tau_per_indep
-// Stan fitting code. Lives in models/bradley_terry_beta_tau_per_indep/ (project_rules §2.III).
+// MODEL: bradley_terry_beta_tau_per_two_sessions (renamed from bradley_terry_beta_tau_per_indep)
+// Stan fitting code. Lives in models/bradley_terry_beta_tau_per_two_sessions/ (project_rules §2.III).
+//
+// Both sessions in one joint fit; no ICC parameter (ICCs are computed afterwards in
+// bradley_terry_beta_tau_per_two_sessions_reliability.R).
 //
 // Two-session (test-retest) extension of bradley_terry_beta_tau_per, following the
 // "independent model" of Schurr et al. (2024, Nat Hum Behav, Methods):
@@ -19,7 +22,7 @@
 // ASSUMED[no within-subject trial-order field given]: first_trial_in_block flags the
 // first trial of each subject x session block, and trials between two resets are
 // assumed to be in their experienced chronological order (as
-// bradley_terry_beta_tau_per_indep.R's sim.block() produces them).
+// bradley_terry_beta_tau_per_two_sessions.R's sim.block() produces them).
 
 data {
   int<lower=1> N_trials;     // Total number of trials (all subjects, all sessions)
