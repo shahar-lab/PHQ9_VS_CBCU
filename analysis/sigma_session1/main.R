@@ -53,3 +53,4 @@ source(file.path(code_dir, "03_diagnose_fit.R"))       # output/03_diagnostic.pd
 source(file.path(code_dir, "04_write_parameters.R"))   # artifacts/participant_parameters.csv
 source(file.path(code_dir, "05_check_against_joint.R")) # output/05_*: population vs joint, all-None participants
 source(file.path(code_dir, "06_plot_sigma_population.R")) # location and scale of log sigma
+source(file.path(code_dir, "07_plot_population_and_individual_u.R")) # u_location posterior over the individual u_std
