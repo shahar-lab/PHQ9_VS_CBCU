@@ -1,0 +1,1 @@
+Population (41 quantities): max |difference| = 2.26 MCSE; u_std medians vs old u / sigma: r = time1 0.9998, time2 0.9998; max |difference| = 0.14.
