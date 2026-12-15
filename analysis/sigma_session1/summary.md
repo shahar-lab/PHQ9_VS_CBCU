@@ -67,6 +67,10 @@ u_subject[i, k]      = sigma_subject[i] * u_std_subject[i, k]          (generate
 
 2026-12-15: added step 06 (researcher's request: sigma population posteriors only).
 2026-12-15: added step 07, the utility figure (researcher's request; population + individual chosen over 16 posterior panels).
+2026-12-15: step 07 redrawn (researcher's request): u_location as a half-eye and the individual dots above
+the line only, no mirror. Adds `output/07_population_and_individual_u_both_sessions.{pdf,png}`: time1 left,
+time2 right, read from both folders' artifacts (`session_artifacts_dirs` in `main.R`), rows by time1's median
+u_location and one shared x axis (ASSUMED). Needs both fits; written identically by either folder.
 
 ## 6. Results of the run
 
